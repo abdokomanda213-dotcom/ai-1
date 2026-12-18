@@ -1,126 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar">
-<head>
-  <meta charset="UTF-8">
-  <title>ملخص CSS - خصائص النصوص</title>
-  <style>
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f4f4f9;
-      margin: 20px;
-      direction: rtl;
-    }
-    h1 {
-      text-align: center;
-      color: #333;
-      margin-bottom: 30px;
-    }
-    section {
-      background: #fff;
-      padding: 20px;
-      margin-bottom: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
-    h2 {
-      color: #444;
-      margin-bottom: 15px;
-      border-bottom: 2px solid #eee;
-      padding-bottom: 5px;
-    }
-    .example {
-      background: #f9f9f9;
-      border: 1px dashed #ccc;
-      padding: 10px;
-      margin: 10px 0;
-      border-radius: 8px;
-    }
-    code {
-      background: #272822;
-      color: #f8f8f2;
-      padding: 3px 6px;
-      border-radius: 5px;
-      font-size: 14px;
-      direction: ltr;
-      display: inline-block;
-    }
-  </style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>ملخص CSS - خصائص النصوص</title>
+    <style>
+      body {
+        font-family: Tahoma, Arial, sans-serif;
+        background: #f4f4f9;
+        margin: 20px;
+        direction: rtl;
+      }
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+      }
+      section {
+        background: #fff;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      }
+      h2 {
+        color: #444;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 5px;
+      }
+      .example {
+        background: #f9f9f9;
+        border: 1px dashed #ccc;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 8px;
+      }
+      code {
+        background: #272822;
+        color: #f8f8f2;
+        padding: 3px 6px;
+        border-radius: 5px;
+        font-size: 14px;
+        direction: ltr;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ملخص CSS لخصائص النصوص (Text)</h1>
 
-  <h1>ملخص CSS لخصائص النصوص (Text)</h1>
+    <!-- Color -->
+    <section>
+      <h2>🎨 Color (ألوان النصوص)</h2>
+      <p class="example" style="color: crimson">هذا نص باللون الأحمر</p>
+      <p class="example" style="color: teal">هذا نص باللون الأزرق-أخضر</p>
+      <code>color: crimson;</code>
+    </section>
 
-  <!-- Color -->
-  <section>
-    <h2>🎨 Color (ألوان النصوص)</h2>
-    <p class="example" style="color: crimson;">هذا نص باللون الأحمر</p>
-    <p class="example" style="color: teal;">هذا نص باللون الأزرق-أخضر</p>
-    <code>color: crimson;</code>
-  </section>
+    <!-- Shadow -->
+    <section>
+      <h2>🌟 Text Shadow (ظل النص)</h2>
+      <p class="example" style="text-shadow: 2px 2px 5px gray">
+        نص مع ظل رمادي
+      </p>
+      <p class="example" style="text-shadow: 0 0 8px blue">نص مع توهج أزرق</p>
+      <code>text-shadow: 2px 2px 5px gray;</code>
+    </section>
 
-  <!-- Shadow -->
-  <section>
-    <h2>🌟 Text Shadow (ظل النص)</h2>
-    <p class="example" style="text-shadow: 2px 2px 5px gray;">نص مع ظل رمادي</p>
-    <p class="example" style="text-shadow: 0 0 8px blue;">نص مع توهج أزرق</p>
-    <code>text-shadow: 2px 2px 5px gray;</code>
-  </section>
+    <!-- Alignment -->
+    <section>
+      <h2>📐 Text Alignment (محاذاة النص)</h2>
+      <p class="example" style="text-align: left">نص بمحاذاة يسار</p>
+      <p class="example" style="text-align: center">نص بمحاذاة وسط</p>
+      <p class="example" style="text-align: right">نص بمحاذاة يمين</p>
+      <code>text-align: center;</code>
+    </section>
 
-  <!-- Alignment -->
-  <section>
-    <h2>📐 Text Alignment (محاذاة النص)</h2>
-    <p class="example" style="text-align: left;">نص بمحاذاة يسار</p>
-    <p class="example" style="text-align: center;">نص بمحاذاة وسط</p>
-    <p class="example" style="text-align: right;">نص بمحاذاة يمين</p>
-    <code>text-align: center;</code>
-  </section>
+    <!-- Decoration -->
+    <section>
+      <h2>✨ Text Decoration (تزيين النص)</h2>
+      <p class="example" style="text-decoration: underline">نص تحته خط</p>
+      <p class="example" style="text-decoration: overline">نص فوقه خط</p>
+      <p class="example" style="text-decoration: line-through">نص مشطوب</p>
+      <code>text-decoration: underline;</code>
+    </section>
 
-  <!-- Decoration -->
-  <section>
-    <h2>✨ Text Decoration (تزيين النص)</h2>
-    <p class="example" style="text-decoration: underline;">نص تحته خط</p>
-    <p class="example" style="text-decoration: overline;">نص فوقه خط</p>
-    <p class="example" style="text-decoration: line-through;">نص مشطوب</p>
-    <code>text-decoration: underline;</code>
-  </section>
+    <!-- Transform -->
+    <section>
+      <h2>🔠 Text Transform (تحويل النص)</h2>
+      <p class="example" style="text-transform: uppercase">uppercase</p>
+      <p class="example" style="text-transform: lowercase">LOWERCASE</p>
+      <p class="example" style="text-transform: capitalize">hello world</p>
+      <code>text-transform: uppercase;</code>
+    </section>
 
-  <!-- Transform -->
-  <section>
-    <h2>🔠 Text Transform (تحويل النص)</h2>
-    <p class="example" style="text-transform: uppercase;">uppercase</p>
-    <p class="example" style="text-transform: lowercase;">LOWERCASE</p>
-    <p class="example" style="text-transform: capitalize;">hello world</p>
-    <code>text-transform: uppercase;</code>
-  </section>
+    <!-- Spacing -->
+    <section>
+      <h2>📏 Spacing (المسافات)</h2>
+      <p class="example" style="letter-spacing: 5px">تباعد الحروف</p>
+      <p class="example" style="word-spacing: 15px">تباعد الكلمات</p>
+      <p class="example" style="line-height: 2">
+        زيادة ارتفاع الأسطر<br />سطر ثاني هنا
+      </p>
+      <code>letter-spacing: 5px;</code>
+    </section>
 
-  <!-- Spacing -->
-  <section>
-    <h2>📏 Spacing (المسافات)</h2>
-    <p class="example" style="letter-spacing: 5px;">تباعد الحروف</p>
-    <p class="example" style="word-spacing: 15px;">تباعد الكلمات</p>
-    <p class="example" style="line-height: 2;">زيادة ارتفاع الأسطر<br>سطر ثاني هنا</p>
-    <code>letter-spacing: 5px;</code>
-  </section>
+    <!-- Overflow -->
+    <section>
+      <h2>📂 Overflow (النص الزائد)</h2>
+      <div
+        class="example"
+        style="
+          width: 150px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        "
+      >
+        هذا النص طويل جدا جدا ولن يظهر كله
+      </div>
+      <code>text-overflow: ellipsis;</code>
+    </section>
 
-  <!-- Overflow -->
-  <section>
-    <h2>📂 Overflow (النص الزائد)</h2>
-    <div class="example" style="width:150px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-      هذا النص طويل جدا جدا ولن يظهر كله
-    </div>
-    <code>text-overflow: ellipsis;</code>
-  </section>
-
-  <!-- Use Cases -->
-  <section>
-    <h2>💡 Use Cases (أمثلة عملية)</h2>
-    <p class="example" style="color:#fff; background:#333; text-align:center; padding:10px; text-transform:uppercase; letter-spacing:3px;">
-      زر أنيق للنص
-    </p>
-    <p class="example" style="font-size:20px; text-shadow:1px 1px 3px #000; color:#2196f3; text-align:center;">
-      عنوان مع تأثير ظل
-    </p>
-  </section>
-
-</body>
+    <!-- Use Cases -->
+    <section>
+      <h2>💡 Use Cases (أمثلة عملية)</h2>
+      <p
+        class="example"
+        style="
+          color: #fff;
+          background: #333;
+          text-align: center;
+          padding: 10px;
+          text-transform: uppercase;
+          letter-spacing: 3px;
+        "
+      >
+        زر أنيق للنص
+      </p>
+      <p
+        class="example"
+        style="
+          font-size: 20px;
+          text-shadow: 1px 1px 3px #000;
+          color: #2196f3;
+          text-align: center;
+        "
+      >
+        عنوان مع تأثير ظل
+      </p>
+    </section>
+  </body>
 </html>
