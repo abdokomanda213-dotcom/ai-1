@@ -2,15 +2,9 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Aurum Study AI — مساعد المذاكرة الذكي</title>
-    <meta
-      name="claude:search"
-      content="تطبيق ويب عربي لتنظيم المذاكرة: مخطط جلسات ومؤقت بومودورو، تلخيص صور الدروس بالذكاء الاصطناعي مع حفظ الملخص كملف PDF، اختبارات ذاتية، مراجعة متباعدة، وإحصاءات مع هدف يومي. بتصميم داكن ذهبي. يشبه تطبيقات Pomodoro وAnki."
-    />
+    <meta name="claude:search" content="تطبيق ويب عربي لتنظيم المذاكرة: مخطط جلسات ومؤقت بومودورو، تلخيص صور الدروس بالذكاء الاصطناعي مع حفظ الملخص كملف PDF، اختبارات ذاتية، مراجعة متباعدة، وإحصاءات مع هدف يومي. بتصميم داكن ذهبي. يشبه تطبيقات Pomodoro وAnki." />
     <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -160,98 +154,25 @@
       #summaryPdfPreview li {
         margin-bottom: 0.45rem;
       }
-      #pdfRenderRoot h2 {
-        font-size: 1.05rem;
-        color: #8a6518;
-        border-bottom: 1px solid #e7d7a5;
-        padding-bottom: 0.35rem;
-        margin: 1.1rem 0 0.45rem;
-      }
-      #summaryPdfPreview ol,
-      #pdfRenderRoot ol {
-        padding-right: 1.3rem;
-        list-style: decimal;
-      }
-      #pdfRenderRoot ul {
-        padding-right: 1.3rem;
-        list-style: disc;
-      }
-      #pdfRenderRoot li {
-        margin-bottom: 0.45rem;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      button {
-        -webkit-tap-highlight-color: transparent;
-      }
-      button:not(:disabled):active {
-        transform: scale(0.97);
-      }
-      button,
-      select,
-      input,
-      textarea {
-        transition:
-          border-color 0.15s,
-          background-color 0.15s,
-          opacity 0.15s,
-          transform 0.1s,
-          box-shadow 0.15s;
-      }
-      :focus-visible {
-        outline: 2px solid #f3d06b;
-        outline-offset: 2px;
-        border-radius: 10px;
-      }
-      .glass {
-        transition:
-          border-color 0.2s,
-          box-shadow 0.2s;
-      }
-      .glass:hover {
-        border-color: rgba(212, 175, 55, 0.28);
-      }
-      .tab-panel:not(.hidden) {
-        animation: slideUpFade 0.28s ease-out;
-      }
-      #summaryPdfModal:not(.hidden),
-      #settingsModal:not(.hidden),
-      #rescueModal:not(.hidden),
-      #blockModal:not(.hidden) {
-        animation: fadeIn 0.18s ease-out;
-      }
-      #examBar.exam-low #examClock {
-        color: #f87171;
-      }
-      #examBar.exam-low #examFill {
-        background: #ef4444;
-      }
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      #goalBar {
-        transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .goal-done {
-        box-shadow:
-          0 0 0 1px rgba(52, 211, 153, 0.45),
-          0 0 24px rgba(52, 211, 153, 0.12);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-      }
+      #pdfRenderRoot h2 { font-size:1.05rem; color:#8a6518; border-bottom:1px solid #e7d7a5; padding-bottom:.35rem; margin:1.1rem 0 .45rem; }
+      #summaryPdfPreview ol, #pdfRenderRoot ol { padding-right:1.3rem; list-style:decimal; }
+      #pdfRenderRoot ul { padding-right:1.3rem; list-style:disc; }
+      #pdfRenderRoot li { margin-bottom:.45rem; }
+      html { scroll-behavior:smooth; }
+      button { -webkit-tap-highlight-color:transparent; }
+      button:not(:disabled):active { transform:scale(.97); }
+      button, select, input, textarea { transition:border-color .15s, background-color .15s, opacity .15s, transform .1s, box-shadow .15s; }
+      :focus-visible { outline:2px solid #f3d06b; outline-offset:2px; border-radius:10px; }
+      .glass { transition:border-color .2s, box-shadow .2s; }
+      .glass:hover { border-color:rgba(212,175,55,.28); }
+      .tab-panel:not(.hidden) { animation:slideUpFade .28s ease-out; }
+      #summaryPdfModal:not(.hidden), #settingsModal:not(.hidden), #rescueModal:not(.hidden), #blockModal:not(.hidden) { animation:fadeIn .18s ease-out; }
+      #examBar.exam-low #examClock{color:#f87171}
+      #examBar.exam-low #examFill{background:#ef4444}
+      @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+      #goalBar { transition:width .6s cubic-bezier(.22,1,.36,1); }
+      .goal-done { box-shadow:0 0 0 1px rgba(52,211,153,.45), 0 0 24px rgba(52,211,153,.12); }
+      @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
     </style>
   </head>
   <body class="antialiased selection:bg-aurum-500/30 selection:text-aurum-300">
@@ -360,13 +281,7 @@
             >0</span
           >
         </button>
-        <button
-          type="button"
-          data-tab="library"
-          class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl border border-transparent text-xs sm:text-sm font-bold text-zinc-300 hover:text-aurum-300 transition"
-        >
-          📚 مكتبتي
-        </button>
+        <button type="button" data-tab="library" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl border border-transparent text-xs sm:text-sm font-bold text-zinc-300 hover:text-aurum-300 transition">📚 مكتبتي</button>
         <button
           type="button"
           data-tab="stats"
@@ -375,9 +290,7 @@
           📊 الإحصاءات وسجل 7 أيام
         </button>
       </div>
-      <div class="h-[3px] bg-zinc-800/80" aria-hidden="true">
-        <div id="goalBar" class="h-full gold-gradient" style="width: 0%"></div>
-      </div>
+      <div class="h-[3px] bg-zinc-800/80" aria-hidden="true"><div id="goalBar" class="h-full gold-gradient" style="width:0%"></div></div>
     </header>
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
@@ -981,25 +894,9 @@
             id="quizError"
             class="hidden rounded-xl border border-red-500/40 bg-red-950/30 p-3 text-xs text-red-200"
           ></div>
-          <div
-            id="examBar"
-            class="hidden sticky top-28 z-30 rounded-2xl border border-aurum-500/30 bg-obsidian-950/95 backdrop-blur p-3 space-y-2"
-          >
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span class="text-zinc-300">⏱ وضع الامتحان</span
-              ><span
-                id="examClock"
-                class="text-lg font-black text-aurum-300 tabular-nums"
-                >00:00</span
-              >
-            </div>
-            <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
-              <div
-                id="examFill"
-                class="h-full gold-gradient"
-                style="width: 100%"
-              ></div>
-            </div>
+          <div id="examBar" class="hidden sticky top-28 z-30 rounded-2xl border border-aurum-500/30 bg-obsidian-950/95 backdrop-blur p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold"><span class="text-zinc-300">⏱ وضع الامتحان</span><span id="examClock" class="text-lg font-black text-aurum-300 tabular-nums">00:00</span></div>
+            <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden"><div id="examFill" class="h-full gold-gradient" style="width:100%"></div></div>
           </div>
           <div id="quizQuestions" class="hidden space-y-4"></div>
           <div id="quizSubmitWrap" class="hidden">
@@ -1056,24 +953,11 @@
 
       <section id="tab-library" class="tab-panel hidden space-y-5">
         <div class="glass rounded-3xl p-5">
-          <h2 class="text-lg font-extrabold text-zinc-100">
-            📚 مكتبة الملخصات
-          </h2>
-          <p class="text-xs text-zinc-400">
-            كل ملخص بتحلله بيتحفظ هنا تلقائيًا. افتحه، حمّله PDF، أو اعمل منه
-            امتحان جديد في أي وقت.
-          </p>
+          <h2 class="text-lg font-extrabold text-zinc-100">📚 مكتبة الملخصات</h2>
+          <p class="text-xs text-zinc-400">كل ملخص بتحلله بيتحفظ هنا تلقائيًا. افتحه، حمّله PDF، أو اعمل منه امتحان جديد في أي وقت.</p>
         </div>
-        <div
-          id="libraryEmpty"
-          class="glass rounded-3xl p-10 text-center text-xs text-zinc-400"
-        >
-          لسه مفيش ملخصات. حلّل صور درس وهتلاقيه هنا.
-        </div>
-        <div
-          id="libraryList"
-          class="grid grid-cols-1 md:grid-cols-2 gap-4"
-        ></div>
+        <div id="libraryEmpty" class="glass rounded-3xl p-10 text-center text-xs text-zinc-400">لسه مفيش ملخصات. حلّل صور درس وهتلاقيه هنا.</div>
+        <div id="libraryList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
       <!-- ================= TAB 5: STATS & 7-DAY CHART ================= -->
@@ -1081,70 +965,24 @@
         <div id="goalCard" class="glass rounded-3xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-base font-extrabold text-zinc-100">
-                🎯 هدفك اليومي
-              </h3>
-              <p id="goalMsg" class="text-xs text-zinc-400 mt-0.5">
-                حدّد كام دقيقة عايز تذاكر النهاردة وتابع تقدمك لحظة بلحظة.
-              </p>
+              <h3 class="text-base font-extrabold text-zinc-100">🎯 هدفك اليومي</h3>
+              <p id="goalMsg" class="text-xs text-zinc-400 mt-0.5">حدّد كام دقيقة عايز تذاكر النهاردة وتابع تقدمك لحظة بلحظة.</p>
             </div>
             <div class="text-left">
-              <div class="text-2xl font-black text-aurum-300">
-                <span id="goalPct">0</span>%
-              </div>
-              <div id="goalText" class="text-[11px] text-zinc-400">
-                0 / 60 دقيقة
-              </div>
+              <div class="text-2xl font-black text-aurum-300"><span id="goalPct">0</span>%</div>
+              <div id="goalText" class="text-[11px] text-zinc-400">0 / 60 دقيقة</div>
             </div>
           </div>
-          <div
-            class="h-3 rounded-full bg-obsidian-900 border border-zinc-800 overflow-hidden"
-          >
-            <div
-              id="goalFill"
-              class="h-full gold-gradient rounded-full transition-all duration-700"
-              style="width: 0%"
-            ></div>
+          <div class="h-3 rounded-full bg-obsidian-900 border border-zinc-800 overflow-hidden">
+            <div id="goalFill" class="h-full gold-gradient rounded-full transition-all duration-700" style="width:0%"></div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] font-bold text-zinc-400">الهدف:</span>
-            <button
-              type="button"
-              data-goal="30"
-              class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400"
-            >
-              30 د
-            </button>
-            <button
-              type="button"
-              data-goal="60"
-              class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400"
-            >
-              60 د
-            </button>
-            <button
-              type="button"
-              data-goal="120"
-              class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400"
-            >
-              120 د
-            </button>
-            <button
-              type="button"
-              data-goal="180"
-              class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400"
-            >
-              180 د
-            </button>
-            <input
-              id="goalInput"
-              type="number"
-              min="10"
-              max="720"
-              step="5"
-              aria-label="الهدف اليومي بالدقائق"
-              class="w-20 px-2 py-1 rounded-lg bg-obsidian-900 border border-zinc-700 text-xs font-bold text-aurum-300 text-center"
-            />
+            <button type="button" data-goal="30" class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400">30 د</button>
+            <button type="button" data-goal="60" class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400">60 د</button>
+            <button type="button" data-goal="120" class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400">120 د</button>
+            <button type="button" data-goal="180" class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400">180 د</button>
+            <input id="goalInput" type="number" min="10" max="720" step="5" aria-label="الهدف اليومي بالدقائق" class="w-20 px-2 py-1 rounded-lg bg-obsidian-900 border border-zinc-700 text-xs font-bold text-aurum-300 text-center" />
           </div>
         </div>
 
@@ -1189,56 +1027,19 @@
 
         <div class="glass rounded-3xl p-5 space-y-3">
           <div>
-            <h3 class="text-base font-extrabold text-zinc-100">
-              💾 نسخة احتياطية
-            </h3>
-            <p class="text-xs text-zinc-400">
-              صدّر خطتك وسجلك وبطاقات المراجعة والمكتبة في ملف واحد، واستعده على
-              أي جهاز. مفتاح API مش بيتصدّر.
-            </p>
+            <h3 class="text-base font-extrabold text-zinc-100">💾 نسخة احتياطية</h3>
+            <p class="text-xs text-zinc-400">صدّر خطتك وسجلك وبطاقات المراجعة والمكتبة في ملف واحد، واستعده على أي جهاز. مفتاح API مش بيتصدّر.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button
-              id="exportBackupBtn"
-              type="button"
-              class="px-4 py-2 rounded-xl gold-gradient text-obsidian-950 text-xs font-black"
-            >
-              ⬇ تصدير نسخة
-            </button>
-            <button
-              id="importBackupBtn"
-              type="button"
-              class="px-4 py-2 rounded-xl border border-aurum-500/40 text-aurum-300 text-xs font-bold hover:bg-aurum-500/10"
-            >
-              ⬆ استيراد نسخة
-            </button>
-            <input
-              id="importBackupFile"
-              type="file"
-              accept="application/json,.json"
-              class="hidden"
-            />
+            <button id="exportBackupBtn" type="button" class="px-4 py-2 rounded-xl gold-gradient text-obsidian-950 text-xs font-black">⬇ تصدير نسخة</button>
+            <button id="importBackupBtn" type="button" class="px-4 py-2 rounded-xl border border-aurum-500/40 text-aurum-300 text-xs font-bold hover:bg-aurum-500/10">⬆ استيراد نسخة</button>
+            <input id="importBackupFile" type="file" accept="application/json,.json" class="hidden" />
           </div>
-          <div
-            id="importConfirm"
-            class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200 space-y-2"
-          >
+          <div id="importConfirm" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200 space-y-2">
             <p id="importConfirmText"></p>
             <div class="flex gap-2">
-              <button
-                id="importApplyBtn"
-                type="button"
-                class="px-3 py-1.5 rounded-lg bg-amber-400 text-obsidian-950 font-black"
-              >
-                استبدل بياناتي
-              </button>
-              <button
-                id="importCancelBtn"
-                type="button"
-                class="px-3 py-1.5 rounded-lg border border-zinc-600 text-zinc-200 font-bold"
-              >
-                إلغاء
-              </button>
+              <button id="importApplyBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-400 text-obsidian-950 font-black">استبدل بياناتي</button>
+              <button id="importCancelBtn" type="button" class="px-3 py-1.5 rounded-lg border border-zinc-600 text-zinc-200 font-bold">إلغاء</button>
             </div>
           </div>
         </div>
@@ -1510,6 +1311,25 @@
             >
               حفظ الإعدادات
             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Time-up prompt -->
+    <div id="timeUpModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="glass-strong rounded-3xl w-full max-w-sm p-6 space-y-4 text-center">
+        <div class="text-4xl">⏰</div>
+        <h3 class="text-lg font-black text-aurum-300">انتهى الوقت!</h3>
+        <p id="timeUpText" class="text-sm text-zinc-300 leading-relaxed"></p>
+        <button id="timeUpDoneBtn" type="button" class="w-full py-3 rounded-2xl gold-gradient text-obsidian-950 font-black text-sm">✅ خلصت اللي ورايا</button>
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-zinc-400">لسه؟ ضيف وقت وكمّل:</p>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" data-add="5" class="timeup-add py-2 rounded-xl border border-zinc-600 text-xs font-bold text-zinc-200 hover:border-aurum-400">+5 د</button>
+            <button type="button" data-add="10" class="timeup-add py-2 rounded-xl border border-zinc-600 text-xs font-bold text-zinc-200 hover:border-aurum-400">+10 د</button>
+            <button type="button" data-add="15" class="timeup-add py-2 rounded-xl border border-zinc-600 text-xs font-bold text-zinc-200 hover:border-aurum-400">+15 د</button>
+            <button type="button" data-add="30" class="timeup-add py-2 rounded-xl border border-zinc-600 text-xs font-bold text-zinc-200 hover:border-aurum-400">+30 د</button>
           </div>
         </div>
       </div>
@@ -2008,7 +1828,8 @@
           applyTimerMode();
           updateTimerUI();
           renderBlocks();
-          toast(`تم ربط المؤقّت بـ ${b.subject}`, "info");
+          toast(`تم ربط المؤقّت بـ ${b.subject} (${b.duration} د) — اضغط بدء`, "info");
+          if (window.innerWidth < 1024) document.getElementById("timerDisplay").scrollIntoView({ behavior: "smooth", block: "center" });
         } else if (act === "up" && i > 0) {
           [state.blocks[i - 1], state.blocks[i]] = [
             state.blocks[i],
@@ -2180,6 +2001,10 @@
           : "جاهز للبدء";
       }
       function stopTimer(resetBtn = true) {
+        if (state.timer.running && state.timer.endAt)
+          state.timer.left = Math.max(0, Math.ceil((state.timer.endAt - Date.now()) / 1000));
+        state.timer.endAt = null;
+        state.timer.awaiting = false;
         state.timer.running = false;
         clearInterval(state.timer.id);
         state.timer.id = null;
@@ -2188,10 +2013,16 @@
             "بدء المؤقّت";
       }
       function finishTimerCycle() {
+        const spentSecs = state.timer.total - state.timer.left;
+        if (!state.timer.isBreak && spentSecs <= 0) {
+          toast("ابدأ المؤقّت الأول عشان نحسب وقتك", "error");
+          return;
+        }
         stopTimer();
         playChime();
         if (!state.timer.isBreak) {
-          const mins = TIMER_MODES[state.timer.mode].focus;
+          const planned = Math.round(state.timer.total / 60);
+          const mins = Math.max(1, Math.round(spentSecs / 60));
           const blk = state.blocks.find((b) => b.id === state.activeBlockId);
           addLog(blk ? blk.subject : "تركيز حر", mins);
           if (blk) {
@@ -2199,7 +2030,7 @@
             saveJSON(KEYS.blocks, state.blocks);
             renderBlocks();
           }
-          toast(`أحسنت! اكتملت ${mins} دقيقة مذاكرة`, "success");
+          toast(mins < planned ? `خلصت بدري! ذاكرت ${mins} د فعليًا من ${planned} د مخططة` : `أحسنت! اكتملت ${mins} دقيقة مذاكرة`, "success");
           if (document.getElementById("autoBreakCheckbox").checked) {
             state.timer.isBreak = true;
             state.timer.total = TIMER_MODES[state.timer.mode].rest * 60;
@@ -2228,12 +2059,7 @@
           document.getElementById("timerStartPauseBtn").textContent =
             "إيقاف مؤقت";
           updateTimerUI();
-          state.timer.id = setInterval(() => {
-            if (state.timer.left > 0) {
-              state.timer.left -= 1;
-              updateTimerUI();
-            } else finishTimerCycle();
-          }, 1000);
+          startTicking(Date.now() + state.timer.left * 1000);
         });
       document.getElementById("timerResetBtn").addEventListener("click", () => {
         stopTimer();
@@ -2436,10 +2262,7 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
         .addEventListener("click", closePdfPreview);
       // ===== حفظ PDF محسّن: تحميل مباشر (A4، ترقيم صفحات، بدون نوافذ منبثقة) + طباعة احتياطية =====
       const safeFileName = (t) =>
-        String(t || "summary")
-          .replace(/[\\/:*?"<>|]+/g, "")
-          .trim()
-          .slice(0, 60) || "summary";
+        String(t || "summary").replace(/[\\/:*?"<>|]+/g, "").trim().slice(0, 60) || "summary";
 
       async function renderSummaryPdf(data) {
         const root = document.createElement("div");
@@ -2456,22 +2279,9 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
               margin: [14, 12, 18, 12],
               filename: `${safeFileName(data.subject)} - Aurum - ${dateKey()}.pdf`,
               image: { type: "jpeg", quality: 0.98 },
-              html2canvas: {
-                scale: 2,
-                useCORS: true,
-                backgroundColor: "#ffffff",
-                windowWidth: 794,
-              },
-              jsPDF: {
-                unit: "mm",
-                format: "a4",
-                orientation: "portrait",
-                compress: true,
-              },
-              pagebreak: {
-                mode: ["css", "legacy"],
-                avoid: ["li", "h2", "header", "footer"],
-              },
+              html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", windowWidth: 794 },
+              jsPDF: { unit: "mm", format: "a4", orientation: "portrait", compress: true },
+              pagebreak: { mode: ["css", "legacy"], avoid: ["li", "h2", "header", "footer"] },
             })
             .from(root)
             .toPdf()
@@ -2495,8 +2305,7 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
 
       function printSummary(data) {
         const frame = document.createElement("iframe");
-        frame.style.cssText =
-          "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
+        frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
         document.body.appendChild(frame);
         const doc = frame.contentWindow.document;
         doc.open();
@@ -2509,47 +2318,37 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
       </style></head><body>${buildSummaryDocument(data)}</body></html>`);
         doc.close();
         const go = () => {
-          try {
-            frame.contentWindow.focus();
-            frame.contentWindow.print();
-          } catch {
-            toast("تعذّرت الطباعة من هذا المتصفح", "error");
-          }
+          try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch { toast("تعذّرت الطباعة من هذا المتصفح", "error"); }
           setTimeout(() => frame.remove(), 60000);
         };
         setTimeout(go, 700);
       }
 
-      document
-        .getElementById("downloadSummaryPdfBtn")
-        .addEventListener("click", async () => {
-          const data = state.lastVisionSummary;
-          if (!data) return;
-          const btn = document.getElementById("downloadSummaryPdfBtn");
-          const label = document.getElementById("downloadPdfLabel");
-          btn.disabled = true;
-          btn.classList.add("opacity-60");
-          label.textContent = "جارٍ إنشاء الملف...";
-          try {
-            if (typeof html2pdf === "undefined")
-              throw new Error("pdf-lib-missing");
-            await renderSummaryPdf(data);
-            toast("تم حفظ الـ PDF بنجاح 📄", "success");
-          } catch (err) {
-            console.error(err);
-            toast("تعذّر الحفظ المباشر، هنفتح الطباعة (احفظ كـ PDF)", "info");
-            printSummary(data);
-          } finally {
-            btn.disabled = false;
-            btn.classList.remove("opacity-60");
-            label.textContent = "⬇ تحميل PDF";
-          }
-        });
-      document
-        .getElementById("printSummaryPdfBtn")
-        .addEventListener("click", () => {
-          if (state.lastVisionSummary) printSummary(state.lastVisionSummary);
-        });
+      document.getElementById("downloadSummaryPdfBtn").addEventListener("click", async () => {
+        const data = state.lastVisionSummary;
+        if (!data) return;
+        const btn = document.getElementById("downloadSummaryPdfBtn");
+        const label = document.getElementById("downloadPdfLabel");
+        btn.disabled = true;
+        btn.classList.add("opacity-60");
+        label.textContent = "جارٍ إنشاء الملف...";
+        try {
+          if (typeof html2pdf === "undefined") throw new Error("pdf-lib-missing");
+          await renderSummaryPdf(data);
+          toast("تم حفظ الـ PDF بنجاح 📄", "success");
+        } catch (err) {
+          console.error(err);
+          toast("تعذّر الحفظ المباشر، هنفتح الطباعة (احفظ كـ PDF)", "info");
+          printSummary(data);
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove("opacity-60");
+          label.textContent = "⬇ تحميل PDF";
+        }
+      });
+      document.getElementById("printSummaryPdfBtn").addEventListener("click", () => {
+        if (state.lastVisionSummary) printSummary(state.lastVisionSummary);
+      });
 
       document.getElementById("copyVisionBtn").addEventListener("click", () => {
         const d = state.lastVisionSummary;
@@ -2726,16 +2525,12 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
           toast("جاوب على كل الأسئلة الأول", "error");
           return;
         }
-        let score = 0;
-        window.__wrong = [];
+        let score = 0; window.__wrong = [];
         state.currentQuiz.forEach((q) => {
-          const chosen = document.querySelector(
-            `input[name="${q.id}"]:checked`,
-          );
+          const chosen = document.querySelector(`input[name="${q.id}"]:checked`);
           const selected = chosen ? Number(chosen.value) : -1;
           const correct = selected === q.correctIndex;
-          if (correct) score++;
-          else (window.__wrong ||= []).push(q);
+          if (correct) score++; else (window.__wrong ||= []).push(q);
           const card = document.querySelector(`[data-quiz-id="${q.id}"]`);
           card
             .querySelectorAll("input")
@@ -2958,11 +2753,117 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
           }
         });
 
+      // ===== ربط الجلسة بالمؤقّت: المدة من الخطة، بدء يدوي، وإنهاء يحسب الوقت الفعلي =====
+      const activeBlk = () => state.blocks.find((b) => b.id === state.activeBlockId);
+      const _applyTimerMode = applyTimerMode;
+      applyTimerMode = function () {
+        _applyTimerMode();
+        const b = activeBlk();
+        if (!b) return;
+        state.timer.total = state.timer.left = Math.max(1, b.duration) * 60;
+        document.getElementById("timerBlockTitle").textContent = b.subject;
+        document.getElementById("timerBlockSub").textContent = `${b.topic} • ${b.duration} د`;
+      };
+      const _renderBlocks = renderBlocks;
+      renderBlocks = function () {
+        _renderBlocks();
+        const b = activeBlk();
+        if (b && !state.timer.running && !state.timer.isBreak && state.timer.left === state.timer.total && state.timer.total !== b.duration * 60) {
+          applyTimerMode();
+          updateTimerUI();
+        }
+      };
+      const _updTimer = updateTimerUI;
+      updateTimerUI = function () {
+        _updTimer();
+        const b = activeBlk(), t = state.timer;
+        const spent = t.total - t.left;
+        if (!t.running && !t.isBreak && spent > 0)
+          document.getElementById("timerStartPauseBtn").textContent = "استئناف";
+        if (b && !t.isBreak) {
+          document.getElementById("timerModeBadge").textContent = `${b.subject} • ${Math.round(t.total / 60)} د`;
+          const m = String(Math.floor(spent / 60)).padStart(2, "0"), sc = String(spent % 60).padStart(2, "0");
+          document.getElementById("timerHint").textContent = t.running
+            ? `مضى ${m}:${sc} — اضغط إنهاء لو خلصت بدري`
+            : spent > 0 ? `متوقف — مضى ${m}:${sc}`
+            : `جاهز: ${b.duration} دقيقة — اضغط بدء`;
+        }
+      };
+      document.getElementById("timerFinishBtn").title = "إنهاء وحساب الوقت الفعلي";
+      document.getElementById("timerFinishBtn").textContent = "إنهاء وحساب الوقت";
+
+      // ===== مؤقّت يعتمد على الساعة الحقيقية: يكمل في الخلفية ويُستعاد بعد إغلاق الموقع =====
+      const TKEY = "aurum_final_timer_v1";
+      const SAVED_TIMER = loadJSON(TKEY, null); // تُقرأ قبل أن يكتب أول تحديث للواجهة فوقها
+      function persistTimer() {
+        const t = state.timer;
+        saveJSON(TKEY, { total: t.total, left: t.left, running: t.running, isBreak: t.isBreak, endAt: t.endAt || null, mode: t.mode, awaiting: !!t.awaiting, activeBlockId: state.activeBlockId });
+      }
+      function startTicking(endAt) {
+        const t = state.timer;
+        t.running = true; t.endAt = endAt; t.awaiting = false;
+        clearInterval(t.id);
+        t.id = setInterval(tickTimer, 1000);
+        document.getElementById("timerStartPauseBtn").textContent = "إيقاف مؤقت";
+        try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch {}
+        updateTimerUI();
+      }
+      function tickTimer() {
+        const t = state.timer;
+        if (!t.running || !t.endAt) return;
+        t.left = Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000));
+        updateTimerUI();
+        if (t.left <= 0) (t.isBreak ? finishTimerCycle() : timeUp());
+      }
+      function timeUp() {
+        const t = state.timer, b = activeBlk();
+        stopTimer(); t.left = 0; t.awaiting = true;
+        playChime();
+        const name = b ? b.subject : "التركيز الحر";
+        document.getElementById("timeUpText").textContent = `خلص وقت "${name}" (${Math.round(t.total / 60)} دقيقة). خلصت الجزء ده ولا لسه محتاج وقت؟`;
+        document.getElementById("timeUpModal").classList.remove("hidden");
+        try { if (document.hidden && Notification.permission === "granted") new Notification("⏰ انتهى الوقت", { body: `${name}: خلصت ولا لسه؟` }); } catch {}
+        updateTimerUI();
+      }
+      document.getElementById("timeUpDoneBtn").addEventListener("click", () => {
+        document.getElementById("timeUpModal").classList.add("hidden");
+        state.timer.awaiting = false;
+        finishTimerCycle();
+      });
+      document.querySelectorAll(".timeup-add").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const add = Number(btn.dataset.add), t = state.timer;
+          document.getElementById("timeUpModal").classList.add("hidden");
+          t.total += add * 60; t.left = add * 60;
+          startTicking(Date.now() + t.left * 1000);
+          toast(`تمت إضافة ${add} دقيقة — هيتحسب كل الوقت لما تنهي`, "info");
+        }));
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) tickTimer(); });
+      window.addEventListener("pageshow", tickTimer);
+      const _updTimer2 = updateTimerUI;
+      updateTimerUI = function () { _updTimer2(); persistTimer(); };
+      function restoreTimer() {
+        const sv = SAVED_TIMER, t = state.timer;
+        if (!sv || !(sv.total > 0)) return;
+        t.total = sv.total; t.left = Math.max(0, sv.left); t.isBreak = !!sv.isBreak;
+        if (TIMER_MODES[sv.mode]) { t.mode = sv.mode; document.getElementById("timerFocusMode").value = sv.mode; }
+        state.activeBlockId = state.blocks.some((b) => b.id === sv.activeBlockId) ? sv.activeBlockId : null;
+        const b = activeBlk();
+        if (b) { document.getElementById("timerBlockTitle").textContent = b.subject; document.getElementById("timerBlockSub").textContent = `${b.topic} • ${b.duration} د`; }
+        if (sv.running && sv.endAt) {
+          const left = Math.max(0, Math.ceil((sv.endAt - Date.now()) / 1000));
+          t.left = left;
+          if (left > 0) { startTicking(sv.endAt); toast("تم استعادة المؤقّت من حيث توقف ⏱", "info"); }
+          else if (t.isBreak) { applyTimerMode(); }
+          else timeUp();
+        } else if (sv.awaiting && !t.isBreak) { t.left = 0; timeUp(); }
+        renderBlocks(); updateTimerUI();
+      }
+
       // ===== مكتبة الملخصات + وضع الامتحان + النسخ الاحتياطي =====
       const LIB = "aurum_final_library_v1";
       const $ = (id) => document.getElementById(id);
-      const fmtClock = (s) =>
-        `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      const fmtClock = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
       function saveToLibrary(d) {
         const lib = loadJSON(LIB, []);
@@ -2973,33 +2874,19 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
       }
       function showSummary(d) {
         $("visionSummaryText").textContent = d.summary || "";
-        const fill = (id, items) =>
-          ($(id).innerHTML = (items || [])
-            .map(
-              (x) =>
-                `<li class="px-3 py-2 rounded-xl bg-obsidian-800 border border-zinc-800">${esc(x)}</li>`,
-            )
-            .join(""));
-        fill("visionKeyPointsList", d.keyPoints);
-        fill("visionDefinitionsList", d.definitions);
-        fill("visionHowToFinishList", d.howToFinish);
-        fill("visionQuestionsList", d.questions);
-        $("visionEmpty").classList.add("hidden");
-        $("visionResult").classList.remove("hidden");
-        $("copyVisionBtn").classList.remove("hidden");
-        $("previewSummaryPdfBtn").classList.remove("hidden");
+        const fill = (id, items) => ($(id).innerHTML = (items || []).map((x) => `<li class="px-3 py-2 rounded-xl bg-obsidian-800 border border-zinc-800">${esc(x)}</li>`).join(""));
+        fill("visionKeyPointsList", d.keyPoints); fill("visionDefinitionsList", d.definitions);
+        fill("visionHowToFinishList", d.howToFinish); fill("visionQuestionsList", d.questions);
+        $("visionEmpty").classList.add("hidden"); $("visionResult").classList.remove("hidden");
+        $("copyVisionBtn").classList.remove("hidden"); $("previewSummaryPdfBtn").classList.remove("hidden");
       }
       function renderLibrary() {
         const lib = loadJSON(LIB, []);
         $("libraryEmpty").classList.toggle("hidden", lib.length > 0);
-        $("libraryList").innerHTML = lib
-          .map((e) => {
-            const best = (e.exams || []).reduce(
-              (m, x) => Math.max(m, Math.round((x.score / x.total) * 100)),
-              -1,
-            );
-            const btn = "px-3 py-1.5 rounded-lg border text-[11px] font-bold";
-            return `<article class="glass rounded-2xl p-4 space-y-3" data-lib="${esc(e.libId)}">
+        $("libraryList").innerHTML = lib.map((e) => {
+          const best = (e.exams || []).reduce((m, x) => Math.max(m, Math.round((x.score / x.total) * 100)), -1);
+          const btn = "px-3 py-1.5 rounded-lg border text-[11px] font-bold";
+          return `<article class="glass rounded-2xl p-4 space-y-3" data-lib="${esc(e.libId)}">
             <div class="flex items-start justify-between gap-2"><div><h3 class="font-extrabold text-zinc-100 text-sm">${esc(e.subject)}</h3><p class="text-[11px] text-zinc-500">${esc(e.createdAt || "")}</p></div>${best >= 0 ? `<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">أفضل نتيجة ${best}%</span>` : ""}</div>
             <p class="text-xs text-zinc-300 leading-relaxed line-clamp-3">${esc((e.summary || "").slice(0, 240))}</p>
             <div class="text-[11px] text-zinc-400">📌 ${(e.keyPoints || []).length} نقطة • ❓ ${(e.questions || []).length} سؤال • 📝 ${(e.exams || []).length} امتحان</div>
@@ -3009,205 +2896,93 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
               <button type="button" data-lib-act="pdf" class="${btn} border-zinc-600 text-zinc-200">📄 PDF</button>
               <button type="button" data-lib-act="del" class="${btn} border-red-500/35 text-red-300">حذف</button>
             </div></article>`;
-          })
-          .join("");
+        }).join("");
       }
       $("libraryList").addEventListener("click", async (ev) => {
-        const b = ev.target.closest("[data-lib-act]");
-        if (!b) return;
+        const b = ev.target.closest("[data-lib-act]"); if (!b) return;
         const id = b.closest("[data-lib]").dataset.lib;
-        let lib = loadJSON(LIB, []);
-        const e = lib.find((x) => x.libId === id);
-        if (!e) return;
+        let lib = loadJSON(LIB, []); const e = lib.find((x) => x.libId === id); if (!e) return;
         const act = b.dataset.libAct;
         if (act === "del") {
-          if (!b.dataset.armed) {
-            b.dataset.armed = "1";
-            b.textContent = "تأكيد الحذف؟";
-            setTimeout(() => {
-              if (b.isConnected) {
-                delete b.dataset.armed;
-                b.textContent = "حذف";
-              }
-            }, 3000);
-            return;
-          }
-          saveJSON(
-            LIB,
-            lib.filter((x) => x.libId !== id),
-          );
-          renderLibrary();
-          toast("تم حذف الملخص", "info");
-          return;
+          if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "تأكيد الحذف؟"; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = "حذف"; } }, 3000); return; }
+          saveJSON(LIB, lib.filter((x) => x.libId !== id)); renderLibrary(); toast("تم حذف الملخص", "info"); return;
         }
-        state.lastVisionSummary = { ...e };
-        saveJSON(KEYS.lastSummary, state.lastVisionSummary);
-        updateQuizAvailability();
-        if (act === "open") {
-          showSummary(e);
-          document.querySelector('[data-tab="vision"]').click();
-        }
+        state.lastVisionSummary = { ...e }; saveJSON(KEYS.lastSummary, state.lastVisionSummary); updateQuizAvailability();
+        if (act === "open") { showSummary(e); document.querySelector('[data-tab="vision"]').click(); }
         if (act === "exam") document.querySelector('[data-tab="quiz"]').click();
         if (act === "pdf") {
           toast("جارٍ إنشاء الـ PDF...", "info");
-          try {
-            if (typeof html2pdf === "undefined") throw 0;
-            await renderSummaryPdf(e);
-            toast("تم حفظ الـ PDF 📄", "success");
-          } catch {
-            printSummary(e);
-          }
+          try { if (typeof html2pdf === "undefined") throw 0; await renderSummaryPdf(e); toast("تم حفظ الـ PDF 📄", "success"); } catch { printSummary(e); }
         }
       });
-      document
-        .querySelector('[data-tab="library"]')
-        .addEventListener("click", renderLibrary);
+      document.querySelector('[data-tab="library"]').addEventListener("click", renderLibrary);
 
       // وضع الامتحان: مؤقت تنازلي (90 ثانية لكل سؤال) + تقرير نقاط الضعف
-      let examTimer = null,
-        examStart = 0;
+      let examTimer = null, examStart = 0;
       function startExam() {
-        clearInterval(examTimer);
-        state.examExpired = false;
-        const total = state.currentQuiz.length * 90;
-        examStart = Date.now();
-        const end = examStart + total * 1000,
-          bar = $("examBar");
+        clearInterval(examTimer); state.examExpired = false;
+        const total = state.currentQuiz.length * 90; examStart = Date.now();
+        const end = examStart + total * 1000, bar = $("examBar");
         bar.classList.remove("hidden");
         const tick = () => {
           const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-          $("examClock").textContent = fmtClock(left);
-          $("examFill").style.width = (left / total) * 100 + "%";
+          $("examClock").textContent = fmtClock(left); $("examFill").style.width = (left / total) * 100 + "%";
           bar.classList.toggle("exam-low", left <= 60);
-          if (left <= 0) {
-            clearInterval(examTimer);
-            state.examExpired = true;
-            toast("⏱ انتهى الوقت! جارٍ التصحيح", "error");
-            const sb = $("submitQuizBtn");
-            if (!sb.disabled) sb.click();
-          }
+          if (left <= 0) { clearInterval(examTimer); state.examExpired = true; toast("⏱ انتهى الوقت! جارٍ التصحيح", "error"); const sb = $("submitQuizBtn"); if (!sb.disabled) sb.click(); }
         };
-        tick();
-        examTimer = setInterval(tick, 1000);
+        tick(); examTimer = setInterval(tick, 1000);
       }
       const _renderQuiz = renderQuiz;
-      renderQuiz = function () {
-        _renderQuiz();
-        startExam();
-      };
+      renderQuiz = function () { _renderQuiz(); startExam(); };
       function finishExam(score) {
-        clearInterval(examTimer);
-        $("examBar").classList.add("hidden");
-        const total = state.currentQuiz.length,
-          wrong = window.__wrong || [];
-        const secs = Math.round((Date.now() - examStart) / 1000),
-          pct = Math.round((score / total) * 100);
-        const cell = (v, l) =>
-          `<div class="rounded-xl bg-obsidian-900/70 border border-zinc-800 p-2"><div class="text-lg font-black text-aurum-300">${v}</div><div class="text-[10px] text-zinc-400">${l}</div></div>`;
-        $("quizResult").insertAdjacentHTML(
-          "beforeend",
-          `<div class="grid grid-cols-3 gap-2 text-center pt-2">${cell(pct + "%", "النسبة")}${cell(fmtClock(secs), "الوقت المستغرق")}${cell(wrong.length, "أخطاء")}</div>` +
-            (wrong.length
-              ? `<div class="pt-2"><h4 class="text-xs font-extrabold text-red-300 mb-1">🎯 نقاط الضعف (اتضافت للمراجعة)</h4><ul class="space-y-1 text-xs text-zinc-300 list-disc pr-5">${wrong.map((q) => `<li>${esc(q.question)}</li>`).join("")}</ul></div>`
-              : ""),
-        );
-        const lib = loadJSON(LIB, []),
-          e = lib.find((x) => x.libId === state.lastVisionSummary?.libId);
-        if (e) {
-          (e.exams ||= []).push({ score, total, secs, date: dateKey() });
-          saveJSON(LIB, lib);
-        }
+        clearInterval(examTimer); $("examBar").classList.add("hidden");
+        const total = state.currentQuiz.length, wrong = window.__wrong || [];
+        const secs = Math.round((Date.now() - examStart) / 1000), pct = Math.round((score / total) * 100);
+        const cell = (v, l) => `<div class="rounded-xl bg-obsidian-900/70 border border-zinc-800 p-2"><div class="text-lg font-black text-aurum-300">${v}</div><div class="text-[10px] text-zinc-400">${l}</div></div>`;
+        $("quizResult").insertAdjacentHTML("beforeend", `<div class="grid grid-cols-3 gap-2 text-center pt-2">${cell(pct + "%", "النسبة")}${cell(fmtClock(secs), "الوقت المستغرق")}${cell(wrong.length, "أخطاء")}</div>` +
+          (wrong.length ? `<div class="pt-2"><h4 class="text-xs font-extrabold text-red-300 mb-1">🎯 نقاط الضعف (اتضافت للمراجعة)</h4><ul class="space-y-1 text-xs text-zinc-300 list-disc pr-5">${wrong.map((q) => `<li>${esc(q.question)}</li>`).join("")}</ul></div>` : ""));
+        const lib = loadJSON(LIB, []), e = lib.find((x) => x.libId === state.lastVisionSummary?.libId);
+        if (e) { (e.exams ||= []).push({ score, total, secs, date: dateKey() }); saveJSON(LIB, lib); }
       }
 
       // نسخة احتياطية
       let pendingImport = null;
       $("exportBackupBtn").addEventListener("click", () => {
         const { apiKey, ...settings } = state.settings;
-        const data = {
-          blocks: state.blocks,
-          logs: state.logs,
-          settings,
-          review: state.reviewCards,
-          lastSummary: state.lastVisionSummary,
-          library: loadJSON(LIB, []),
-        };
+        const data = { blocks: state.blocks, logs: state.logs, settings, review: state.reviewCards, lastSummary: state.lastVisionSummary, library: loadJSON(LIB, []) };
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(
-          new Blob(
-            [
-              JSON.stringify(
-                {
-                  app: "aurum-study",
-                  version: 1,
-                  exportedAt: new Date().toISOString(),
-                  data,
-                },
-                null,
-                2,
-              ),
-            ],
-            { type: "application/json" },
-          ),
-        );
-        a.download = `aurum-backup-${dateKey()}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        toast("تم تصدير النسخة الاحتياطية 💾", "success");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "aurum-study", version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: "application/json" }));
+        a.download = `aurum-backup-${dateKey()}.json`; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("تم تصدير النسخة الاحتياطية 💾", "success");
       });
-      $("importBackupBtn").addEventListener("click", () =>
-        $("importBackupFile").click(),
-      );
+      $("importBackupBtn").addEventListener("click", () => $("importBackupFile").click());
       $("importBackupFile").addEventListener("change", async (e) => {
-        const f = e.target.files[0];
-        e.target.value = "";
-        if (!f) return;
+        const f = e.target.files[0]; e.target.value = ""; if (!f) return;
         try {
-          const j = JSON.parse(await f.text());
-          if (j.app !== "aurum-study" || !j.data) throw 0;
-          pendingImport = j.data;
-          const d = j.data;
-          $("importConfirmText").textContent =
-            `النسخة فيها ${(d.blocks || []).length} جلسة، ${(d.logs || []).length} سجل، ${(d.review || []).length} بطاقة مراجعة، و${(d.library || []).length} ملخص. هيتم استبدال بياناتك الحالية.`;
+          const j = JSON.parse(await f.text()); if (j.app !== "aurum-study" || !j.data) throw 0;
+          pendingImport = j.data; const d = j.data;
+          $("importConfirmText").textContent = `النسخة فيها ${(d.blocks || []).length} جلسة، ${(d.logs || []).length} سجل، ${(d.review || []).length} بطاقة مراجعة، و${(d.library || []).length} ملخص. هيتم استبدال بياناتك الحالية.`;
           $("importConfirm").classList.remove("hidden");
-        } catch {
-          toast("الملف ده مش نسخة احتياطية صالحة", "error");
-        }
+        } catch { toast("الملف ده مش نسخة احتياطية صالحة", "error"); }
       });
-      $("importCancelBtn").addEventListener("click", () => {
-        pendingImport = null;
-        $("importConfirm").classList.add("hidden");
-      });
+      $("importCancelBtn").addEventListener("click", () => { pendingImport = null; $("importConfirm").classList.add("hidden"); });
       $("importApplyBtn").addEventListener("click", () => {
-        const d = pendingImport;
-        if (!d) return;
+        const d = pendingImport; if (!d) return;
         if (d.blocks) saveJSON(KEYS.blocks, d.blocks);
         if (d.logs) saveJSON(KEYS.logs, d.logs);
         if (d.review) saveJSON(KEYS.review, d.review);
         if (d.library) saveJSON(LIB, d.library);
         saveJSON(KEYS.lastSummary, d.lastSummary ?? null);
-        if (d.settings)
-          saveJSON(KEYS.settings, {
-            ...d.settings,
-            apiKey: state.settings.apiKey,
-            model: state.settings.model,
-            status: state.settings.status,
-          });
-        toast("تم الاستيراد، جارٍ إعادة التحميل...", "success");
-        setTimeout(() => location.reload(), 900);
+        if (d.settings) saveJSON(KEYS.settings, { ...d.settings, apiKey: state.settings.apiKey, model: state.settings.model, status: state.settings.status });
+        toast("تم الاستيراد، جارٍ إعادة التحميل...", "success"); setTimeout(() => location.reload(), 900);
       });
 
       // ===== ميزة جديدة: الهدف اليومي =====
-      const getGoal = () =>
-        Math.max(10, Number(state.settings.dailyGoal) || 60);
+      const getGoal = () => Math.max(10, Number(state.settings.dailyGoal) || 60);
       const todayMinutes = () =>
-        state.logs
-          .filter((l) => l.date === dateKey())
-          .reduce((a, b) => a + b.minutes, 0);
+        state.logs.filter((l) => l.date === dateKey()).reduce((a, b) => a + b.minutes, 0);
       function renderGoal() {
-        const g = getGoal(),
-          t = todayMinutes();
+        const g = getGoal(), t = todayMinutes();
         const pct = Math.min(100, Math.round((t / g) * 100));
         document.getElementById("goalBar").style.width = pct + "%";
         document.getElementById("goalFill").style.width = pct + "%";
@@ -3216,16 +2991,11 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
         const inp = document.getElementById("goalInput");
         if (document.activeElement !== inp) inp.value = g;
         document.getElementById("goalMsg").textContent =
-          pct >= 100
-            ? "🎉 حققت هدف النهاردة! أي دقيقة زيادة مكسب."
-            : pct >= 60
-              ? "قربت جدًا، كمّل!"
-              : pct > 0
-                ? "بداية ممتازة، استمر."
-                : "حدّد كام دقيقة عايز تذاكر النهاردة وتابع تقدمك لحظة بلحظة.";
-        document
-          .getElementById("goalCard")
-          .classList.toggle("goal-done", pct >= 100);
+          pct >= 100 ? "🎉 حققت هدف النهاردة! أي دقيقة زيادة مكسب."
+          : pct >= 60 ? "قربت جدًا، كمّل!"
+          : pct > 0 ? "بداية ممتازة، استمر."
+          : "حدّد كام دقيقة عايز تذاكر النهاردة وتابع تقدمك لحظة بلحظة.";
+        document.getElementById("goalCard").classList.toggle("goal-done", pct >= 100);
         document.querySelectorAll(".goal-preset").forEach((b) => {
           const on = Number(b.dataset.goal) === g;
           b.classList.toggle("border-aurum-400", on);
@@ -3233,27 +3003,16 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
         });
       }
       function setGoal(v) {
-        state.settings.dailyGoal = Math.max(
-          10,
-          Math.min(720, Math.round(Number(v) || 60)),
-        );
+        state.settings.dailyGoal = Math.max(10, Math.min(720, Math.round(Number(v) || 60)));
         saveJSON(KEYS.settings, state.settings);
         renderGoal();
       }
-      document
-        .querySelectorAll(".goal-preset")
-        .forEach((b) =>
-          b.addEventListener("click", () => setGoal(b.dataset.goal)),
-        );
-      document
-        .getElementById("goalInput")
-        .addEventListener("change", (e) => setGoal(e.target.value));
+      document.querySelectorAll(".goal-preset").forEach((b) =>
+        b.addEventListener("click", () => setGoal(b.dataset.goal)));
+      document.getElementById("goalInput").addEventListener("change", (e) => setGoal(e.target.value));
 
       const _renderStats = renderStats;
-      renderStats = function () {
-        _renderStats();
-        renderGoal();
-      };
+      renderStats = function () { _renderStats(); renderGoal(); };
       const _addLog = addLog;
       addLog = function (subject, minutes) {
         const before = todayMinutes();
@@ -3277,12 +3036,8 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
       // Esc لإغلاق أي نافذة مفتوحة
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
-        [
-          "summaryPdfModal",
-          "settingsModal",
-          "rescueModal",
-          "blockModal",
-        ].forEach((id) => document.getElementById(id)?.classList.add("hidden"));
+        ["summaryPdfModal", "settingsModal", "rescueModal", "blockModal"].forEach((id) =>
+          document.getElementById(id)?.classList.add("hidden"));
       });
 
       // Init
@@ -3290,6 +3045,7 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
       updateStatusUI();
       updateTimerUI();
       renderBlocks();
+      restoreTimer();
       updateQuizAvailability();
       updateReviewBadge();
     </script>
