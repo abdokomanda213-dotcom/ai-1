@@ -1492,8 +1492,21 @@
           );
         }
         const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) throw new Error("استجابة Gemini فارغة أو غير مكتملة.");
+        const candidate = data?.candidates?.[0];
+        const text = candidate?.content?.parts
+          ?.map((part) => part.text || "")
+          .join("")
+          .trim();
+        if (!text) {
+          const reason = candidate?.finishReason;
+          if (reason === "MAX_TOKENS")
+            throw new Error(
+              "Gemini توقف قبل إكمال الإجابة بسبب حدّ المخرجات. قلّل عدد الأسئلة أو استخدم نموذج Flash.",
+            );
+          throw new Error(
+            `استجابة Gemini فارغة أو غير مكتملة${reason ? ` (السبب: ${reason})` : ""}. جرّب مرة أخرى.`,
+          );
+        }
         state.settings.status = "connected";
         saveJSON(KEYS.settings, state.settings);
         updateStatusUI();
@@ -2272,10 +2285,17 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
           };
           try {
             const raw = await callGemini([{ text: prompt }], schema, {
-              temperature: 0.35,
-              maxOutputTokens: 1400,
+              temperature: 0.25,
+              maxOutputTokens: 3000,
             });
-            const parsed = JSON.parse(raw);
+            let parsed;
+            try {
+              parsed = JSON.parse(raw);
+            } catch {
+              throw new Error(
+                "وصل رد غير مكتمل من Gemini ولم يمكن قراءة بيانات الامتحان. اضغط إنشاء الامتحان مرة أخرى؛ تم رفع حدّ طول الإجابة لتقليل حدوث المشكلة.",
+              );
+            }
             const questions = (parsed.questions || []).filter(
               (q) =>
                 q.question &&
