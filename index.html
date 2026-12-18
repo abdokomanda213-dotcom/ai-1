@@ -242,6 +242,25 @@
         </button>
         <button
           type="button"
+          data-tab="quiz"
+          class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl border border-transparent text-xs sm:text-sm font-bold text-zinc-300 hover:text-aurum-300 transition"
+        >
+          🧠 اختبر نفسك
+        </button>
+        <button
+          type="button"
+          data-tab="review"
+          class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl border border-transparent text-xs sm:text-sm font-bold text-zinc-300 hover:text-aurum-300 transition"
+        >
+          🔁 المراجعة الذكية
+          <span
+            id="reviewDueBadge"
+            class="mr-1 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300"
+            >0</span
+          >
+        </button>
+        <button
+          type="button"
           data-tab="stats"
           class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl border border-transparent text-xs sm:text-sm font-bold text-zinc-300 hover:text-aurum-300 transition"
         >
@@ -655,12 +674,6 @@
                 multiple
                 class="hidden"
               />
-              <p
-                id="visionUploadStatus"
-                class="hidden text-xs text-aurum-300 mt-2"
-              >
-                جارٍ تجهيز الصور...
-              </p>
               <p class="text-sm font-bold text-zinc-200">
                 اضغط لاختيار صور أو اسحبها هنا
               </p>
@@ -799,7 +812,118 @@
         </div>
       </section>
 
-      <!-- ================= TAB 3: STATS & 7-DAY CHART ================= -->
+      <!-- ================= TAB 3: AI QUIZ ================= -->
+      <section id="tab-quiz" class="tab-panel hidden space-y-5">
+        <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-aurum-300">
+                🧠 امتحان ذكي من محتوى الدرس
+              </h2>
+              <p class="text-xs text-zinc-400 mt-1">
+                الأسئلة تُنشأ من آخر ملخص حلّلته، مش من معلومات عامة.
+              </p>
+            </div>
+            <span
+              id="quizSourceLabel"
+              class="text-[11px] rounded-full border border-zinc-700 bg-obsidian-900 px-3 py-1.5 text-zinc-400"
+              >لا يوجد ملخص جاهز</span
+            >
+          </div>
+          <div
+            id="quizNoSummary"
+            class="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200"
+          >
+            حلّل صور الدرس أولاً من تبويب «صور الدروس والتلخيص»، وبعدها ارجع هنا
+            لإنشاء امتحان عليه.
+            <button
+              type="button"
+              data-go-tab="vision"
+              class="mt-3 block rounded-xl border border-amber-400/40 px-3 py-2 text-xs font-bold hover:bg-amber-500/10"
+            >
+              افتح تحليل الدروس
+            </button>
+          </div>
+          <div
+            id="quizReadyPanel"
+            class="hidden flex flex-wrap items-center gap-3"
+          >
+            <button
+              id="generateQuizBtn"
+              type="button"
+              class="rounded-2xl gold-gradient px-5 py-3 text-sm font-black text-obsidian-950"
+            >
+              ✨ أنشئ امتحانًا من 5 أسئلة
+            </button>
+            <span class="text-xs text-zinc-400"
+              >طلب واحد من Gemini، وبعدها التصحيح والمراجعة محليًا بدون استهلاك
+              API.</span
+            >
+          </div>
+          <div
+            id="quizLoading"
+            class="hidden rounded-2xl border border-aurum-500/20 bg-obsidian-900 p-4 text-sm text-aurum-300"
+          >
+            جاري إعداد الأسئلة من ملخص الدرس...
+          </div>
+          <div
+            id="quizError"
+            class="hidden rounded-xl border border-red-500/40 bg-red-950/30 p-3 text-xs text-red-200"
+          ></div>
+          <div id="quizQuestions" class="hidden space-y-4"></div>
+          <div id="quizSubmitWrap" class="hidden">
+            <button
+              id="submitQuizBtn"
+              type="button"
+              class="w-full rounded-2xl gold-gradient px-5 py-3 font-black text-obsidian-950"
+            >
+              تصحيح إجاباتي
+            </button>
+          </div>
+          <div
+            id="quizResult"
+            class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-2"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: SPACED REPETITION ================= -->
+      <section id="tab-review" class="tab-panel hidden space-y-5">
+        <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-aurum-300">
+                🔁 المراجعة الذكية
+              </h2>
+              <p class="text-xs text-zinc-400 mt-1">
+                راجع الأسئلة على فترات متباعدة لتثبيت المعلومات. الميزة تعمل
+                محليًا بدون API.
+              </p>
+            </div>
+            <div
+              class="rounded-2xl border border-aurum-500/25 bg-obsidian-900 px-4 py-2 text-center"
+            >
+              <div
+                id="reviewDueCount"
+                class="text-2xl font-black text-aurum-300"
+              >
+                0
+              </div>
+              <div class="text-[10px] text-zinc-400">مستحقة اليوم</div>
+            </div>
+          </div>
+          <div
+            id="reviewEmpty"
+            class="rounded-2xl border border-zinc-800 bg-obsidian-900/70 p-6 text-center text-sm text-zinc-400"
+          >
+            لسه مفيش بطاقات مراجعة. حل امتحانًا من تبويب «اختبر نفسك» عشان نضيف
+            الأسئلة للمراجعة.
+          </div>
+          <div id="reviewList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: STATS & 7-DAY CHART ================= -->
       <section id="tab-stats" class="tab-panel hidden space-y-6">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="glass rounded-2xl p-4">
@@ -1166,6 +1290,8 @@
         blocks: "aurum_final_blocks_v1",
         logs: "aurum_final_logs_v1",
         settings: "aurum_final_settings_v1",
+        review: "aurum_final_review_v1",
+        lastSummary: "aurum_final_last_summary_v1",
       };
       const RING_LEN = 2 * Math.PI * 88;
 
@@ -1196,6 +1322,9 @@
         }),
         activeBlockId: null,
         visionImages: [],
+        lastVisionSummary: loadJSON(KEYS.lastSummary, null),
+        reviewCards: loadJSON(KEYS.review, []),
+        currentQuiz: [],
         timer: {
           total: 25 * 60,
           left: 25 * 60,
@@ -1293,6 +1422,8 @@
             .getElementById(`tab-${btn.dataset.tab}`)
             .classList.remove("hidden");
           if (btn.dataset.tab === "stats") renderStats();
+          if (btn.dataset.tab === "quiz") updateQuizAvailability();
+          if (btn.dataset.tab === "review") renderReviewCards();
         });
       });
 
@@ -1321,7 +1452,11 @@
       }
 
       // Gemini API Call with explicit error reporting
-      async function callGemini(parts, responseSchema = null) {
+      async function callGemini(
+        parts,
+        responseSchema = null,
+        extraGenerationConfig = {},
+      ) {
         const apiKey = (state.settings.apiKey || "").trim();
         if (!apiKey) {
           throw new Error(
@@ -1331,14 +1466,12 @@
         const model = state.settings.model || "gemini-2.5-flash";
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const payload = { contents: [{ parts }] };
-        // Speed-oriented generation settings: shorter output and no extended reasoning on 2.5 Flash.
-        payload.generationConfig = { maxOutputTokens: 1800 };
-        if (model === "gemini-2.5-flash") {
-          payload.generationConfig.thinkingConfig = { thinkingBudget: 0 };
-        }
         if (responseSchema) {
-          payload.generationConfig.responseMimeType = "application/json";
-          payload.generationConfig.responseSchema = responseSchema;
+          payload.generationConfig = {
+            responseMimeType: "application/json",
+            responseSchema,
+            ...extraGenerationConfig,
+          };
         }
         const res = await fetch(url, {
           method: "POST",
@@ -1837,62 +1970,20 @@
       document
         .getElementById("visionDropzone")
         .addEventListener("click", () => visionInput.click());
-      // Compress lesson photos before sending them to Gemini to reduce upload time and payload size.
-      async function prepareVisionImage(file) {
-        const bitmap = await createImageBitmap(file);
-        const maxSide = 1280;
-        const scale = Math.min(
-          1,
-          maxSide / Math.max(bitmap.width, bitmap.height),
-        );
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-        const ctx = canvas.getContext("2d", { alpha: false });
-        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-        bitmap.close?.();
-        const blob = await new Promise((resolve) =>
-          canvas.toBlob(resolve, "image/jpeg", 0.74),
-        );
-        if (!blob)
-          throw new Error("تعذّر ضغط إحدى الصور. جرّب صورة بصيغة JPG أو PNG.");
-        const dataUrl = await new Promise((resolve, reject) => {
+      function addVisionFiles(files) {
+        Array.from(files).forEach((file) => {
+          if (!file.type.startsWith("image/")) return;
           const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => reject(new Error("تعذّرت قراءة الصورة."));
-          reader.readAsDataURL(blob);
+          reader.onload = () => {
+            state.visionImages.push({
+              mimeType: file.type,
+              base64: reader.result.split(",")[1],
+              url: reader.result,
+            });
+            renderVisionThumbs();
+          };
+          reader.readAsDataURL(file);
         });
-        return {
-          mimeType: "image/jpeg",
-          base64: dataUrl.split(",")[1],
-          url: dataUrl,
-        };
-      }
-      async function addVisionFiles(files) {
-        const imageFiles = Array.from(files).filter((file) =>
-          file.type.startsWith("image/"),
-        );
-        if (!imageFiles.length) return;
-        const toastEl = document.getElementById("visionUploadStatus");
-        if (toastEl) {
-          toastEl.textContent = "جارٍ تجهيز الصور وضغطها لتسريع التحليل...";
-          toastEl.classList.remove("hidden");
-        }
-        try {
-          const prepared = await Promise.all(
-            imageFiles.map(prepareVisionImage),
-          );
-          state.visionImages.push(...prepared);
-          renderVisionThumbs();
-          toast(
-            `تم تجهيز ${prepared.length} صورة وضغطها لتسريع الإرسال`,
-            "success",
-          );
-        } catch (err) {
-          toast(err.message || "تعذّر تجهيز الصور", "error");
-        } finally {
-          if (toastEl) toastEl.classList.add("hidden");
-        }
       }
       visionInput.addEventListener("change", (e) =>
         addVisionFiles(e.target.files),
@@ -1956,7 +2047,7 @@ summary: ملخص فعلي منظم للدرس.
 keyPoints: أهم الأفكار والمعلومات المحددة.
 definitions: التعريفات والقوانين والمعادلات والأمثلة الموجودة في المصدر.
 howToFinish: خطوات مذاكرة مرتبطة بمحتوى هذا الدرس تحديداً (مثل ترتيب المفاهيم والتدرب على المسائل الواردة)، لا نصائح عامة.
-questions: 5 أسئلة قصيرة ومباشرة من نفس المحتوى.`;
+questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحتوى.`;
           const parts = [{ text: prompt }];
           state.visionImages.forEach((img) =>
             parts.push({
@@ -1990,6 +2081,8 @@ questions: 5 أسئلة قصيرة ومباشرة من نفس المحتوى.`;
               ...data,
               createdAt: new Date().toLocaleString("ar-EG"),
             };
+            saveJSON(KEYS.lastSummary, state.lastVisionSummary);
+            updateQuizAvailability();
             document.getElementById("visionSummaryText").textContent =
               data.summary || "";
             const renderItems = (id, items) => {
@@ -2097,6 +2190,269 @@ questions: 5 أسئلة قصيرة ومباشرة من نفس المحتوى.`;
         document.execCommand("copy");
         ta.remove();
         toast("تم نسخ الملخص بالكامل", "success");
+      });
+
+      // AI Quiz + local spaced repetition (only quiz generation uses Gemini)
+      function updateQuizAvailability() {
+        const hasSummary = Boolean(
+          state.lastVisionSummary?.summary ||
+          state.lastVisionSummary?.keyPoints?.length,
+        );
+        document
+          .getElementById("quizNoSummary")
+          .classList.toggle("hidden", hasSummary);
+        document
+          .getElementById("quizReadyPanel")
+          .classList.toggle("hidden", !hasSummary);
+        document.getElementById("quizSourceLabel").textContent = hasSummary
+          ? `المصدر: ${state.lastVisionSummary.subject || "ملخص الدرس"}`
+          : "لا يوجد ملخص جاهز";
+        updateReviewBadge();
+      }
+
+      function updateReviewBadge() {
+        const due = state.reviewCards.filter(
+          (card) => card.dueDate <= dateKey(),
+        ).length;
+        const badge = document.getElementById("reviewDueBadge");
+        const count = document.getElementById("reviewDueCount");
+        if (badge) badge.textContent = due;
+        if (count) count.textContent = due;
+      }
+
+      document.querySelectorAll("[data-go-tab]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          document.querySelector(`[data-tab="${btn.dataset.goTab}"]`)?.click();
+        }),
+      );
+
+      document
+        .getElementById("generateQuizBtn")
+        .addEventListener("click", async () => {
+          const source = state.lastVisionSummary;
+          if (!source) {
+            toast("حلّل صور الدرس أولاً", "error");
+            return;
+          }
+          const btn = document.getElementById("generateQuizBtn");
+          const loading = document.getElementById("quizLoading");
+          const error = document.getElementById("quizError");
+          btn.disabled = true;
+          btn.classList.add("opacity-50");
+          loading.classList.remove("hidden");
+          error.classList.add("hidden");
+          document.getElementById("quizResult").classList.add("hidden");
+          document.getElementById("quizQuestions").classList.add("hidden");
+          document.getElementById("quizSubmitWrap").classList.add("hidden");
+
+          const prompt = `أنشئ امتحان اختيار من متعدد من محتوى الملخص التالي فقط. لا تستخدم معلومات خارجية ولا تخترع حقائق. اكتب 5 أسئلة متنوعة تقيس الفهم والتذكر. لكل سؤال 4 اختيارات، وحدد رقم الإجابة الصحيحة من 0 إلى 3، واكتب تفسيرًا قصيرًا مستندًا إلى الملخص. إذا لم يكف المحتوى لخمسة أسئلة، أنشئ العدد الممكن فقط.\nالمادة: ${source.subject || ""}\nالملخص: ${source.summary || ""}\nأهم النقاط: ${(source.keyPoints || []).join(" | ")}\nالتعريفات والقوانين: ${(source.definitions || []).join(" | ")}\nأسئلة المراجعة: ${(source.questions || []).join(" | ")}`;
+          const schema = {
+            type: "OBJECT",
+            properties: {
+              questions: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    question: { type: "STRING" },
+                    options: { type: "ARRAY", items: { type: "STRING" } },
+                    correctIndex: { type: "INTEGER" },
+                    explanation: { type: "STRING" },
+                  },
+                  required: [
+                    "question",
+                    "options",
+                    "correctIndex",
+                    "explanation",
+                  ],
+                },
+              },
+            },
+            required: ["questions"],
+          };
+          try {
+            const raw = await callGemini([{ text: prompt }], schema, {
+              temperature: 0.35,
+              maxOutputTokens: 1400,
+            });
+            const parsed = JSON.parse(raw);
+            const questions = (parsed.questions || []).filter(
+              (q) =>
+                q.question &&
+                Array.isArray(q.options) &&
+                q.options.length >= 2 &&
+                Number.isInteger(q.correctIndex) &&
+                q.correctIndex >= 0 &&
+                q.correctIndex < q.options.length,
+            );
+            if (!questions.length)
+              throw new Error(
+                "لم يتم إنشاء أسئلة صالحة. جرّب مرة أخرى أو أعد تحليل الملخص.",
+              );
+            state.currentQuiz = questions.map((q, i) => ({
+              ...q,
+              id: `quiz-${Date.now()}-${i}`,
+              selected: null,
+            }));
+            renderQuiz();
+            toast(
+              `تم إنشاء ${questions.length} أسئلة من ملخص الدرس`,
+              "success",
+            );
+          } catch (err) {
+            error.textContent = err.message || "تعذر إنشاء الامتحان.";
+            error.classList.remove("hidden");
+          } finally {
+            btn.disabled = false;
+            btn.classList.remove("opacity-50");
+            loading.classList.add("hidden");
+          }
+        });
+
+      function renderQuiz() {
+        const wrap = document.getElementById("quizQuestions");
+        wrap.innerHTML = state.currentQuiz
+          .map(
+            (q, qi) => `
+        <article class="rounded-2xl border border-zinc-800 bg-obsidian-900/80 p-4 space-y-3" data-quiz-id="${esc(q.id)}">
+          <h3 class="font-bold text-zinc-100 text-sm leading-relaxed">${qi + 1}. ${esc(q.question)}</h3>
+          <div class="grid gap-2">${q.options
+            .map(
+              (option, oi) => `
+            <label class="flex items-start gap-2 rounded-xl border border-zinc-700 bg-obsidian-800/70 p-3 text-xs text-zinc-200 cursor-pointer hover:border-aurum-500/50">
+              <input type="radio" name="${esc(q.id)}" value="${oi}" class="mt-0.5 accent-amber-400" />
+              <span>${esc(option)}</span>
+            </label>`,
+            )
+            .join("")}</div>
+          <div class="quiz-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        </article>`,
+          )
+          .join("");
+        wrap.classList.remove("hidden");
+        document.getElementById("quizSubmitWrap").classList.remove("hidden");
+        document.getElementById("submitQuizBtn").disabled = false;
+        document.getElementById("submitQuizBtn").classList.remove("opacity-50");
+        document.getElementById("submitQuizBtn").textContent = "تصحيح إجاباتي";
+      }
+
+      document.getElementById("submitQuizBtn").addEventListener("click", () => {
+        if (!state.currentQuiz.length) return;
+        const unanswered = state.currentQuiz.some(
+          (q) => !document.querySelector(`input[name="${q.id}"]:checked`),
+        );
+        if (unanswered) {
+          toast("جاوب على كل الأسئلة الأول", "error");
+          return;
+        }
+        let score = 0;
+        state.currentQuiz.forEach((q) => {
+          const selected = Number(
+            document.querySelector(`input[name="${q.id}"]:checked`).value,
+          );
+          const correct = selected === q.correctIndex;
+          if (correct) score++;
+          const card = document.querySelector(`[data-quiz-id="${q.id}"]`);
+          card
+            .querySelectorAll("input")
+            .forEach((input) => (input.disabled = true));
+          const feedback = card.querySelector(".quiz-feedback");
+          feedback.className = `quiz-feedback rounded-xl p-3 text-xs leading-relaxed ${correct ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : "border border-red-500/30 bg-red-500/10 text-red-200"}`;
+          feedback.innerHTML = `${correct ? "✓ إجابة صحيحة" : `✕ إجابة غير صحيحة — الصحيحة: ${esc(q.options[q.correctIndex])}`}<br><span class="text-zinc-300">${esc(q.explanation)}</span>`;
+          feedback.classList.remove("hidden");
+          const exists = state.reviewCards.some(
+            (c) => c.sourceQuestionId === q.id,
+          );
+          if (!exists)
+            state.reviewCards.unshift({
+              id: `review-${Date.now()}-${q.id}`,
+              sourceQuestionId: q.id,
+              subject: state.lastVisionSummary?.subject || "مراجعة الدرس",
+              question: q.question,
+              answer: q.options[q.correctIndex],
+              explanation: q.explanation,
+              dueDate: dateKey(new Date(Date.now() + 86400000)),
+              intervalDays: 1,
+              repetitions: 0,
+            });
+        });
+        saveJSON(KEYS.review, state.reviewCards);
+        updateReviewBadge();
+        const result = document.getElementById("quizResult");
+        result.innerHTML = `<div class="text-xl font-black text-emerald-300">نتيجتك: ${score} / ${state.currentQuiz.length}</div><p class="text-sm text-zinc-200">${score === state.currentQuiz.length ? "ممتاز! إجاباتك كلها صحيحة 👏" : score >= Math.ceil(state.currentQuiz.length * 0.6) ? "شغل كويس! راجع الأسئلة اللي غلطت فيها." : "محتاج مراجعة إضافية. البطاقات اتضافت لقائمة المراجعة."}</p><p class="text-xs text-zinc-400">تمت إضافة أسئلة الامتحان إلى المراجعة الذكية بدون طلبات API إضافية.</p><button type="button" id="goReviewFromResult" class="mt-2 rounded-xl border border-aurum-500/40 px-3 py-2 text-xs font-bold text-aurum-300">افتح المراجعة الذكية</button>`;
+        result.classList.remove("hidden");
+        document
+          .getElementById("goReviewFromResult")
+          .addEventListener("click", () =>
+            document.querySelector('[data-tab="review"]').click(),
+          );
+        document.getElementById("submitQuizBtn").disabled = true;
+        document.getElementById("submitQuizBtn").classList.add("opacity-50");
+        document.getElementById("submitQuizBtn").textContent = "تم التصحيح";
+      });
+
+      function renderReviewCards() {
+        const list = document.getElementById("reviewList");
+        const empty = document.getElementById("reviewEmpty");
+        const today = dateKey();
+        const dueCards = state.reviewCards.filter(
+          (card) => card.dueDate <= today,
+        );
+        const laterCards = state.reviewCards.filter(
+          (card) => card.dueDate > today,
+        );
+        updateReviewBadge();
+        empty.classList.toggle("hidden", state.reviewCards.length > 0);
+        list.innerHTML = [...dueCards, ...laterCards]
+          .map((card) => {
+            const due = card.dueDate <= today;
+            return `<article class="rounded-2xl border ${due ? "border-amber-500/35" : "border-zinc-800"} bg-obsidian-900/80 p-4 space-y-3" data-review-id="${esc(card.id)}">
+          <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] font-bold text-aurum-300">${esc(card.subject)}</span><span class="text-[10px] ${due ? "text-amber-300" : "text-zinc-500"}">${due ? "مستحقة للمراجعة الآن" : `موعدها ${esc(card.dueDate)}`}</span></div>
+          <h3 class="text-sm font-bold text-zinc-100">${esc(card.question)}</h3>
+          <button type="button" data-review-action="reveal" class="rounded-xl border border-zinc-700 px-3 py-2 text-xs font-bold text-zinc-200 hover:border-aurum-400">إظهار الإجابة</button>
+          <div class="review-answer hidden rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-xs leading-relaxed text-emerald-100"><strong>الإجابة:</strong> ${esc(card.answer)}<br><span class="text-zinc-300">${esc(card.explanation || "")}</span></div>
+          <div class="review-grades hidden flex flex-wrap gap-2">
+            <button type="button" data-review-action="again" class="rounded-xl border border-red-500/35 bg-red-500/10 px-3 py-2 text-xs font-bold text-red-200">صعبة — راجع غدًا</button>
+            <button type="button" data-review-action="good" class="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-200">جيدة — بعد 3 أيام</button>
+            <button type="button" data-review-action="easy" class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-200">سهلة — بعد أسبوع</button>
+          </div>
+        </article>`;
+          })
+          .join("");
+      }
+
+      document.getElementById("reviewList").addEventListener("click", (e) => {
+        const button = e.target.closest("[data-review-action]");
+        if (!button) return;
+        const cardEl = button.closest("[data-review-id]");
+        const card = state.reviewCards.find(
+          (item) => item.id === cardEl.dataset.reviewId,
+        );
+        if (!card) return;
+        const action = button.dataset.reviewAction;
+        if (action === "reveal") {
+          cardEl.querySelector(".review-answer").classList.remove("hidden");
+          cardEl.querySelector(".review-grades").classList.remove("hidden");
+          button.classList.add("hidden");
+          return;
+        }
+        const days =
+          action === "again"
+            ? 1
+            : action === "good"
+              ? card.intervalDays <= 1
+                ? 3
+                : Math.min(30, Math.round(card.intervalDays * 2))
+              : card.intervalDays <= 1
+                ? 7
+                : Math.min(60, Math.round(card.intervalDays * 2.5));
+        card.intervalDays = days;
+        card.repetitions = (card.repetitions || 0) + 1;
+        card.dueDate = dateKey(new Date(Date.now() + days * 86400000));
+        card.lastReviewed = dateKey();
+        saveJSON(KEYS.review, state.reviewCards);
+        renderReviewCards();
+        toast(`تم تحديد المراجعة القادمة بعد ${days} يوم`, "success");
       });
 
       // Stats & 7-Day Chart
@@ -2221,6 +2577,8 @@ questions: 5 أسئلة قصيرة ومباشرة من نفس المحتوى.`;
       updateStatusUI();
       updateTimerUI();
       renderBlocks();
+      updateQuizAvailability();
+      updateReviewBadge();
     </script>
   </body>
 </html>
