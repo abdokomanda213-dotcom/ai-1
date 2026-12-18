@@ -2,8 +2,15 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Aurum Study AI — مساعد المذاكرة الذكي</title>
+    <meta
+      name="claude:search"
+      content="تطبيق ويب عربي لتنظيم المذاكرة: مخطط جلسات ومؤقت بومودورو، تلخيص صور الدروس بالذكاء الاصطناعي مع حفظ الملخص كملف PDF، اختبارات ذاتية، مراجعة متباعدة، وإحصاءات مع هدف يومي. بتصميم داكن ذهبي. يشبه تطبيقات Pomodoro وAnki."
+    />
     <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +18,8 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+    <!-- html2pdf.js: حفظ PDF مباشر بدون نوافذ منبثقة -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -151,6 +160,92 @@
       #summaryPdfPreview li {
         margin-bottom: 0.45rem;
       }
+      #pdfRenderRoot h2 {
+        font-size: 1.05rem;
+        color: #8a6518;
+        border-bottom: 1px solid #e7d7a5;
+        padding-bottom: 0.35rem;
+        margin: 1.1rem 0 0.45rem;
+      }
+      #summaryPdfPreview ol,
+      #pdfRenderRoot ol {
+        padding-right: 1.3rem;
+        list-style: decimal;
+      }
+      #pdfRenderRoot ul {
+        padding-right: 1.3rem;
+        list-style: disc;
+      }
+      #pdfRenderRoot li {
+        margin-bottom: 0.45rem;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      button {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:not(:disabled):active {
+        transform: scale(0.97);
+      }
+      button,
+      select,
+      input,
+      textarea {
+        transition:
+          border-color 0.15s,
+          background-color 0.15s,
+          opacity 0.15s,
+          transform 0.1s,
+          box-shadow 0.15s;
+      }
+      :focus-visible {
+        outline: 2px solid #f3d06b;
+        outline-offset: 2px;
+        border-radius: 10px;
+      }
+      .glass {
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .glass:hover {
+        border-color: rgba(212, 175, 55, 0.28);
+      }
+      .tab-panel:not(.hidden) {
+        animation: slideUpFade 0.28s ease-out;
+      }
+      #summaryPdfModal:not(.hidden),
+      #settingsModal:not(.hidden),
+      #rescueModal:not(.hidden),
+      #blockModal:not(.hidden) {
+        animation: fadeIn 0.18s ease-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      #goalBar {
+        transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .goal-done {
+        box-shadow:
+          0 0 0 1px rgba(52, 211, 153, 0.45),
+          0 0 24px rgba(52, 211, 153, 0.12);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
     </style>
   </head>
   <body class="antialiased selection:bg-aurum-500/30 selection:text-aurum-300">
@@ -266,6 +361,9 @@
         >
           📊 الإحصاءات وسجل 7 أيام
         </button>
+      </div>
+      <div class="h-[3px] bg-zinc-800/80" aria-hidden="true">
+        <div id="goalBar" class="h-full gold-gradient" style="width: 0%"></div>
       </div>
     </header>
 
@@ -925,6 +1023,76 @@
 
       <!-- ================= TAB 5: STATS & 7-DAY CHART ================= -->
       <section id="tab-stats" class="tab-panel hidden space-y-6">
+        <div id="goalCard" class="glass rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-zinc-100">
+                🎯 هدفك اليومي
+              </h3>
+              <p id="goalMsg" class="text-xs text-zinc-400 mt-0.5">
+                حدّد كام دقيقة عايز تذاكر النهاردة وتابع تقدمك لحظة بلحظة.
+              </p>
+            </div>
+            <div class="text-left">
+              <div class="text-2xl font-black text-aurum-300">
+                <span id="goalPct">0</span>%
+              </div>
+              <div id="goalText" class="text-[11px] text-zinc-400">
+                0 / 60 دقيقة
+              </div>
+            </div>
+          </div>
+          <div
+            class="h-3 rounded-full bg-obsidian-900 border border-zinc-800 overflow-hidden"
+          >
+            <div
+              id="goalFill"
+              class="h-full gold-gradient rounded-full transition-all duration-700"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold text-zinc-400">الهدف:</span>
+            <button
+              type="button"
+              data-goal="30"
+              class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400"
+            >
+              30 د
+            </button>
+            <button
+              type="button"
+              data-goal="60"
+              class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400"
+            >
+              60 د
+            </button>
+            <button
+              type="button"
+              data-goal="120"
+              class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400"
+            >
+              120 د
+            </button>
+            <button
+              type="button"
+              data-goal="180"
+              class="goal-preset px-2.5 py-1 rounded-lg bg-obsidian-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:border-aurum-400"
+            >
+              180 د
+            </button>
+            <input
+              id="goalInput"
+              type="number"
+              min="10"
+              max="720"
+              step="5"
+              aria-label="الهدف اليومي بالدقائق"
+              class="w-20 px-2 py-1 rounded-lg bg-obsidian-900 border border-zinc-700 text-xs font-bold text-aurum-300 text-center"
+            />
+          </div>
+        </div>
+
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="glass rounded-2xl p-4">
             <div class="text-xs text-zinc-400">إجمالي الساعات</div>
@@ -1275,11 +1443,18 @@
             رجوع
           </button>
           <button
+            id="printSummaryPdfBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-aurum-500/40 text-aurum-300 text-sm font-bold hover:bg-aurum-500/10"
+          >
+            🖨 طباعة
+          </button>
+          <button
             id="downloadSummaryPdfBtn"
             type="button"
             class="px-5 py-2.5 rounded-xl gold-gradient text-obsidian-950 text-sm font-black"
           >
-            ⬇ حفظ / تحميل PDF
+            <span id="downloadPdfLabel">⬇ تحميل PDF</span>
           </button>
         </div>
       </div>
@@ -1492,21 +1667,8 @@
           );
         }
         const data = await res.json();
-        const candidate = data?.candidates?.[0];
-        const text = candidate?.content?.parts
-          ?.map((part) => part.text || "")
-          .join("")
-          .trim();
-        if (!text) {
-          const reason = candidate?.finishReason;
-          if (reason === "MAX_TOKENS")
-            throw new Error(
-              "Gemini توقف قبل إكمال الإجابة بسبب حدّ المخرجات. قلّل عدد الأسئلة أو استخدم نموذج Flash.",
-            );
-          throw new Error(
-            `استجابة Gemini فارغة أو غير مكتملة${reason ? ` (السبب: ${reason})` : ""}. جرّب مرة أخرى.`,
-          );
-        }
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error("استجابة Gemini فارغة أو غير مكتملة.");
         state.settings.status = "connected";
         saveJSON(KEYS.settings, state.settings);
         updateStatusUI();
@@ -2127,9 +2289,9 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
         });
 
       function buildSummaryDocument(data) {
-        const section = (title, items) =>
+        const section = (title, items, ordered) =>
           items?.length
-            ? `<section><h2>${title}</h2><ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>`
+            ? `<section><h2>${title}</h2><${ordered ? "ol" : "ul"}>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</${ordered ? "ol" : "ul"}></section>`
             : "";
         return `<div style="font-family:Cairo,Tahoma,sans-serif;direction:rtl;text-align:right;color:#172033;line-height:1.9">
         <header style="border-bottom:3px solid #c59a2e;padding-bottom:14px;margin-bottom:20px">
@@ -2141,7 +2303,7 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
         ${section("📌 أهم النقاط والمفاهيم", data.keyPoints)}
         ${section("📚 التعريفات والقوانين والأمثلة", data.definitions)}
         ${section("🎯 خطة مذاكرة هذا الدرس", data.howToFinish)}
-        ${section("❓ أسئلة المراجعة", data.questions)}
+        ${section("❓ أسئلة المراجعة", data.questions, true)}
         <footer style="border-top:1px solid #cbd5e1;margin-top:28px;padding-top:10px;font-size:10px;color:#64748b">تم إعداد هذا الملخص اعتماداً على الصور التي رفعها المستخدم. راجع الصورة الأصلية عند وجود جزء غير واضح.</footer>
       </div>`;
       }
@@ -2161,26 +2323,121 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
       document
         .getElementById("cancelSummaryPdfBtn")
         .addEventListener("click", closePdfPreview);
-      document
-        .getElementById("downloadSummaryPdfBtn")
-        .addEventListener("click", () => {
-          const data = state.lastVisionSummary;
-          if (!data) return;
-          const printWindow = window.open("", "_blank");
-          if (!printWindow) {
-            toast("اسمح بفتح النوافذ المنبثقة لحفظ PDF", "error");
-            return;
-          }
-          printWindow.document.open();
-          printWindow.document
-            .write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(data.subject)} - ملخص Aurum</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+      // ===== حفظ PDF محسّن: تحميل مباشر (A4، ترقيم صفحات، بدون نوافذ منبثقة) + طباعة احتياطية =====
+      const safeFileName = (t) =>
+        String(t || "summary")
+          .replace(/[\\/:*?"<>|]+/g, "")
+          .trim()
+          .slice(0, 60) || "summary";
+
+      async function renderSummaryPdf(data) {
+        const root = document.createElement("div");
+        root.id = "pdfRenderRoot";
+        root.setAttribute("dir", "rtl");
+        root.style.cssText =
+          "position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#172033;padding:0 6px;";
+        root.innerHTML = buildSummaryDocument(data);
+        document.body.appendChild(root);
+        try {
+          if (document.fonts?.ready) await document.fonts.ready;
+          await html2pdf()
+            .set({
+              margin: [14, 12, 18, 12],
+              filename: `${safeFileName(data.subject)} - Aurum - ${dateKey()}.pdf`,
+              image: { type: "jpeg", quality: 0.98 },
+              html2canvas: {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: "#ffffff",
+                windowWidth: 794,
+              },
+              jsPDF: {
+                unit: "mm",
+                format: "a4",
+                orientation: "portrait",
+                compress: true,
+              },
+              pagebreak: {
+                mode: ["css", "legacy"],
+                avoid: ["li", "h2", "header", "footer"],
+              },
+            })
+            .from(root)
+            .toPdf()
+            .get("pdf")
+            .then((pdf) => {
+              const n = pdf.internal.getNumberOfPages();
+              const w = pdf.internal.pageSize.getWidth();
+              const h = pdf.internal.pageSize.getHeight();
+              pdf.setFontSize(9);
+              pdf.setTextColor(130);
+              for (let i = 1; i <= n; i++) {
+                pdf.setPage(i);
+                pdf.text(`${i} / ${n}`, w / 2, h - 9, { align: "center" });
+              }
+            })
+            .save();
+        } finally {
+          root.remove();
+        }
+      }
+
+      function printSummary(data) {
+        const frame = document.createElement("iframe");
+        frame.style.cssText =
+          "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
+        document.body.appendChild(frame);
+        const doc = frame.contentWindow.document;
+        doc.open();
+        doc.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(data.subject)} - ملخص Aurum</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
         @page{size:A4;margin:18mm}*{box-sizing:border-box}body{font-family:Cairo,Tahoma,sans-serif;direction:rtl;color:#172033;font-size:12pt;line-height:1.9}
-        h1{font-size:25pt;margin:5px 0;color:#172033}h2{font-size:16pt;color:#8a6518;border-bottom:1px solid #e7d7a5;padding-bottom:5px;margin:22px 0 8px}
-        ul{padding-right:22px}li{margin:0 0 8px;break-inside:avoid}section{break-inside:avoid}header{border-bottom:3px solid #c59a2e;padding-bottom:14px;margin-bottom:20px}
+        h1{font-size:25pt;margin:5px 0;color:#172033}h2{font-size:16pt;color:#8a6518;border-bottom:1px solid #e7d7a5;padding-bottom:5px;margin:22px 0 8px;break-after:avoid}
+        ul{padding-right:22px}ol{padding-right:24px}li{margin:0 0 8px;break-inside:avoid}header{border-bottom:3px solid #c59a2e;padding-bottom:14px;margin-bottom:20px}
         footer{border-top:1px solid #cbd5e1;margin-top:28px;padding-top:10px;font-size:9pt;color:#64748b}
         @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-      </style></head><body>${buildSummaryDocument(data)}<script>window.onload=()=>setTimeout(()=>window.print(),500);<\/script></body></html>`);
-          printWindow.document.close();
+      </style></head><body>${buildSummaryDocument(data)}</body></html>`);
+        doc.close();
+        const go = () => {
+          try {
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+          } catch {
+            toast("تعذّرت الطباعة من هذا المتصفح", "error");
+          }
+          setTimeout(() => frame.remove(), 60000);
+        };
+        setTimeout(go, 700);
+      }
+
+      document
+        .getElementById("downloadSummaryPdfBtn")
+        .addEventListener("click", async () => {
+          const data = state.lastVisionSummary;
+          if (!data) return;
+          const btn = document.getElementById("downloadSummaryPdfBtn");
+          const label = document.getElementById("downloadPdfLabel");
+          btn.disabled = true;
+          btn.classList.add("opacity-60");
+          label.textContent = "جارٍ إنشاء الملف...";
+          try {
+            if (typeof html2pdf === "undefined")
+              throw new Error("pdf-lib-missing");
+            await renderSummaryPdf(data);
+            toast("تم حفظ الـ PDF بنجاح 📄", "success");
+          } catch (err) {
+            console.error(err);
+            toast("تعذّر الحفظ المباشر، هنفتح الطباعة (احفظ كـ PDF)", "info");
+            printSummary(data);
+          } finally {
+            btn.disabled = false;
+            btn.classList.remove("opacity-60");
+            label.textContent = "⬇ تحميل PDF";
+          }
+        });
+      document
+        .getElementById("printSummaryPdfBtn")
+        .addEventListener("click", () => {
+          if (state.lastVisionSummary) printSummary(state.lastVisionSummary);
         });
 
       document.getElementById("copyVisionBtn").addEventListener("click", () => {
@@ -2285,17 +2542,10 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
           };
           try {
             const raw = await callGemini([{ text: prompt }], schema, {
-              temperature: 0.25,
-              maxOutputTokens: 3000,
+              temperature: 0.35,
+              maxOutputTokens: 1400,
             });
-            let parsed;
-            try {
-              parsed = JSON.parse(raw);
-            } catch {
-              throw new Error(
-                "وصل رد غير مكتمل من Gemini ولم يمكن قراءة بيانات الامتحان. اضغط إنشاء الامتحان مرة أخرى؛ تم رفع حدّ طول الإجابة لتقليل حدوث المشكلة.",
-              );
-            }
+            const parsed = JSON.parse(raw);
             const questions = (parsed.questions || []).filter(
               (q) =>
                 q.question &&
@@ -2593,7 +2843,95 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
           }
         });
 
+      // ===== ميزة جديدة: الهدف اليومي =====
+      const getGoal = () =>
+        Math.max(10, Number(state.settings.dailyGoal) || 60);
+      const todayMinutes = () =>
+        state.logs
+          .filter((l) => l.date === dateKey())
+          .reduce((a, b) => a + b.minutes, 0);
+      function renderGoal() {
+        const g = getGoal(),
+          t = todayMinutes();
+        const pct = Math.min(100, Math.round((t / g) * 100));
+        document.getElementById("goalBar").style.width = pct + "%";
+        document.getElementById("goalFill").style.width = pct + "%";
+        document.getElementById("goalPct").textContent = pct;
+        document.getElementById("goalText").textContent = `${t} / ${g} دقيقة`;
+        const inp = document.getElementById("goalInput");
+        if (document.activeElement !== inp) inp.value = g;
+        document.getElementById("goalMsg").textContent =
+          pct >= 100
+            ? "🎉 حققت هدف النهاردة! أي دقيقة زيادة مكسب."
+            : pct >= 60
+              ? "قربت جدًا، كمّل!"
+              : pct > 0
+                ? "بداية ممتازة، استمر."
+                : "حدّد كام دقيقة عايز تذاكر النهاردة وتابع تقدمك لحظة بلحظة.";
+        document
+          .getElementById("goalCard")
+          .classList.toggle("goal-done", pct >= 100);
+        document.querySelectorAll(".goal-preset").forEach((b) => {
+          const on = Number(b.dataset.goal) === g;
+          b.classList.toggle("border-aurum-400", on);
+          b.classList.toggle("text-aurum-300", on);
+        });
+      }
+      function setGoal(v) {
+        state.settings.dailyGoal = Math.max(
+          10,
+          Math.min(720, Math.round(Number(v) || 60)),
+        );
+        saveJSON(KEYS.settings, state.settings);
+        renderGoal();
+      }
+      document
+        .querySelectorAll(".goal-preset")
+        .forEach((b) =>
+          b.addEventListener("click", () => setGoal(b.dataset.goal)),
+        );
+      document
+        .getElementById("goalInput")
+        .addEventListener("change", (e) => setGoal(e.target.value));
+
+      const _renderStats = renderStats;
+      renderStats = function () {
+        _renderStats();
+        renderGoal();
+      };
+      const _addLog = addLog;
+      addLog = function (subject, minutes) {
+        const before = todayMinutes();
+        _addLog(subject, minutes);
+        renderGoal();
+        if (before < getGoal() && todayMinutes() >= getGoal()) {
+          toast("🎉 مبروك! حققت هدفك اليومي", "success");
+          playChime();
+        }
+      };
+
+      // عنوان التبويب يعرض العدّاد أثناء المذاكرة
+      const _updateTimerUI = updateTimerUI;
+      updateTimerUI = function () {
+        _updateTimerUI();
+        document.title = state.timer.running
+          ? `${document.getElementById("timerDisplay").textContent} • ${state.timer.isBreak ? "راحة" : "مذاكرة"} — Aurum`
+          : "Aurum Study AI — مساعد المذاكرة الذكي";
+      };
+
+      // Esc لإغلاق أي نافذة مفتوحة
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        [
+          "summaryPdfModal",
+          "settingsModal",
+          "rescueModal",
+          "blockModal",
+        ].forEach((id) => document.getElementById(id)?.classList.add("hidden"));
+      });
+
       // Init
+      renderGoal();
       updateStatusUI();
       updateTimerUI();
       renderBlocks();
