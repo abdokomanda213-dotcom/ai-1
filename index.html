@@ -3253,5 +3253,135 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
       updateQuizAvailability();
       updateReviewBadge();
     </script>
+    <script>
+/* ===== Aurum Plus: كروت SM-2 + امتحانات وتحليل + مدرّس + تحدي ===== */
+(() => {
+  const K = { cards: "aurum_cards_v2", exams: "aurum_exams_v1", quiz: "aurum_quizhist_v1", me: "aurum_me_v1" };
+  let cards = loadJSON(K.cards, []), exams = loadJSON(K.exams, []), qh = loadJSON(K.quiz, []), chat = [], me = loadJSON(K.me, { name: "" });
+  const P = "rounded-2xl border border-zinc-800 bg-obsidian-900/80 p-4 space-y-3";
+  const G = "px-4 py-2 rounded-xl gold-gradient text-obsidian-950 text-xs font-black";
+  const O = "rounded-xl border border-zinc-700 px-3 py-2 text-xs font-bold text-zinc-200 hover:border-aurum-400";
+  const I = "w-full rounded-xl border border-zinc-700 bg-obsidian-950 px-3 py-2 text-xs text-zinc-100";
+  const day = (n = 0) => dateKey(new Date(Date.now() + n * 864e5));
+  const sub = () => state.lastVisionSummary?.subject || "عام";
+  const ctx = () => state.lastVisionSummary ? JSON.stringify(state.lastVisionSummary).slice(0, 7000) : "";
+  const err = (e) => toast(e.message || "حصل خطأ", "error");
+  const ask = async (t, schema) => callGemini([{ text: t }], schema);
+
+  function addTab(id, label, html, onOpen) {
+    const stats = document.querySelector('[data-tab="stats"]');
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.tab = id; b.className = stats.className.replace(" active", ""); b.textContent = label;
+    stats.parentElement.insertBefore(b, stats);
+    const s = document.createElement("section");
+    s.id = "tab-" + id; s.className = "tab-panel hidden space-y-5"; s.innerHTML = html;
+    document.querySelector("main").appendChild(s);
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach((x) => x.classList.remove("active")); b.classList.add("active");
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden")); s.classList.remove("hidden");
+      onOpen();
+    });
+    return s;
+  }
+
+  /* ---------- 1) كروت SM-2 ---------- */
+  const tc = addTab("cards", "🃏 كروت (SM-2)", `<div class="${P}"><div class="flex flex-wrap gap-2 items-center justify-between"><div><h2 class="text-sm font-black text-aurum-300">كروت المذاكرة</h2><p id="cdInfo" class="text-[11px] text-zinc-400"></p></div><button id="cdGen" class="${G}">✨ ولّد كروت من آخر ملخص</button></div><div id="cdBox"></div><details class="text-xs text-zinc-300"><summary class="cursor-pointer">+ إضافة كارت يدوي</summary><div class="grid gap-2 pt-2"><input id="cdF" class="${I}" placeholder="السؤال"><input id="cdB" class="${I}" placeholder="الإجابة"><button id="cdAdd" class="${O}">أضف</button></div></details></div>`, renderCards);
+  function renderCards() {
+    const t = day(), due = cards.filter((c) => c.due <= t);
+    tc.querySelector("#cdInfo").textContent = `${due.length} مستحق اليوم • ${cards.length} كارت إجمالًا`;
+    const c = due[0], box = tc.querySelector("#cdBox");
+    box.innerHTML = !cards.length ? `<p class="text-xs text-zinc-400 py-6 text-center">لسه مفيش كروت. لخّص درس من تبويب الصور وبعدين اضغط "ولّد كروت".</p>`
+      : !c ? `<p class="text-sm text-emerald-300 py-6 text-center font-bold">خلصت كروت النهارده 🎉</p>`
+      : `<div class="rounded-2xl border border-amber-500/30 p-4 space-y-3"><span class="text-[11px] text-aurum-300 font-bold">${esc(c.subject)}</span><h3 class="text-base font-bold text-zinc-100">${esc(c.front)}</h3><button id="cdShow" class="${O}">إظهار الإجابة</button><div id="cdAns" class="hidden space-y-3"><div class="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-sm text-emerald-100">${esc(c.back)}</div><div class="grid grid-cols-4 gap-2 text-xs font-bold">${[["نسيت", 1], ["صعب", 3], ["كويس", 4], ["سهل", 5]].map(([l, q]) => `<button data-q="${q}" class="${O}">${l}</button>`).join("")}</div></div></div>`;
+    if (c) {
+      box.querySelector("#cdShow").onclick = (e) => { e.target.classList.add("hidden"); box.querySelector("#cdAns").classList.remove("hidden"); };
+      box.querySelectorAll("[data-q]").forEach((b) => b.onclick = () => { sm2(c, +b.dataset.q); saveJSON(K.cards, cards); renderCards(); });
+    }
+  }
+  function sm2(c, q) {
+    if (q < 3) { c.reps = 0; c.interval = 1; c.lapses = (c.lapses || 0) + 1; }
+    else { c.interval = c.reps === 0 ? 1 : c.reps === 1 ? 6 : Math.round(c.interval * c.ease); c.reps++; }
+    c.ease = Math.max(1.3, c.ease + 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+    c.due = day(c.interval);
+  }
+  const mk = (f, b, s) => ({ id: "c" + Date.now() + Math.random().toString(36).slice(2, 6), front: f, back: b, subject: s, ease: 2.5, interval: 0, reps: 0, lapses: 0, due: day() });
+  tc.querySelector("#cdAdd").onclick = () => { const f = tc.querySelector("#cdF"), b = tc.querySelector("#cdB"); if (!f.value.trim() || !b.value.trim()) return; cards.push(mk(f.value.trim(), b.value.trim(), sub())); saveJSON(K.cards, cards); f.value = b.value = ""; renderCards(); };
+  tc.querySelector("#cdGen").onclick = async (e) => {
+    if (!ctx()) return toast("لخّص درس الأول من تبويب الصور", "error");
+    e.target.disabled = true; e.target.textContent = "جارٍ التوليد...";
+    try {
+      const out = JSON.parse(await ask(`من الملخص التالي اعمل 12 كارت مذاكرة قصير (سؤال/إجابة) بالعربي، كل كارت يغطي فكرة واحدة. الملخص:\n${ctx()}`,
+        { type: "ARRAY", items: { type: "OBJECT", properties: { front: { type: "STRING" }, back: { type: "STRING" } }, required: ["front", "back"] } }));
+      const have = new Set(cards.map((c) => c.front)); let n = 0;
+      out.forEach((o) => { if (!have.has(o.front)) { cards.push(mk(o.front, o.back, sub())); n++; } });
+      saveJSON(K.cards, cards); toast(`اتضاف ${n} كارت`, "success"); renderCards();
+    } catch (x) { err(x); }
+    e.target.disabled = false; e.target.textContent = "✨ ولّد كروت من آخر ملخص";
+  };
+
+  /* ---------- 2) امتحانات + تحليل نقاط الضعف ---------- */
+  const tp = addTab("exams", "🗓 الامتحانات والتحليل", `<div class="${P}"><h2 class="text-sm font-black text-aurum-300">مواعيد الامتحانات</h2><div class="grid sm:grid-cols-5 gap-2"><input id="exS" class="${I} sm:col-span-2" placeholder="المادة"><input id="exD" type="date" class="${I}"><select id="exL" class="${I}"><option value="1">سهلة</option><option value="2" selected>متوسطة</option><option value="3">صعبة</option></select><button id="exAdd" class="${G}">أضف</button></div><label class="text-[11px] text-zinc-400 flex items-center gap-2">دقائق المذاكرة اليومية: <input id="exM" type="number" min="20" step="10" value="120" class="${I} w-24"></label><div id="exList" class="space-y-2"></div><button id="exPlan" class="${G}">حوّل توزيع اليوم لخطة</button></div><div class="${P}"><h2 class="text-sm font-black text-aurum-300">نقاط الضعف (من الاختبارات)</h2><div id="weak" class="space-y-2"></div></div>`, renderExams);
+  const acc = (s) => { const r = qh.filter((x) => x.s === s), t = r.reduce((a, x) => a + x.t, 0); return t ? 1 - r.reduce((a, x) => a + x.w, 0) / t : null; };
+  function alloc() {
+    const total = +tp.querySelector("#exM").value || 120, t = day();
+    const list = exams.filter((e) => e.date >= t).sort((a, b) => a.date.localeCompare(b.date)).map((e) => {
+      const left = Math.max(1, Math.round((new Date(e.date) - new Date(t)) / 864e5)), a = acc(e.subject);
+      return { ...e, left, w: e.lvl * (1 + (a == null ? 0.3 : 1 - a)) / left };
+    });
+    const sw = list.reduce((a, e) => a + e.w, 0) || 1;
+    list.forEach((e) => (e.mins = Math.max(15, Math.round((total * e.w / sw) / 5) * 5)));
+    return list;
+  }
+  function renderExams() {
+    const l = alloc();
+    tp.querySelector("#exList").innerHTML = l.length ? l.map((e) => `<div class="flex items-center justify-between gap-2 rounded-xl border ${e.left <= 3 ? "border-red-500/40" : "border-zinc-800"} p-3 text-xs"><div><b class="text-zinc-100">${esc(e.subject)}</b> <span class="text-zinc-400">${e.date}</span></div><div class="text-aurum-300 font-bold">باقي ${e.left} يوم • النهارده ${e.mins} د</div><button data-del="${e.id}" class="text-zinc-500">✕</button></div>`).join("") : `<p class="text-xs text-zinc-400">أضف أول امتحان وهيتوزع وقت اليوم تلقائيًا حسب القرب والصعوبة وضعفك في المادة. اللي يفوتك بيتعوّض تلقائيًا في اليوم اللي بعده.</p>`;
+    tp.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { exams = exams.filter((e) => e.id !== b.dataset.del); saveJSON(K.exams, exams); renderExams(); });
+    const subs = [...new Set(qh.map((x) => x.s))].map((s) => [s, acc(s)]).sort((a, b) => a[1] - b[1]);
+    tp.querySelector("#weak").innerHTML = subs.length ? subs.map(([s, a], i) => `<div class="text-xs"><div class="flex justify-between"><span class="text-zinc-200">${esc(s)}${i === 0 && subs.length > 1 ? " ⚠️ الأضعف" : ""}</span><span class="text-zinc-400">${Math.round(a * 100)}%</span></div><div class="h-2 rounded bg-zinc-800"><div class="h-2 rounded ${a < 0.6 ? "bg-red-400" : a < 0.8 ? "bg-amber-400" : "bg-emerald-400"}" style="width:${Math.round(a * 100)}%"></div></div></div>`).join("") : `<p class="text-xs text-zinc-400">اعمل اختبار من تبويب "اختبر نفسك" وهتظهر هنا نسبة نجاحك في كل مادة.</p>`;
+  }
+  tp.querySelector("#exAdd").onclick = () => { const s = tp.querySelector("#exS").value.trim(), d = tp.querySelector("#exD").value; if (!s || !d) return toast("اكتب المادة والتاريخ", "error"); exams.push({ id: "e" + Date.now(), subject: s, date: d, lvl: +tp.querySelector("#exL").value }); saveJSON(K.exams, exams); tp.querySelector("#exS").value = ""; renderExams(); };
+  tp.querySelector("#exM").oninput = renderExams;
+  tp.querySelector("#exPlan").onclick = () => {
+    const l = alloc(); if (!l.length) return toast("مفيش امتحانات جاية", "error");
+    l.forEach((e) => state.blocks.push({ id: "x" + Date.now() + Math.random().toString(36).slice(2, 5), subject: e.subject, topic: `مراجعة امتحان ${e.date}`, duration: e.mins, priority: e.left <= 3 ? "high" : e.lvl === 3 ? "medium" : "low", completed: false }));
+    saveJSON(KEYS.blocks, state.blocks); renderBlocks(); toast("اتضافت للخطة", "success"); document.querySelector('[data-tab="planner"]').click();
+  };
+  const soon = exams.filter((e) => e.date >= day() && e.date <= day(3)); if (soon.length) setTimeout(() => toast(`⏰ امتحان ${soon[0].subject} قرّب (${soon[0].date})`, "error"), 1500);
+  document.getElementById("submitQuizBtn").addEventListener("click", () => setTimeout(() => {
+    if (!document.getElementById("submitQuizBtn").disabled || state.currentQuiz.__rec) return;
+    state.currentQuiz.__rec = 1; qh.push({ d: day(), s: sub(), t: state.currentQuiz.length, w: (window.__wrong || []).length }); saveJSON(K.quiz, qh);
+  }, 50));
+
+  /* ---------- 3) المدرّس الذكي ---------- */
+  const tt = addTab("tutor", "💬 المدرّس", `<div class="${P}"><div class="flex flex-wrap justify-between gap-2 items-center"><h2 class="text-sm font-black text-aurum-300">اسأل عن الدرس</h2><label class="text-[11px] text-zinc-300 flex gap-1 items-center"><input id="tuS" type="checkbox"> أسلوب سقراطي (يسألني بدل ما يديني الإجابة)</label></div><div id="tuLog" class="space-y-2 max-h-[50vh] overflow-y-auto text-xs"></div><div class="flex gap-2"><input id="tuQ" class="${I}" placeholder="اسأل أي حاجة في الدرس..."><button id="tuGo" class="${G}">إرسال</button></div><button id="tuRead" class="${O}">🔊 اقرأ آخر ملخص</button></div>`, () => {});
+  const say = (t) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ar-EG"; speechSynthesis.speak(u); } catch { toast("القراءة الصوتية مش مدعومة هنا", "error"); } };
+  function drawChat() { tt.querySelector("#tuLog").innerHTML = chat.map((m, i) => `<div class="rounded-xl p-3 whitespace-pre-wrap leading-relaxed ${m.r === "u" ? "bg-zinc-800/70 text-zinc-100" : "border border-aurum-500/30 text-zinc-200"}">${esc(m.t)}${m.r === "m" ? ` <button data-say="${i}" class="text-aurum-300">🔊</button>` : ""}</div>`).join(""); tt.querySelectorAll("[data-say]").forEach((b) => b.onclick = () => say(chat[+b.dataset.say].t)); const l = tt.querySelector("#tuLog"); l.scrollTop = l.scrollHeight; }
+  async function send() {
+    const q = tt.querySelector("#tuQ"), v = q.value.trim(); if (!v) return; q.value = ""; chat.push({ r: "u", t: v }); drawChat();
+    const mode = tt.querySelector("#tuS").checked ? "اتبع الأسلوب السقراطي: اسأل الطالب سؤالًا موجّهًا واحدًا ولمّح بدل ما تعطي الإجابة كاملة." : "اشرح ببساطة وبأمثلة.";
+    try { const a = await ask(`أنت مدرّس صبور بالعربي المصري المبسّط. ${mode}\nمحتوى الدرس:\n${ctx() || "(لا يوجد ملخص، اجب من معرفتك)"}\n\nالمحادثة:\n${chat.slice(-8).map((m) => (m.r === "u" ? "الطالب: " : "المدرّس: ") + m.t).join("\n")}\nالمدرّس:`); chat.push({ r: "m", t: a.trim() }); } catch (x) { err(x); }
+    drawChat();
+  }
+  tt.querySelector("#tuGo").onclick = send; tt.querySelector("#tuQ").onkeydown = (e) => e.key === "Enter" && send();
+  tt.querySelector("#tuRead").onclick = () => { const s = state.lastVisionSummary; if (!s) return toast("مفيش ملخص محفوظ", "error"); say([s.subject, s.summary || s.summaryText || "", ...(s.keyPoints || []).map((k) => (typeof k === "string" ? k : k.text || ""))].join(". ")); };
+
+  /* ---------- 4) تحدي بينك وبين أختك (بدون سيرفر) ---------- */
+  const td = addTab("duel", "🤝 تحدي", `<div class="${P}"><h2 class="text-sm font-black text-aurum-300">تحدي الأسبوع</h2><p class="text-[11px] text-zinc-400">كل واحد ينسخ "كوده" ويبعته للتاني على واتساب، والتاني يلصقه تحت وتظهر المقارنة. مفيش سيرفر ولا تكلفة.</p><input id="duN" class="${I}" placeholder="اسمك"><div class="flex gap-2"><button id="duCopy" class="${G}">انسخ كودي</button></div><textarea id="duIn" rows="3" class="${I}" placeholder="الصق كود التاني هنا"></textarea><div id="duOut" class="space-y-3"></div></div>`, drawDuel);
+  function mine() {
+    const w = new Set(Array.from({ length: 7 }, (_, i) => day(-i))), ds = new Set(state.logs.map((l) => l.date)); let s = 0; const d = new Date(); while (ds.has(dateKey(d))) { s++; d.setDate(d.getDate() - 1); }
+    return { n: me.name || "أنا", m: state.logs.filter((l) => w.has(l.date)).reduce((a, l) => a + l.minutes, 0), s, c: cards.filter((c) => c.reps > 0).length };
+  }
+  function drawDuel() {
+    td.querySelector("#duN").value = me.name; const a = mine(); let b = null;
+    try { b = JSON.parse(decodeURIComponent(escape(atob(td.querySelector("#duIn").value.trim())))); } catch {}
+    const rows = [["دقائق آخر 7 أيام", "m"], ["أيام متتالية 🔥", "s"], ["كروت اتعلّمت", "c"]];
+    td.querySelector("#duOut").innerHTML = b ? rows.map(([l, k]) => { const mx = Math.max(a[k], b[k], 1); const bar = (p, c) => `<div class="flex items-center gap-2"><span class="w-16 truncate text-zinc-300">${esc(p.n)}</span><div class="flex-1 h-2 rounded bg-zinc-800"><div class="h-2 rounded ${c}" style="width:${(p[k] / mx) * 100}%"></div></div><b class="w-10 text-zinc-100">${p[k]}</b></div>`; return `<div class="text-xs space-y-1"><div class="text-zinc-400">${l} ${a[k] > b[k] ? "— كسبت ✅" : a[k] < b[k] ? "— " + esc(b.n) + " قدّامك" : "— تعادل"}</div>${bar(a, "bg-amber-400")}${bar(b, "bg-sky-400")}</div>`; }).join("") : `<p class="text-xs text-zinc-500">لسه ماتحطش كود.</p>`;
+  }
+  td.querySelector("#duN").oninput = (e) => { me.name = e.target.value.trim(); saveJSON(K.me, me); };
+  td.querySelector("#duIn").oninput = drawDuel;
+  td.querySelector("#duCopy").onclick = async () => { const c = btoa(unescape(encodeURIComponent(JSON.stringify(mine())))); try { await navigator.clipboard.writeText(c); toast("اتنسخ الكود", "success"); } catch { td.querySelector("#duIn").value = c; } };
+})();
+
+    </script>
   </body>
 </html>
