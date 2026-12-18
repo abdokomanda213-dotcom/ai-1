@@ -221,6 +221,12 @@
       #blockModal:not(.hidden) {
         animation: fadeIn 0.18s ease-out;
       }
+      #examBar.exam-low #examClock {
+        color: #f87171;
+      }
+      #examBar.exam-low #examFill {
+        background: #ef4444;
+      }
       @keyframes fadeIn {
         from {
           opacity: 0;
@@ -353,6 +359,13 @@
             class="mr-1 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300"
             >0</span
           >
+        </button>
+        <button
+          type="button"
+          data-tab="library"
+          class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl border border-transparent text-xs sm:text-sm font-bold text-zinc-300 hover:text-aurum-300 transition"
+        >
+          📚 مكتبتي
         </button>
         <button
           type="button"
@@ -951,7 +964,7 @@
               type="button"
               class="rounded-2xl gold-gradient px-5 py-3 text-sm font-black text-obsidian-950"
             >
-              ✨ أنشئ امتحانًا من 5 أسئلة
+              ✨ أنشئ امتحانًا من 10 أسئلة
             </button>
             <span class="text-xs text-zinc-400"
               >طلب واحد من Gemini، وبعدها التصحيح والمراجعة محليًا بدون استهلاك
@@ -968,6 +981,26 @@
             id="quizError"
             class="hidden rounded-xl border border-red-500/40 bg-red-950/30 p-3 text-xs text-red-200"
           ></div>
+          <div
+            id="examBar"
+            class="hidden sticky top-28 z-30 rounded-2xl border border-aurum-500/30 bg-obsidian-950/95 backdrop-blur p-3 space-y-2"
+          >
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-zinc-300">⏱ وضع الامتحان</span
+              ><span
+                id="examClock"
+                class="text-lg font-black text-aurum-300 tabular-nums"
+                >00:00</span
+              >
+            </div>
+            <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+              <div
+                id="examFill"
+                class="h-full gold-gradient"
+                style="width: 100%"
+              ></div>
+            </div>
+          </div>
           <div id="quizQuestions" class="hidden space-y-4"></div>
           <div id="quizSubmitWrap" class="hidden">
             <button
@@ -1019,6 +1052,28 @@
           </div>
           <div id="reviewList" class="space-y-3"></div>
         </div>
+      </section>
+
+      <section id="tab-library" class="tab-panel hidden space-y-5">
+        <div class="glass rounded-3xl p-5">
+          <h2 class="text-lg font-extrabold text-zinc-100">
+            📚 مكتبة الملخصات
+          </h2>
+          <p class="text-xs text-zinc-400">
+            كل ملخص بتحلله بيتحفظ هنا تلقائيًا. افتحه، حمّله PDF، أو اعمل منه
+            امتحان جديد في أي وقت.
+          </p>
+        </div>
+        <div
+          id="libraryEmpty"
+          class="glass rounded-3xl p-10 text-center text-xs text-zinc-400"
+        >
+          لسه مفيش ملخصات. حلّل صور درس وهتلاقيه هنا.
+        </div>
+        <div
+          id="libraryList"
+          class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        ></div>
       </section>
 
       <!-- ================= TAB 5: STATS & 7-DAY CHART ================= -->
@@ -1128,6 +1183,62 @@
               class="text-2xl sm:text-3xl font-black text-amber-300 mt-1"
             >
               0
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-5 space-y-3">
+          <div>
+            <h3 class="text-base font-extrabold text-zinc-100">
+              💾 نسخة احتياطية
+            </h3>
+            <p class="text-xs text-zinc-400">
+              صدّر خطتك وسجلك وبطاقات المراجعة والمكتبة في ملف واحد، واستعده على
+              أي جهاز. مفتاح API مش بيتصدّر.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              id="exportBackupBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl gold-gradient text-obsidian-950 text-xs font-black"
+            >
+              ⬇ تصدير نسخة
+            </button>
+            <button
+              id="importBackupBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl border border-aurum-500/40 text-aurum-300 text-xs font-bold hover:bg-aurum-500/10"
+            >
+              ⬆ استيراد نسخة
+            </button>
+            <input
+              id="importBackupFile"
+              type="file"
+              accept="application/json,.json"
+              class="hidden"
+            />
+          </div>
+          <div
+            id="importConfirm"
+            class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200 space-y-2"
+          >
+            <p id="importConfirmText"></p>
+            <div class="flex gap-2">
+              <button
+                id="importApplyBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg bg-amber-400 text-obsidian-950 font-black"
+              >
+                استبدل بياناتي
+              </button>
+              <button
+                id="importCancelBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg border border-zinc-600 text-zinc-200 font-bold"
+              >
+                إلغاء
+              </button>
             </div>
           </div>
         </div>
@@ -2222,7 +2333,7 @@ summary: ملخص فعلي منظم للدرس.
 keyPoints: أهم الأفكار والمعلومات المحددة.
 definitions: التعريفات والقوانين والمعادلات والأمثلة الموجودة في المصدر.
 howToFinish: خطوات مذاكرة مرتبطة بمحتوى هذا الدرس تحديداً (مثل ترتيب المفاهيم والتدرب على المسائل الواردة)، لا نصائح عامة.
-questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحتوى.`;
+questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
           const parts = [{ text: prompt }];
           state.visionImages.forEach((img) =>
             parts.push({
@@ -2256,7 +2367,7 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
               ...data,
               createdAt: new Date().toLocaleString("ar-EG"),
             };
-            saveJSON(KEYS.lastSummary, state.lastVisionSummary);
+            saveToLibrary(state.lastVisionSummary);
             updateQuizAvailability();
             document.getElementById("visionSummaryText").textContent =
               data.summary || "";
@@ -2515,7 +2626,7 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
           document.getElementById("quizQuestions").classList.add("hidden");
           document.getElementById("quizSubmitWrap").classList.add("hidden");
 
-          const prompt = `أنشئ امتحان اختيار من متعدد من محتوى الملخص التالي فقط. لا تستخدم معلومات خارجية ولا تخترع حقائق. اكتب 5 أسئلة متنوعة تقيس الفهم والتذكر. لكل سؤال 4 اختيارات، وحدد رقم الإجابة الصحيحة من 0 إلى 3، واكتب تفسيرًا قصيرًا مستندًا إلى الملخص. إذا لم يكف المحتوى لخمسة أسئلة، أنشئ العدد الممكن فقط.\nالمادة: ${source.subject || ""}\nالملخص: ${source.summary || ""}\nأهم النقاط: ${(source.keyPoints || []).join(" | ")}\nالتعريفات والقوانين: ${(source.definitions || []).join(" | ")}\nأسئلة المراجعة: ${(source.questions || []).join(" | ")}`;
+          const prompt = `أنشئ امتحان اختيار من متعدد من محتوى الملخص التالي فقط. لا تستخدم معلومات خارجية ولا تخترع حقائق. اكتب 10 أسئلة متنوعة تقيس الفهم والتذكر. لكل سؤال 4 اختيارات، وحدد رقم الإجابة الصحيحة من 0 إلى 3، واكتب تفسيرًا قصيرًا مستندًا إلى الملخص. إذا لم يكف المحتوى لعشرة أسئلة، أنشئ العدد الممكن فقط.\nالمادة: ${source.subject || ""}\nالملخص: ${source.summary || ""}\nأهم النقاط: ${(source.keyPoints || []).join(" | ")}\nالتعريفات والقوانين: ${(source.definitions || []).join(" | ")}\nأسئلة المراجعة: ${(source.questions || []).join(" | ")}`;
           const schema = {
             type: "OBJECT",
             properties: {
@@ -2543,7 +2654,7 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
           try {
             const raw = await callGemini([{ text: prompt }], schema, {
               temperature: 0.35,
-              maxOutputTokens: 1400,
+              maxOutputTokens: 6000,
             });
             const parsed = JSON.parse(raw);
             const questions = (parsed.questions || []).filter(
@@ -2611,29 +2722,32 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
         const unanswered = state.currentQuiz.some(
           (q) => !document.querySelector(`input[name="${q.id}"]:checked`),
         );
-        if (unanswered) {
+        if (unanswered && !state.examExpired) {
           toast("جاوب على كل الأسئلة الأول", "error");
           return;
         }
         let score = 0;
+        window.__wrong = [];
         state.currentQuiz.forEach((q) => {
-          const selected = Number(
-            document.querySelector(`input[name="${q.id}"]:checked`).value,
+          const chosen = document.querySelector(
+            `input[name="${q.id}"]:checked`,
           );
+          const selected = chosen ? Number(chosen.value) : -1;
           const correct = selected === q.correctIndex;
           if (correct) score++;
+          else (window.__wrong ||= []).push(q);
           const card = document.querySelector(`[data-quiz-id="${q.id}"]`);
           card
             .querySelectorAll("input")
             .forEach((input) => (input.disabled = true));
           const feedback = card.querySelector(".quiz-feedback");
           feedback.className = `quiz-feedback rounded-xl p-3 text-xs leading-relaxed ${correct ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : "border border-red-500/30 bg-red-500/10 text-red-200"}`;
-          feedback.innerHTML = `${correct ? "✓ إجابة صحيحة" : `✕ إجابة غير صحيحة — الصحيحة: ${esc(q.options[q.correctIndex])}`}<br><span class="text-zinc-300">${esc(q.explanation)}</span>`;
+          feedback.innerHTML = `${correct ? "✓ إجابة صحيحة" : `${selected < 0 ? "⏱ لم تُجب" : "✕ إجابة غير صحيحة"} — الصحيحة: ${esc(q.options[q.correctIndex])}`}<br><span class="text-zinc-300">${esc(q.explanation)}</span>`;
           feedback.classList.remove("hidden");
           const exists = state.reviewCards.some(
             (c) => c.sourceQuestionId === q.id,
           );
-          if (!exists)
+          if (!exists && !correct)
             state.reviewCards.unshift({
               id: `review-${Date.now()}-${q.id}`,
               sourceQuestionId: q.id,
@@ -2649,7 +2763,7 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
         saveJSON(KEYS.review, state.reviewCards);
         updateReviewBadge();
         const result = document.getElementById("quizResult");
-        result.innerHTML = `<div class="text-xl font-black text-emerald-300">نتيجتك: ${score} / ${state.currentQuiz.length}</div><p class="text-sm text-zinc-200">${score === state.currentQuiz.length ? "ممتاز! إجاباتك كلها صحيحة 👏" : score >= Math.ceil(state.currentQuiz.length * 0.6) ? "شغل كويس! راجع الأسئلة اللي غلطت فيها." : "محتاج مراجعة إضافية. البطاقات اتضافت لقائمة المراجعة."}</p><p class="text-xs text-zinc-400">تمت إضافة أسئلة الامتحان إلى المراجعة الذكية بدون طلبات API إضافية.</p><button type="button" id="goReviewFromResult" class="mt-2 rounded-xl border border-aurum-500/40 px-3 py-2 text-xs font-bold text-aurum-300">افتح المراجعة الذكية</button>`;
+        result.innerHTML = `<div class="text-xl font-black text-emerald-300">نتيجتك: ${score} / ${state.currentQuiz.length}</div><p class="text-sm text-zinc-200">${score === state.currentQuiz.length ? "ممتاز! إجاباتك كلها صحيحة 👏" : score >= Math.ceil(state.currentQuiz.length * 0.6) ? "شغل كويس! راجع الأسئلة اللي غلطت فيها." : "محتاج مراجعة إضافية. البطاقات اتضافت لقائمة المراجعة."}</p><p class="text-xs text-zinc-400">الأسئلة اللي غلطت فيها اتضافت للمراجعة الذكية تلقائيًا (بدون طلبات API إضافية).</p><button type="button" id="goReviewFromResult" class="mt-2 rounded-xl border border-aurum-500/40 px-3 py-2 text-xs font-bold text-aurum-300">افتح المراجعة الذكية</button>`;
         result.classList.remove("hidden");
         document
           .getElementById("goReviewFromResult")
@@ -2659,6 +2773,7 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
         document.getElementById("submitQuizBtn").disabled = true;
         document.getElementById("submitQuizBtn").classList.add("opacity-50");
         document.getElementById("submitQuizBtn").textContent = "تم التصحيح";
+        finishExam(score);
       });
 
       function renderReviewCards() {
@@ -2842,6 +2957,246 @@ questions: 5 إلى 8 أسئلة فهم واسترجاع من نفس المحت�
             box.textContent = err.message;
           }
         });
+
+      // ===== مكتبة الملخصات + وضع الامتحان + النسخ الاحتياطي =====
+      const LIB = "aurum_final_library_v1";
+      const $ = (id) => document.getElementById(id);
+      const fmtClock = (s) =>
+        `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+      function saveToLibrary(d) {
+        const lib = loadJSON(LIB, []);
+        d.libId = "lib-" + Date.now();
+        lib.unshift({ ...d });
+        saveJSON(LIB, lib.slice(0, 50));
+        saveJSON(KEYS.lastSummary, d);
+      }
+      function showSummary(d) {
+        $("visionSummaryText").textContent = d.summary || "";
+        const fill = (id, items) =>
+          ($(id).innerHTML = (items || [])
+            .map(
+              (x) =>
+                `<li class="px-3 py-2 rounded-xl bg-obsidian-800 border border-zinc-800">${esc(x)}</li>`,
+            )
+            .join(""));
+        fill("visionKeyPointsList", d.keyPoints);
+        fill("visionDefinitionsList", d.definitions);
+        fill("visionHowToFinishList", d.howToFinish);
+        fill("visionQuestionsList", d.questions);
+        $("visionEmpty").classList.add("hidden");
+        $("visionResult").classList.remove("hidden");
+        $("copyVisionBtn").classList.remove("hidden");
+        $("previewSummaryPdfBtn").classList.remove("hidden");
+      }
+      function renderLibrary() {
+        const lib = loadJSON(LIB, []);
+        $("libraryEmpty").classList.toggle("hidden", lib.length > 0);
+        $("libraryList").innerHTML = lib
+          .map((e) => {
+            const best = (e.exams || []).reduce(
+              (m, x) => Math.max(m, Math.round((x.score / x.total) * 100)),
+              -1,
+            );
+            const btn = "px-3 py-1.5 rounded-lg border text-[11px] font-bold";
+            return `<article class="glass rounded-2xl p-4 space-y-3" data-lib="${esc(e.libId)}">
+            <div class="flex items-start justify-between gap-2"><div><h3 class="font-extrabold text-zinc-100 text-sm">${esc(e.subject)}</h3><p class="text-[11px] text-zinc-500">${esc(e.createdAt || "")}</p></div>${best >= 0 ? `<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">أفضل نتيجة ${best}%</span>` : ""}</div>
+            <p class="text-xs text-zinc-300 leading-relaxed line-clamp-3">${esc((e.summary || "").slice(0, 240))}</p>
+            <div class="text-[11px] text-zinc-400">📌 ${(e.keyPoints || []).length} نقطة • ❓ ${(e.questions || []).length} سؤال • 📝 ${(e.exams || []).length} امتحان</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-lib-act="open" class="${btn} border-aurum-500/40 text-aurum-300">فتح</button>
+              <button type="button" data-lib-act="exam" class="${btn} border-zinc-600 text-zinc-200">🧠 امتحان</button>
+              <button type="button" data-lib-act="pdf" class="${btn} border-zinc-600 text-zinc-200">📄 PDF</button>
+              <button type="button" data-lib-act="del" class="${btn} border-red-500/35 text-red-300">حذف</button>
+            </div></article>`;
+          })
+          .join("");
+      }
+      $("libraryList").addEventListener("click", async (ev) => {
+        const b = ev.target.closest("[data-lib-act]");
+        if (!b) return;
+        const id = b.closest("[data-lib]").dataset.lib;
+        let lib = loadJSON(LIB, []);
+        const e = lib.find((x) => x.libId === id);
+        if (!e) return;
+        const act = b.dataset.libAct;
+        if (act === "del") {
+          if (!b.dataset.armed) {
+            b.dataset.armed = "1";
+            b.textContent = "تأكيد الحذف؟";
+            setTimeout(() => {
+              if (b.isConnected) {
+                delete b.dataset.armed;
+                b.textContent = "حذف";
+              }
+            }, 3000);
+            return;
+          }
+          saveJSON(
+            LIB,
+            lib.filter((x) => x.libId !== id),
+          );
+          renderLibrary();
+          toast("تم حذف الملخص", "info");
+          return;
+        }
+        state.lastVisionSummary = { ...e };
+        saveJSON(KEYS.lastSummary, state.lastVisionSummary);
+        updateQuizAvailability();
+        if (act === "open") {
+          showSummary(e);
+          document.querySelector('[data-tab="vision"]').click();
+        }
+        if (act === "exam") document.querySelector('[data-tab="quiz"]').click();
+        if (act === "pdf") {
+          toast("جارٍ إنشاء الـ PDF...", "info");
+          try {
+            if (typeof html2pdf === "undefined") throw 0;
+            await renderSummaryPdf(e);
+            toast("تم حفظ الـ PDF 📄", "success");
+          } catch {
+            printSummary(e);
+          }
+        }
+      });
+      document
+        .querySelector('[data-tab="library"]')
+        .addEventListener("click", renderLibrary);
+
+      // وضع الامتحان: مؤقت تنازلي (90 ثانية لكل سؤال) + تقرير نقاط الضعف
+      let examTimer = null,
+        examStart = 0;
+      function startExam() {
+        clearInterval(examTimer);
+        state.examExpired = false;
+        const total = state.currentQuiz.length * 90;
+        examStart = Date.now();
+        const end = examStart + total * 1000,
+          bar = $("examBar");
+        bar.classList.remove("hidden");
+        const tick = () => {
+          const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+          $("examClock").textContent = fmtClock(left);
+          $("examFill").style.width = (left / total) * 100 + "%";
+          bar.classList.toggle("exam-low", left <= 60);
+          if (left <= 0) {
+            clearInterval(examTimer);
+            state.examExpired = true;
+            toast("⏱ انتهى الوقت! جارٍ التصحيح", "error");
+            const sb = $("submitQuizBtn");
+            if (!sb.disabled) sb.click();
+          }
+        };
+        tick();
+        examTimer = setInterval(tick, 1000);
+      }
+      const _renderQuiz = renderQuiz;
+      renderQuiz = function () {
+        _renderQuiz();
+        startExam();
+      };
+      function finishExam(score) {
+        clearInterval(examTimer);
+        $("examBar").classList.add("hidden");
+        const total = state.currentQuiz.length,
+          wrong = window.__wrong || [];
+        const secs = Math.round((Date.now() - examStart) / 1000),
+          pct = Math.round((score / total) * 100);
+        const cell = (v, l) =>
+          `<div class="rounded-xl bg-obsidian-900/70 border border-zinc-800 p-2"><div class="text-lg font-black text-aurum-300">${v}</div><div class="text-[10px] text-zinc-400">${l}</div></div>`;
+        $("quizResult").insertAdjacentHTML(
+          "beforeend",
+          `<div class="grid grid-cols-3 gap-2 text-center pt-2">${cell(pct + "%", "النسبة")}${cell(fmtClock(secs), "الوقت المستغرق")}${cell(wrong.length, "أخطاء")}</div>` +
+            (wrong.length
+              ? `<div class="pt-2"><h4 class="text-xs font-extrabold text-red-300 mb-1">🎯 نقاط الضعف (اتضافت للمراجعة)</h4><ul class="space-y-1 text-xs text-zinc-300 list-disc pr-5">${wrong.map((q) => `<li>${esc(q.question)}</li>`).join("")}</ul></div>`
+              : ""),
+        );
+        const lib = loadJSON(LIB, []),
+          e = lib.find((x) => x.libId === state.lastVisionSummary?.libId);
+        if (e) {
+          (e.exams ||= []).push({ score, total, secs, date: dateKey() });
+          saveJSON(LIB, lib);
+        }
+      }
+
+      // نسخة احتياطية
+      let pendingImport = null;
+      $("exportBackupBtn").addEventListener("click", () => {
+        const { apiKey, ...settings } = state.settings;
+        const data = {
+          blocks: state.blocks,
+          logs: state.logs,
+          settings,
+          review: state.reviewCards,
+          lastSummary: state.lastVisionSummary,
+          library: loadJSON(LIB, []),
+        };
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob(
+            [
+              JSON.stringify(
+                {
+                  app: "aurum-study",
+                  version: 1,
+                  exportedAt: new Date().toISOString(),
+                  data,
+                },
+                null,
+                2,
+              ),
+            ],
+            { type: "application/json" },
+          ),
+        );
+        a.download = `aurum-backup-${dateKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        toast("تم تصدير النسخة الاحتياطية 💾", "success");
+      });
+      $("importBackupBtn").addEventListener("click", () =>
+        $("importBackupFile").click(),
+      );
+      $("importBackupFile").addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        e.target.value = "";
+        if (!f) return;
+        try {
+          const j = JSON.parse(await f.text());
+          if (j.app !== "aurum-study" || !j.data) throw 0;
+          pendingImport = j.data;
+          const d = j.data;
+          $("importConfirmText").textContent =
+            `النسخة فيها ${(d.blocks || []).length} جلسة، ${(d.logs || []).length} سجل، ${(d.review || []).length} بطاقة مراجعة، و${(d.library || []).length} ملخص. هيتم استبدال بياناتك الحالية.`;
+          $("importConfirm").classList.remove("hidden");
+        } catch {
+          toast("الملف ده مش نسخة احتياطية صالحة", "error");
+        }
+      });
+      $("importCancelBtn").addEventListener("click", () => {
+        pendingImport = null;
+        $("importConfirm").classList.add("hidden");
+      });
+      $("importApplyBtn").addEventListener("click", () => {
+        const d = pendingImport;
+        if (!d) return;
+        if (d.blocks) saveJSON(KEYS.blocks, d.blocks);
+        if (d.logs) saveJSON(KEYS.logs, d.logs);
+        if (d.review) saveJSON(KEYS.review, d.review);
+        if (d.library) saveJSON(LIB, d.library);
+        saveJSON(KEYS.lastSummary, d.lastSummary ?? null);
+        if (d.settings)
+          saveJSON(KEYS.settings, {
+            ...d.settings,
+            apiKey: state.settings.apiKey,
+            model: state.settings.model,
+            status: state.settings.status,
+          });
+        toast("تم الاستيراد، جارٍ إعادة التحميل...", "success");
+        setTimeout(() => location.reload(), 900);
+      });
 
       // ===== ميزة جديدة: الهدف اليومي =====
       const getGoal = () =>
