@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Aurum Study AI — مساعد المذاكرة الذكي</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Aurum Study" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <meta name="claude:search" content="تطبيق ويب عربي لتنظيم المذاكرة: مخطط جلسات ومؤقت بومودورو، تلخيص صور الدروس بالذكاء الاصطناعي مع حفظ الملخص كملف PDF، اختبارات ذاتية، مراجعة متباعدة، وإحصاءات مع هدف يومي. بتصميم داكن ذهبي. يشبه تطبيقات Pomodoro وAnki." />
     <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -223,6 +231,14 @@
           >
             <span>⚡</span>
             <span class="hidden sm:inline">إنقاذ ضيق الوقت</span>
+          </button>
+
+          <button
+            id="installAppBtn"
+            type="button"
+            class="hidden flex items-center gap-1.5 px-3 py-2 rounded-xl gold-gradient text-obsidian-950 text-xs sm:text-sm font-black"
+          >
+            <span>⬇</span><span>ثبّت التطبيق</span>
           </button>
 
           <button
@@ -504,6 +520,13 @@
             >
               لا توجد جلسات حالياً. ولّد خطة عبر Gemini أو أضف جلسة يدوية.
             </div>
+            <div class="glass rounded-2xl p-4 space-y-3">
+              <div class="grid grid-cols-2 gap-2">
+                <button id="endSessionBtn" type="button" class="py-3 rounded-2xl border border-aurum-500/50 text-aurum-300 font-black text-sm hover:bg-aurum-500/10">✅ نهاية الجلسة</button>
+                <button id="endDayBtn" type="button" class="py-3 rounded-2xl gold-gradient text-obsidian-950 font-black text-sm">🌙 نهاية اليوم</button>
+              </div>
+              <p class="text-[11px] text-zinc-400 text-center leading-relaxed"><b class="text-zinc-300">نهاية الجلسة:</b> بتحفظ اللي خلصته (وقت كل جزء + الراحة) وتبدأ جلسة جديدة في نفس اليوم. <b class="text-zinc-300">نهاية اليوم:</b> بتقفل اليوم كله بكل جلساته.</p>
+            </div>
           </div>
         </div>
 
@@ -694,15 +717,15 @@
               <input
                 id="visionFilesInput"
                 type="file"
-                accept="image/*"
+                accept="image/*,application/pdf,.pdf"
                 multiple
                 class="hidden"
               />
               <p class="text-sm font-bold text-zinc-200">
-                اضغط لاختيار صور أو اسحبها هنا
+                اضغط لاختيار صور أو ملفات PDF، أو اسحبها هنا
               </p>
               <p class="text-xs text-zinc-400 mt-1">
-                يدعم رفع صور متعددة ولصق الحافظة
+                صور متعددة و PDF (لحد حوالي 15 ميجا للملف) ولصق من الحافظة
               </p>
             </div>
 
@@ -1026,6 +1049,31 @@
         </div>
 
         <div class="glass rounded-3xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-zinc-100">🧾 الجلسات المنتهية</h3>
+              <p class="text-xs text-zinc-400">كل جلسة أنهيتها: خلصت فيها إيه، وأخدت وقت قد إيه، والراحة.</p>
+            </div>
+            <span id="sessionsCount" class="text-xs font-bold text-aurum-300">0 جلسة</span>
+          </div>
+          <div id="sessionNow" class="rounded-xl border border-aurum-500/25 bg-aurum-500/5 px-3 py-2 text-[11px] text-aurum-200"></div>
+          <div id="sessionsEmpty" class="rounded-xl bg-obsidian-900/60 border border-zinc-800 p-6 text-center text-xs text-zinc-400">لسه مفيش جلسات منتهية. اضغط "نهاية الجلسة" بعد ما تخلص جلساتك.</div>
+          <div id="sessionsList" class="space-y-3"></div>
+        </div>
+
+        <div class="glass rounded-3xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-zinc-100">📖 سجل الأيام</h3>
+              <p class="text-xs text-zinc-400">كل يوم أنهيته بزرار "نهاية اليوم" بكل جلساته.</p>
+            </div>
+            <span id="daysCount" class="text-xs font-bold text-aurum-300">0 يوم</span>
+          </div>
+          <div id="daysEmpty" class="rounded-xl bg-obsidian-900/60 border border-zinc-800 p-6 text-center text-xs text-zinc-400">لسه مفيش أيام متسجلة. خلّص جلساتك واضغط "نهاية اليوم" في تبويب الخطة.</div>
+          <div id="daysList" class="space-y-3"></div>
+        </div>
+
+        <div class="glass rounded-3xl p-5 space-y-3">
           <div>
             <h3 class="text-base font-extrabold text-zinc-100">💾 نسخة احتياطية</h3>
             <p class="text-xs text-zinc-400">صدّر خطتك وسجلك وبطاقات المراجعة والمكتبة في ملف واحد، واستعده على أي جهاز. مفتاح API مش بيتصدّر.</p>
@@ -1058,30 +1106,12 @@
 
           <!-- PWA Guidance -->
           <div class="lg:col-span-5 glass rounded-3xl p-5 space-y-3">
-            <h3 class="text-base font-extrabold text-aurum-300">
-              تثبيت التطبيق (PWA)
-            </h3>
-            <p class="text-xs text-zinc-300 leading-relaxed">
-              لتجربة تثبيت كاملة والعمل دون إنترنت عند فتح الملف عبر HTTPS (مثل
-              GitHub Pages أو Vercel):
-            </p>
+            <h3 class="text-base font-extrabold text-aurum-300">📲 تثبيت التطبيق</h3>
+            <p id="pwaStatus" class="text-xs text-zinc-300 leading-relaxed">ثبّت Aurum Study على جهازك كتطبيق: أيقونة على الشاشة الرئيسية، فتح بملء الشاشة، وشغّال حتى من غير إنترنت (عدا ميزات Gemini).</p>
+            <button id="installAppBtn2" type="button" class="hidden px-4 py-2 rounded-xl gold-gradient text-obsidian-950 text-xs font-black">⬇ ثبّت التطبيق الآن</button>
             <ul class="text-xs text-zinc-400 space-y-2 list-disc list-inside">
-              <li>
-                على Chrome / Edge: اضغط على أيقونة التثبيت في شريط العنوان أو
-                قائمة المتصفح.
-              </li>
-              <li>
-                على iPhone (Safari): اضغط زر المشاركة ثم
-                <strong>Add to Home Screen</strong>.
-              </li>
-              <li>
-                أضف
-                <code class="text-aurum-300">manifest.webmanifest</code> و<code
-                  class="text-aurum-300"
-                  >sw.js</code
-                >
-                في نفس المجلد لتفعيل التخزين المحلي للتطبيق.
-              </li>
+              <li>أندرويد / كروم / إيدج: اضغط "ثبّت التطبيق" أو أيقونة التثبيت في شريط العنوان.</li>
+              <li>آيفون (Safari): زر المشاركة ثم <strong>Add to Home Screen</strong>.</li>
             </ul>
             <button
               id="clearLogsBtn"
@@ -2025,6 +2055,7 @@
           const mins = Math.max(1, Math.round(spentSecs / 60));
           const blk = state.blocks.find((b) => b.id === state.activeBlockId);
           addLog(blk ? blk.subject : "تركيز حر", mins);
+          recordDayItem(blk, spentSecs);
           if (blk) {
             blk.completed = true;
             saveJSON(KEYS.blocks, state.blocks);
@@ -2040,6 +2071,7 @@
             return;
           }
         } else {
+          recordBreak(state.timer.total - state.timer.left);
           toast("انتهت الراحة، هيا نكمل!", "info");
           applyTimerMode();
         }
@@ -2071,6 +2103,7 @@
         .addEventListener("click", () => {
           if (state.timer.isBreak) {
             stopTimer();
+            recordBreak(state.timer.total - state.timer.left);
             applyTimerMode();
             updateTimerUI();
             toast("تم إنهاء الراحة والعودة لوضع المذاكرة", "info");
@@ -2084,19 +2117,33 @@
         .addEventListener("click", () => visionInput.click());
       function addVisionFiles(files) {
         Array.from(files).forEach((file) => {
-          if (!file.type.startsWith("image/")) return;
+          const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+          if (!isPdf && !file.type.startsWith("image/")) {
+            toast(`الملف "${file.name}" مش مدعوم (صور أو PDF بس)`, "error");
+            return;
+          }
+          if (file.size > 15 * 1024 * 1024) {
+            toast(`"${file.name}" أكبر من 15 ميجا، قسّمه أو صغّره`, "error");
+            return;
+          }
           const reader = new FileReader();
           reader.onload = () => {
             state.visionImages.push({
-              mimeType: file.type,
+              mimeType: isPdf ? "application/pdf" : file.type,
               base64: reader.result.split(",")[1],
-              url: reader.result,
+              url: isPdf ? null : reader.result,
+              isPdf,
+              name: file.name,
             });
             renderVisionThumbs();
           };
           reader.readAsDataURL(file);
         });
       }
+      const dz = document.getElementById("visionDropzone");
+      ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("border-aurum-400"); }));
+      ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("border-aurum-400"); }));
+      dz.addEventListener("drop", (e) => addVisionFiles(e.dataTransfer.files));
       visionInput.addEventListener("change", (e) =>
         addVisionFiles(e.target.files),
       );
@@ -2118,7 +2165,7 @@
           const div = document.createElement("div");
           div.className =
             "relative rounded-xl overflow-hidden border border-aurum-500/30 h-24";
-          div.innerHTML = `<img src="${img.url}" class="w-full h-full object-cover" /><button type="button" data-rm="${idx}" class="absolute top-1 left-1 w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-bold">✕</button>`;
+          div.innerHTML = `${img.isPdf ? `<div class="w-full h-full flex flex-col items-center justify-center gap-1 bg-obsidian-800 p-1.5 text-center"><span class="text-2xl">📄</span><span class="text-[9px] text-zinc-300 leading-tight break-all line-clamp-2">${esc(img.name || "PDF")}</span></div>` : `<img src="${img.url}" class="w-full h-full object-cover" />`}<button type="button" data-rm="${idx}" class="absolute top-1 left-1 w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-bold">✕</button>`;
           wrap.appendChild(div);
         });
       }
@@ -2139,7 +2186,7 @@
             .getElementById("visionSubjectInput")
             .value.trim();
           if (!state.visionImages.length && !notes) {
-            toast("ارفع صورة أو اكتب ملاحظة أولاً", "error");
+            toast("ارفع صورة أو PDF أو اكتب ملاحظة أولاً", "error");
             return;
           }
           const errBox = document.getElementById("visionErrorBox");
@@ -2860,6 +2907,159 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
         renderBlocks(); updateTimerUI();
       }
 
+      // ===== تثبيت التطبيق (PWA) =====
+      let deferredInstall = null;
+      const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      function updateInstallUI() {
+        const show = !!deferredInstall && !isStandalone();
+        document.getElementById("installAppBtn").classList.toggle("hidden", !show);
+        document.getElementById("installAppBtn2").classList.toggle("hidden", !show);
+        const st = document.getElementById("pwaStatus");
+        if (isStandalone()) st.textContent = "✅ التطبيق مثبّت وشغّال كتطبيق مستقل.";
+        else if (isIOS) st.textContent = "على الآيفون: اضغط زر المشاركة في Safari ثم Add to Home Screen لتثبيت التطبيق.";
+      }
+      async function doInstall() {
+        if (!deferredInstall) return;
+        deferredInstall.prompt();
+        const r = await deferredInstall.userChoice.catch(() => null);
+        if (r && r.outcome === "accepted") toast("جارٍ تثبيت التطبيق 🎉", "success");
+        deferredInstall = null; updateInstallUI();
+      }
+      window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; updateInstallUI(); });
+      window.addEventListener("appinstalled", () => { deferredInstall = null; updateInstallUI(); toast("تم تثبيت التطبيق ✅", "success"); });
+      document.getElementById("installAppBtn").addEventListener("click", doInstall);
+      document.getElementById("installAppBtn2").addEventListener("click", doInstall);
+      updateInstallUI();
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        window.addEventListener("load", () =>
+          navigator.serviceWorker.register("sw.js").then((reg) => {
+            reg.addEventListener("updatefound", () => {
+              const w = reg.installing;
+              w?.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) toast("فيه نسخة جديدة — أعد فتح التطبيق للتحديث 🔄", "info"); });
+            });
+          }).catch(() => {}));
+      }
+
+      // ===== نهاية الجلسة + نهاية اليوم + سجلاتهم =====
+      const DAYS = "aurum_final_days_v1", DAYLOG = "aurum_final_daylog_v1";
+      const AR_ORD = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"];
+      const AR_ORD_F = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة"];
+      const dayName = (n) => (n <= 10 ? `اليوم ${AR_ORD[n - 1]}` : `اليوم رقم ${n}`);
+      const sesName = (n) => (n <= 10 ? `الجلسة ${AR_ORD_F[n - 1]}` : `الجلسة رقم ${n}`);
+      const fmtDur = (sec) => {
+        sec = Math.max(0, Math.round(sec));
+        const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), r = sec % 60;
+        return h ? `${h}س ${m}د` : m ? `${m}د${r ? " " + r + "ث" : ""}` : `${r}ث`;
+      };
+      // توافق مع سجلات الأيام القديمة (كانت بدون جلسات داخلية)
+      const loadDays = () => loadJSON(DAYS, []).map((d) => d.sessions?.length && !d.sessions[0].blocks ? { ...d, sessions: [{ id: d.id + "-s1", n: 1, date: d.date, endedAt: d.endedAt, blocks: d.sessions, totalSecs: d.totalSecs, breakSecs: d.breakSecs }] } : d);
+      const getDayLog = () => { const d = loadJSON(DAYLOG, {}); return { items: d.items || [], breakSecs: d.breakSecs || 0, sessions: d.sessions || [] }; };
+      function recordDayItem(blk, secs) {
+        const dl = getDayLog();
+        dl.items.push({ blockId: blk ? blk.id : null, subject: blk ? blk.subject : "تركيز حر", secs: Math.max(1, Math.round(secs)) });
+        saveJSON(DAYLOG, dl);
+      }
+      function recordBreak(secs) {
+        if (secs <= 0) return;
+        const dl = getDayLog(); dl.breakSecs += Math.round(secs); saveJSON(DAYLOG, dl);
+      }
+      // ضغطتان للتأكيد داخل الصفحة (بدون confirm)
+      function twice(btn, idle, armedText) {
+        if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = idle; return true; }
+        btn.dataset.armed = "1"; btn.textContent = armedText;
+        setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = idle; } }, 4000);
+        return false;
+      }
+      const pendingManual = (dl) => state.blocks.filter((b) => b.completed && !dl.items.some((i) => i.blockId === b.id));
+      const hasCurrent = (dl) => dl.items.length > 0 || pendingManual(dl).length > 0;
+      function closeCurrentSession(dl) {
+        const blocks = state.blocks.map((b) => {
+          const secs = dl.items.filter((i) => i.blockId === b.id).reduce((a, i) => a + i.secs, 0);
+          return { subject: b.subject, topic: b.topic || "", planned: b.duration, secs, status: secs > 0 ? "timed" : b.completed ? "manual" : "missed" };
+        });
+        dl.items.filter((i) => !i.blockId).forEach((i) => blocks.push({ subject: i.subject, topic: "", planned: 0, secs: i.secs, status: "timed" }));
+        const rec = { id: "ses-" + Date.now(), n: dl.sessions.length + 1, date: dateKey(), endedAt: new Date().toLocaleString("ar-EG"), blocks, totalSecs: dl.items.reduce((a, i) => a + i.secs, 0), breakSecs: dl.breakSecs };
+        dl.sessions.push(rec); dl.items = []; dl.breakSecs = 0; saveJSON(DAYLOG, dl);
+        state.blocks = []; state.activeBlockId = null; saveJSON(KEYS.blocks, state.blocks);
+        state.timer.isBreak = false; applyTimerMode(); renderBlocks(); updateTimerUI();
+        return rec;
+      }
+      const timerBusy = () => state.timer.running && !state.timer.isBreak;
+      document.getElementById("endSessionBtn").addEventListener("click", (e) => {
+        const btn = e.currentTarget, dl = getDayLog();
+        if (!hasCurrent(dl)) return toast("مفيش حاجة اتسجلت في الجلسة دي لسه", "error");
+        if (timerBusy()) return toast("أنهِ أو أوقف المؤقّت الأول", "error");
+        const left = state.blocks.filter((b) => !b.completed).length;
+        if (!twice(btn, "✅ نهاية الجلسة", `تأكيد؟${left ? ` (${left} لسه ما اكتملتش)` : ""}`)) return;
+        stopTimer();
+        const rec = closeCurrentSession(dl);
+        renderSessions(); renderDays();
+        toast(`تم حفظ ${sesName(rec.n)} ✅ (${fmtDur(rec.totalSecs)} مذاكرة) — ابدأ جلسة جديدة`, "success");
+      });
+      document.getElementById("endDayBtn").addEventListener("click", (e) => {
+        const btn = e.currentTarget, dl = getDayLog();
+        if (!dl.sessions.length && !hasCurrent(dl)) return toast("مفيش جلسات اتسجلت النهاردة لسه", "error");
+        if (timerBusy()) return toast("أنهِ أو أوقف المؤقّت الأول", "error");
+        const total = dl.sessions.length + (hasCurrent(dl) ? 1 : 0);
+        if (!twice(btn, "🌙 نهاية اليوم", `تأكيد إنهاء اليوم؟ (${total} جلسة)`)) return;
+        stopTimer();
+        if (hasCurrent(dl)) closeCurrentSession(dl);
+        const days = loadDays();
+        const rec = { id: "day-" + Date.now(), n: days.length + 1, date: dateKey(), endedAt: new Date().toLocaleString("ar-EG"), sessions: dl.sessions, totalSecs: dl.sessions.reduce((a, x) => a + x.totalSecs, 0), breakSecs: dl.sessions.reduce((a, x) => a + x.breakSecs, 0) };
+        days.unshift(rec); saveJSON(DAYS, days);
+        saveJSON(DAYLOG, { items: [], breakSecs: 0, sessions: [] });
+        renderSessions(); renderDays();
+        toast(`تم حفظ ${dayName(rec.n)} 🌙 — ${rec.sessions.length} جلسة، ${fmtDur(rec.totalSecs)} مذاكرة`, "success");
+      });
+      const ST = { timed: ["✅", "text-emerald-300"], manual: ["☑️", "text-sky-300"], missed: ["⏳", "text-red-300"] };
+      const chip = (v, l) => `<div class="rounded-xl bg-obsidian-800 border border-zinc-800 p-2 text-center"><div class="font-black text-aurum-300 text-sm">${v}</div><div class="text-[10px] text-zinc-400">${l}</div></div>`;
+      const blockRow = (x) => `<div class="flex items-center justify-between gap-2 rounded-xl bg-obsidian-800 border border-zinc-800 px-3 py-2 text-xs">
+        <div class="min-w-0"><span class="${ST[x.status][1]} font-bold">${ST[x.status][0]} ${esc(x.subject)}</span>${x.topic ? `<div class="text-[11px] text-zinc-500 truncate">${esc(x.topic)}</div>` : ""}</div>
+        <div class="shrink-0 text-left text-[11px] text-zinc-300">${x.status === "missed" ? "لم تكتمل" : x.status === "manual" ? "علّمتها مكتملة" : `فعلي ${fmtDur(x.secs)}`}${x.planned ? `<div class="text-zinc-500">مخطط ${x.planned}د</div>` : ""}</div></div>`;
+      function renderSessions() {
+        const dl = getDayLog(), days = loadDays();
+        const all = [...dl.sessions.slice().reverse().map((x) => ({ ...x, dayLabel: "اليوم الحالي" })), ...days.flatMap((d) => d.sessions.slice().reverse().map((x) => ({ ...x, dayLabel: dayName(d.n) })))];
+        document.getElementById("sessionsCount").textContent = `${all.length} جلسة`;
+        document.getElementById("sessionsEmpty").classList.toggle("hidden", all.length > 0);
+        const cur = dl.items.reduce((a, i) => a + i.secs, 0);
+        const now = document.getElementById("sessionNow");
+        now.classList.toggle("hidden", !cur && !dl.breakSecs);
+        now.textContent = `الجلسة الجارية: ${fmtDur(cur)} مذاكرة • ${fmtDur(dl.breakSecs)} راحة (لسه ما اتقفلتش)`;
+        document.getElementById("sessionsList").innerHTML = all.map((x, i) => `
+          <details class="rounded-2xl border border-zinc-800 bg-obsidian-900/60" ${i === 0 ? "open" : ""}>
+            <summary class="cursor-pointer list-none p-4 flex flex-wrap items-center justify-between gap-2">
+              <div><div class="font-extrabold text-sm text-aurum-300">${sesName(x.n)} <span class="text-[11px] text-zinc-500 font-bold">• ${esc(x.dayLabel)}</span></div><div class="text-[11px] text-zinc-500">${esc(x.endedAt)}</div></div>
+              <div class="flex gap-3 text-[11px] font-bold text-zinc-300"><span>📚 ${fmtDur(x.totalSecs)}</span><span>☕ ${fmtDur(x.breakSecs)}</span><span>🎯 ${x.blocks.filter((b) => b.status !== "missed").length}/${x.blocks.length}</span></div>
+            </summary>
+            <div class="px-4 pb-4 space-y-2">${x.blocks.map(blockRow).join("")}
+              <div class="grid grid-cols-3 gap-2 pt-1">${chip(fmtDur(x.totalSecs), "مذاكرة")}${chip(fmtDur(x.breakSecs), "راحة")}${chip(fmtDur(x.totalSecs + x.breakSecs), "الوقت الكلي")}</div>
+            </div></details>`).join("");
+      }
+      function renderDays() {
+        const days = loadDays();
+        document.getElementById("daysCount").textContent = `${days.length} يوم`;
+        document.getElementById("daysEmpty").classList.toggle("hidden", days.length > 0);
+        document.getElementById("daysList").innerHTML = days.map((d) => `
+          <details class="rounded-2xl border border-zinc-800 bg-obsidian-900/60">
+            <summary class="cursor-pointer list-none p-4 flex flex-wrap items-center justify-between gap-2">
+              <div><div class="font-extrabold text-sm text-aurum-300">${dayName(d.n)}</div><div class="text-[11px] text-zinc-500">${esc(d.endedAt)}</div></div>
+              <div class="flex gap-3 text-[11px] font-bold text-zinc-300"><span>🧾 ${d.sessions.length} جلسة</span><span>📚 ${fmtDur(d.totalSecs)}</span><span>☕ ${fmtDur(d.breakSecs)}</span></div>
+            </summary>
+            <div class="px-4 pb-4 space-y-2">
+              ${d.sessions.map((x) => `<div class="rounded-xl bg-obsidian-800 border border-zinc-800 px-3 py-2 text-xs"><div class="flex justify-between gap-2"><b class="text-zinc-100">${sesName(x.n)}</b><span class="text-zinc-300">📚 ${fmtDur(x.totalSecs)} • ☕ ${fmtDur(x.breakSecs)}</span></div><div class="text-[11px] text-zinc-500 mt-1">${x.blocks.map((b) => `${ST[b.status][0]} ${esc(b.subject)}`).join(" • ")}</div></div>`).join("")}
+              <div class="grid grid-cols-3 gap-2 pt-1">${chip(fmtDur(d.totalSecs), "إجمالي المذاكرة")}${chip(fmtDur(d.breakSecs), "إجمالي الراحة")}${chip(fmtDur(d.totalSecs + d.breakSecs), "الوقت الكلي")}</div>
+              <button type="button" data-del-day="${esc(d.id)}" class="text-[11px] font-bold text-red-300 border border-red-500/35 rounded-lg px-3 py-1.5">حذف اليوم</button>
+            </div></details>`).join("");
+      }
+      document.getElementById("daysList").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-del-day]"); if (!b) return;
+        if (!twice(b, "حذف اليوم", "تأكيد الحذف؟")) return;
+        const days = loadDays().filter((d) => d.id !== b.dataset.delDay);
+        days.forEach((d, i) => (d.n = days.length - i)); saveJSON(DAYS, days); renderSessions(); renderDays();
+      });
+      const _rs2 = renderStats; renderStats = function () { _rs2(); renderSessions(); renderDays(); };
+
       // ===== مكتبة الملخصات + وضع الامتحان + النسخ الاحتياطي =====
       const LIB = "aurum_final_library_v1";
       const $ = (id) => document.getElementById(id);
@@ -2949,7 +3149,7 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
       let pendingImport = null;
       $("exportBackupBtn").addEventListener("click", () => {
         const { apiKey, ...settings } = state.settings;
-        const data = { blocks: state.blocks, logs: state.logs, settings, review: state.reviewCards, lastSummary: state.lastVisionSummary, library: loadJSON(LIB, []) };
+        const data = { blocks: state.blocks, logs: state.logs, settings, review: state.reviewCards, lastSummary: state.lastVisionSummary, library: loadJSON(LIB, []), days: loadDays(), daylog: getDayLog() };
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "aurum-study", version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: "application/json" }));
         a.download = `aurum-backup-${dateKey()}.json`; document.body.appendChild(a); a.click(); a.remove();
@@ -2972,6 +3172,8 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
         if (d.logs) saveJSON(KEYS.logs, d.logs);
         if (d.review) saveJSON(KEYS.review, d.review);
         if (d.library) saveJSON(LIB, d.library);
+        if (d.days) saveJSON(DAYS, d.days);
+        if (d.daylog) saveJSON(DAYLOG, d.daylog);
         saveJSON(KEYS.lastSummary, d.lastSummary ?? null);
         if (d.settings) saveJSON(KEYS.settings, { ...d.settings, apiKey: state.settings.apiKey, model: state.settings.model, status: state.settings.status });
         toast("تم الاستيراد، جارٍ إعادة التحميل...", "success"); setTimeout(() => location.reload(), 900);
@@ -3045,6 +3247,8 @@ questions: 10 أسئلة فهم واسترجاع من نفس المحتوى.`;
       updateStatusUI();
       updateTimerUI();
       renderBlocks();
+      renderSessions();
+      renderDays();
       restoreTimer();
       updateQuizAvailability();
       updateReviewBadge();
