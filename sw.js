@@ -1,6 +1,6 @@
 /* Aurum Study AI — Service Worker
    غيّر رقم النسخة عند كل تحديث للموقع عشان المتصفح يحدّث الكاش. */
-const VERSION = "aurum-v2";
+const VERSION = "aurum-v3";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 const CDN_HOSTS = ["cdn.tailwindcss.com", "cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
 
