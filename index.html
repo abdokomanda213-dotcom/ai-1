@@ -1432,23 +1432,35 @@
           </div>
         </div>
 
-        <div class="glass rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
+        <div
+          class="glass rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3"
+        >
           <div>
             <h3 class="text-base font-extrabold text-zinc-100">
-              📄 تقرير أسبوعي PDF
+              📄 تقارير المذاكرة PDF
             </h3>
             <p class="text-xs text-zinc-400 mt-0.5">
-              ساعات مذاكرتك آخر 7 أيام، أضعف المواد، الكروت اللي راجعتها،
-              الاستمرارية وامتحاناتك القادمة — بنفس شكل الملخصات.
+              الأسبوعي (آخر 7 أيام)، أو الشهري (آخر 30 يوم) بمقارنة مع الشهر
+              اللي قبله: ساعات المذاكرة، أضعف المواد، الكروت، الاستمرارية
+              وامتحاناتك القادمة.
             </p>
           </div>
-          <button
-            id="weeklyPdfBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl gold-gradient text-obsidian-950 text-xs font-black"
-          >
-            📄 طلّع التقرير
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button
+              id="weeklyPdfBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl gold-gradient text-obsidian-950 text-xs font-black"
+            >
+              📄 تقرير أسبوعي
+            </button>
+            <button
+              id="monthlyPdfBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl border border-aurum-500/50 text-aurum-300 text-xs font-black hover:bg-aurum-500/10"
+            >
+              📅 تقرير شهري
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -3266,9 +3278,7 @@ ${gal}${kp}${defs}${steps}${qs}
         const lib = loadJSON(EXAM_LIB_KEY, []);
         const ok = (d) =>
           Boolean(d && (d.summary || (d.keyPoints || []).length));
-        const items = lib
-          .filter(ok)
-          .map((e) => ({ key: e.libId, data: e }));
+        const items = lib.filter(ok).map((e) => ({ key: e.libId, data: e }));
         const cur = state.lastVisionSummary;
         if (ok(cur) && !lib.some((e) => e.libId === cur.libId))
           items.unshift({ key: "last", data: cur });
@@ -3493,10 +3503,7 @@ ${gal}${kp}${defs}${steps}${qs}
           try {
             const nReq = Math.min(
               40,
-              Math.max(
-                3,
-                +document.getElementById("quizCount").value || 10,
-              ),
+              Math.max(3, +document.getElementById("quizCount").value || 10),
             );
             if (picks.length > nReq)
               throw new Error(
@@ -4826,9 +4833,18 @@ ${gal}${kp}${defs}${steps}${qs}
           if (!a)
             return `<div class="space-y-1"><button id="cdAi" class="${O} w-full">🤖 قيّمني بالذكاء الاصطناعي</button><p class="text-[10px] text-zinc-500">اختياري — طلب واحد لـ Gemini للكارت ده بس، ومبيتبعتش غير لما تدوس.</p></div>`;
           const T = {
-            correct: ["إجابتك صح بالمعنى ✅", "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"],
-            partial: ["إجابتك ناقصة أو فيها جزء غلط ⚠️", "border-amber-500/30 bg-amber-500/10 text-amber-200"],
-            wrong: ["إجابتك غلط ❌", "border-red-500/30 bg-red-500/10 text-red-200"],
+            correct: [
+              "إجابتك صح بالمعنى ✅",
+              "border-emerald-500/30 bg-emerald-500/10 text-emerald-200",
+            ],
+            partial: [
+              "إجابتك ناقصة أو فيها جزء غلط ⚠️",
+              "border-amber-500/30 bg-amber-500/10 text-amber-200",
+            ],
+            wrong: [
+              "إجابتك غلط ❌",
+              "border-red-500/30 bg-red-500/10 text-red-200",
+            ],
           }[a.verdict];
           const L = (t, arr, cls) =>
             arr.length
@@ -4871,7 +4887,8 @@ ${gal}${kp}${defs}${steps}${qs}
           "🃏 كروت (SM-2)",
           `<div class="${P}"><div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-sm font-black text-aurum-300">كروت المذاكرة</h2><p id="cdInfo" class="text-[11px] text-zinc-400"></p></div><div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-300"><select id="cdFlt" class="${I} w-auto"></select><label>حد يومي <input id="cdLim" type="number" min="5" max="300" class="${I} w-16 text-center"></label></div></div><div class="h-1.5 rounded bg-zinc-800"><div id="cdBarIn" class="h-1.5 rounded bg-amber-400" style="width:0"></div></div><div id="cdBox"></div></div>
 <div class="${P}"><h3 class="text-sm font-black text-aurum-300">إنشاء كروت من ملخص</h3><select id="cdSrc" class="${I}"></select><div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-300"><button id="cdLocal" class="${G}">⚡ كروت فورية (مجانية)</button><label class="flex items-center gap-1">عدد الكروت <input id="cardCount" type="number" min="3" max="40" value="12" class="${I} w-16 text-center"></label><button id="cdGen" class="${O}">✨ بالذكاء الاصطناعي</button></div><details class="text-xs text-zinc-300"><summary class="cursor-pointer">+ إضافة كارت يدوي</summary><div class="grid gap-2 pt-2"><input id="cdF" class="${I}" placeholder="السؤال"><input id="cdB" class="${I}" placeholder="الإجابة"><button id="cdAdd" class="${O}">أضف</button></div></details></div>
-<div class="${P}"><details><summary class="cursor-pointer text-sm font-black text-aurum-300">إدارة الكروت <span id="cdN" class="text-[11px] text-zinc-400"></span></summary><input id="cdSearch" class="${I} mt-3" placeholder="ابحث في الكروت..."><div id="cdWipe" class="mt-3"></div><div id="cdList" class="mt-3 space-y-2"></div></details></div>`,
+<div class="${P}"><details><summary class="cursor-pointer text-sm font-black text-aurum-300">إدارة الكروت <span id="cdN" class="text-[11px] text-zinc-400"></span></summary><input id="cdSearch" class="${I} mt-3" placeholder="ابحث في الكروت..."><div id="cdWipe" class="mt-3"></div><div id="cdList" class="mt-3 space-y-2"></div></details></div>
+<div class="${P}"><h3 class="text-sm font-black text-aurum-300">📤 تصدير الكروت</h3><p class="text-[11px] text-zinc-400">انقل كروتك لبرنامج تاني. CSV بيفتح في Excel وGoogle Sheets، وملف Anki بتستورده من File ← Import جوّه Anki.</p><div class="flex flex-wrap items-center gap-2"><select id="cdExpScope" class="${I} w-auto"><option value="all">كل الكروت</option><option value="flt">المادة المختارة في الفلتر</option><option value="due">المستحقة دلوقتي</option></select><button id="cdExpCsv" class="${O}">⬇️ CSV</button><button id="cdExpAnki" class="${G}">⬇️ Anki</button></div><p id="cdExpInfo" class="text-[10px] text-zinc-500"></p></div>`,
           renderCards,
         );
 
@@ -5593,9 +5610,11 @@ ${gal}${kp}${defs}${steps}${qs}
         old.classList.add("hidden");
         old.addEventListener("click", () => cb.click());
         function absorb(list) {
-          const have = new Set(cards.map((c) => c.front));
+          const have = new Set(
+            cards.flatMap((c) => (c.orig ? [c.front, c.orig] : [c.front])),
+          );
           list.forEach((q) => {
-            if (!have.has(q.front)) {
+            if (!have.has(q.front) && !(q.orig && have.has(q.orig))) {
               cards.push(q);
               have.add(q.front);
             }
@@ -5630,16 +5649,7 @@ ${gal}${kp}${defs}${steps}${qs}
               badge();
               return;
             }
-            absorb(
-              (window.__wrong || []).map((q) =>
-                mk(
-                  q.question,
-                  q.options[q.correctIndex] +
-                    (q.explanation ? "\n" + q.explanation : ""),
-                  q.subject || sub(),
-                ),
-              ),
-            );
+            absorb((window.__wrong || []).map(quizToCard));
             state.reviewCards = [];
             saveJSON(KEYS.review, []);
             badge();
@@ -5658,8 +5668,7 @@ ${gal}${kp}${defs}${steps}${qs}
           cards
             .filter((c) => !c.susp && (c.lapses || 0) >= wMin())
             .sort(
-              (a, b) =>
-                (b.lapses || 0) - (a.lapses || 0) || a.ease - b.ease,
+              (a, b) => (b.lapses || 0) - (a.lapses || 0) || a.ease - b.ease,
             );
         function refreshWeak() {
           const n = weakList().length;
@@ -5720,9 +5729,7 @@ ${gal}${kp}${defs}${steps}${qs}
               ? c.full || ""
               : String(c.back).split("\n").slice(1).join(" ").trim();
           return {
-            question: cz
-              ? `اختار الكلمة المناسبة للفراغ: ${c.front}`
-              : c.front,
+            question: cz ? `اختار الكلمة المناسبة للفراغ: ${c.front}` : c.front,
             options,
             correctIndex: options.indexOf(correct),
             explanation: `${extra ? extra + " — " : ""}نسيت الكارت ده ${c.lapses || 0} مرة، راجعه كويس.`,
@@ -5765,6 +5772,276 @@ ${gal}${kp}${defs}${steps}${qs}
         document
           .querySelector('[data-tab="quiz"]')
           .addEventListener("click", refreshWeak);
+
+        /* ===== تحويل الأخطاء لكروت سؤال/جواب مباشرة (بدل صيغة الاختيار من متعدد) ===== */
+        function directQ(t) {
+          const orig = String(t || "")
+            .replace(/\s+/g, " ")
+            .trim();
+          let q = orig.replace(
+            /^(?:اختر|اختار|حدد)\s+(?:الإجابة|الاجابة|الخيار|الاختيار)\s+(?:الصحيحة|الصحيح|الأنسب|الأصح|الاصح)\s*[:：\-–]?\s*/,
+            "",
+          );
+          q = q.replace(
+            /[أا][يى][\u064B-\u0652]*\s+(?:مما\s+(?:يلي|يأتي|ياتي)|من\s+(?:التالي(?:ة)?|الآتي(?:ة)?|الاتي(?:ة)?|الخيارات(?:\s+التالية)?|الاختيارات(?:\s+التالية)?|العبارات\s+التالية|الجمل\s+التالية|هذه\s+الخيارات))\s+(\S+)/,
+            (m, w) =>
+              (/^(?:ليس|ليست|لا|غير)$/.test(w) ? "ما الذي " : "ما ") + w,
+          );
+          return q.split(" ").length >= 4 ? q : orig;
+        }
+        const isExcept = (t) =>
+          /(?:^|\s)(?:إلا|الا|عدا|ماعدا|ما\s+عدا|غير\s+صحيح[ةه]?|ليس[تة]?\s+من)(?:\s|$|؟|:)/.test(
+            String(t || ""),
+          );
+        function quizToCard(q) {
+          const front =
+            directQ(q.question) +
+            (isExcept(q.question)
+              ? "  — (المطلوب: الاستثناء / غير الصحيح)"
+              : "");
+          const back =
+            String(q.options[q.correctIndex]) +
+            (q.explanation ? "\n" + q.explanation : "");
+          return mk(front, back, q.subject || sub(), { orig: q.question });
+        }
+        function upgradeCards(items) {
+          let n = 0;
+          items.forEach((it) => {
+            const c = cards.find((k) => k.orig === it.orig);
+            if (!c) return;
+            c.front = it.front;
+            c.back = it.back;
+            c.ai = 1;
+            n++;
+          });
+          if (n) {
+            save();
+            renderCards();
+          }
+          return n;
+        }
+
+        /* ===== تحليل الأخطاء بالذكاء الاصطناعي: طلب واحد لكل الأخطاء ===== */
+        function wrongDetail() {
+          return (window.__wrong || []).map((q, i) => {
+            const el = document.querySelector(`input[name="${q.id}"]:checked`);
+            const ci = el ? Number(el.value) : -1;
+            return {
+              n: i + 1,
+              q,
+              chosen: ci >= 0 ? String(q.options[ci]) : "لم يُجب",
+            };
+          });
+        }
+        function anaHtml(r, upgraded) {
+          const arr = (x) => (Array.isArray(x) ? x : []);
+          const pats = arr(r.patterns)
+            .map((p) => {
+              const nums = arr(p.questions)
+                .map(Number)
+                .filter((x) => Number.isFinite(x))
+                .join("، ");
+              return `<div class="space-y-1 rounded-xl border border-zinc-700 bg-obsidian-900/70 p-3"><div class="flex flex-wrap items-center gap-2"><span class="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-300">${esc(p.kind || "نمط")}</span><b class="text-zinc-100">${esc(p.title || "")}</b></div><p class="text-zinc-300">${esc(p.why || "")}</p>${p.fix ? `<p class="text-emerald-300">✔ ${esc(p.fix)}</p>` : ""}${nums ? `<p class="text-[10px] text-zinc-500">الأسئلة: ${nums}</p>` : ""}</div>`;
+            })
+            .join("");
+          const steps = arr(r.nextSteps)
+            .map((t) => `<li>${esc(t)}</li>`)
+            .join("");
+          return `<div class="space-y-2 rounded-2xl border border-aurum-500/30 bg-obsidian-900/60 p-3 text-xs leading-7"><div class="font-black text-aurum-300">🤖 تحليل أخطائك</div><p class="text-zinc-100">${esc(r.summary || "")}</p>${pats}${steps ? `<div><div class="font-bold text-aurum-300">خطوات المراجعة:</div><ul class="list-disc space-y-0.5 pr-5 text-zinc-200">${steps}</ul></div>` : ""}${upgraded ? `<p class="text-[11px] text-emerald-300">✅ اتحسّن ${upgraded} كارت في تبويب الكروت (سؤال وجواب مباشر).</p>` : ""}</div>`;
+        }
+        async function runAnalysis(wrong) {
+          const btn = document.getElementById("anaBtn"),
+            out = document.getElementById("anaOut");
+          if (!btn || btn.disabled) return;
+          const old = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "جارٍ تحليل أخطائك...";
+          try {
+            const total = state.currentQuiz.length,
+              subj =
+                [
+                  ...new Set(wrong.map((w) => w.q.subject).filter(Boolean)),
+                ].join("، ") || sub();
+            const list = wrong
+              .map(
+                (w) =>
+                  `${w.n}) السؤال: ${String(w.q.question).slice(0, 400)}\n   اختار الطالب: ${w.chosen.slice(0, 250)}\n   الإجابة الصحيحة: ${String(w.q.options[w.q.correctIndex]).slice(0, 250)}\n   الشرح: ${String(w.q.explanation || "").slice(0, 300)}`,
+              )
+              .join("\n\n");
+            const schema = {
+              type: "OBJECT",
+              properties: {
+                summary: { type: "STRING" },
+                patterns: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      kind: { type: "STRING" },
+                      title: { type: "STRING" },
+                      why: { type: "STRING" },
+                      fix: { type: "STRING" },
+                      questions: { type: "ARRAY", items: { type: "INTEGER" } },
+                    },
+                    required: ["kind", "title", "why", "fix", "questions"],
+                  },
+                },
+                nextSteps: { type: "ARRAY", items: { type: "STRING" } },
+                cards: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      n: { type: "INTEGER" },
+                      front: { type: "STRING" },
+                      back: { type: "STRING" },
+                    },
+                    required: ["n", "front", "back"],
+                  },
+                },
+              },
+              required: ["summary", "patterns", "nextSteps", "cards"],
+            };
+            const prompt = `أنت مدرّس خبير بيحلل أخطاء طالب في امتحان اختيار من متعدد. حلّل الأخطاء دي كمجموعة وركّز على الأنماط المتكررة مش كل سؤال لوحده: هل بيخلط بين مفهومين أو مصطلحين؟ بينسى نفس نوع المعلومة؟ بيقرا السؤال بسرعة (كلمة نفي أو "إلا")؟ فهمه للفكرة ناقص؟ اعتمد على الأسئلة والإجابات المكتوبة تحت بس، ومتخترعش معلومات من برّه.\nالمادة: ${subj}. عدد الأسئلة: ${total}، منها ${wrong.length} غلط.\n\nالأخطاء:\n${list}\n\nرجّع JSON فقط بالعربي المصري المبسّط:\n- summary: جملتين بيشخّصوا مستوى الطالب وأهم سبب لأخطائه.\n- patterns: من 1 لـ 4 أنماط. كل نمط: kind (واحد من: "خلط بين مفهومين" أو "نسيان معلومة" أو "قراءة السؤال بسرعة" أو "فهم ناقص" أو "أخرى")، title (عنوان قصير بيسمّي المفهومين أو الموضوع)، why (سبب الغلط في جملة أو اتنين، ولو خلط اذكر الفرق بين المفهومين بالظبط)، fix (حيلة عملية قصيرة تتفادى بيها الغلط ده)، questions (أرقام الأسئلة المتأثرة).\n- nextSteps: من 2 لـ 4 خطوات مراجعة عملية قصيرة.\n- cards: كارت واحد لكل سؤال غلط (n = رقم السؤال). front سؤال مباشر مستقل بيتفهم لوحده من غير أي اختيارات (ممنوع "أي مما يلي" و"اختر" و"كل ما يلي"). back الإجابة الصحيحة في سطر أو اتنين مع سبب مختصر لو لازم.`;
+            const r = JSON.parse(
+              await callGemini([{ text: prompt }], schema, {
+                temperature: 0.3,
+                maxOutputTokens: Math.min(30000, 2500 + wrong.length * 420),
+              }),
+            );
+            let upgraded = 0;
+            if (state.quizKind !== "weak") {
+              const items = (Array.isArray(r.cards) ? r.cards : [])
+                .map((c) => {
+                  const w = wrong.find((x) => x.n === Number(c.n)),
+                    f = String(c.front || "").trim(),
+                    b = String(c.back || "").trim();
+                  return w && f && b
+                    ? { orig: w.q.question, front: f, back: b }
+                    : null;
+                })
+                .filter(Boolean);
+              upgraded = upgradeCards(items);
+            }
+            out.innerHTML = anaHtml(r, upgraded);
+            btn.classList.add("hidden");
+          } catch (e) {
+            err(e);
+            btn.disabled = false;
+            btn.textContent = old;
+          }
+        }
+        document.getElementById("submitQuizBtn").addEventListener("click", () =>
+          setTimeout(() => {
+            if (
+              !document.getElementById("submitQuizBtn").disabled ||
+              state.currentQuiz.__ana
+            )
+              return;
+            state.currentQuiz.__ana = 1;
+            const wrong = wrongDetail();
+            if (!wrong.length) return;
+            const res = document.getElementById("quizResult");
+            res.insertAdjacentHTML(
+              "beforeend",
+              `<div class="space-y-2 pt-3"><button id="anaBtn" type="button" class="${G} w-full">🤖 حلّل أخطائي (طلب واحد)</button><p class="text-[10px] text-zinc-400">بيشرحلك سبب الأخطاء المتكررة (زي الخلط بين مفهومين) ويحسّن كروت الأخطاء. اختياري — مبيتبعتش حاجة غير لما تدوس.</p><div id="anaOut"></div></div>`,
+            );
+            res.querySelector("#anaBtn").onclick = () => runAnalysis(wrong);
+          }, 150),
+        );
+
+        /* ===== تصدير الكروت: CSV أو Anki ===== */
+        function exportRows() {
+          const sc = tc.querySelector("#cdExpScope").value;
+          return cards.filter((c) =>
+            sc === "due"
+              ? !c.susp && c.due <= day()
+              : sc === "flt"
+                ? flt === "all" || c.subject === flt
+                : true,
+          );
+        }
+        function downloadText(name, text, mime) {
+          const url = URL.createObjectURL(
+            new Blob([text], { type: mime + ";charset=utf-8" }),
+          );
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        }
+        const csvCell = (v) => {
+          let t = String(v ?? "");
+          if (/^[=+@-]/.test(t)) t = "'" + t;
+          return '"' + t.replace(/"/g, '""') + '"';
+        };
+        tc.querySelector("#cdExpCsv").onclick = () => {
+          const rows = exportRows();
+          if (!rows.length) return toast("مفيش كروت للتصدير", "error");
+          const head = [
+            "front",
+            "back",
+            "subject",
+            "due",
+            "interval_days",
+            "ease",
+            "repetitions",
+            "lapses",
+          ];
+          const body = rows.map((c) =>
+            [
+              c.front,
+              c.back,
+              c.subject || "",
+              c.due || "",
+              c.interval || 0,
+              c.ease ? Number(c.ease).toFixed(2) : "",
+              c.reps || 0,
+              c.lapses || 0,
+            ]
+              .map(csvCell)
+              .join(","),
+          );
+          downloadText(
+            `aurum-cards-${dateKey()}.csv`,
+            "\uFEFF" + [head.join(","), ...body].join("\r\n"),
+            "text/csv",
+          );
+          toast(`اتصدّر ${rows.length} كارت (CSV) ✅`, "success");
+        };
+        tc.querySelector("#cdExpAnki").onclick = () => {
+          const rows = exportRows();
+          if (!rows.length) return toast("مفيش كروت للتصدير", "error");
+          const clean = (t) =>
+            esc(String(t ?? "").replace(/\t/g, " ")).replace(/\r?\n/g, "<br>");
+          const tag = (c) =>
+            "Aurum::" +
+            String(c.subject || "عام")
+              .trim()
+              .replace(/\s+/g, "_")
+              .replace(/[:"']/g, "");
+          const lines = [
+            "#separator:tab",
+            "#html:true",
+            "#notetype:Basic",
+            "#deck:Aurum Study",
+            "#tags column:3",
+            ...rows.map((c) =>
+              [clean(c.front), clean(c.back), tag(c)].join("\t"),
+            ),
+          ];
+          downloadText(
+            `aurum-anki-${dateKey()}.txt`,
+            lines.join("\n"),
+            "text/plain",
+          );
+          toast(`اتصدّر ${rows.length} كارت لـ Anki ✅`, "success");
+        };
+        tc.querySelector("#cdExpInfo").textContent =
+          "ملف Anki: افتح Anki ← File ← Import واختار الملف (محتاج Anki 2.1.54 أو أحدث عشان القالب والمجموعة يتظبطوا تلقائيًا).";
         badge();
       })();
     </script>
@@ -5846,9 +6123,7 @@ ${gal}${kp}${defs}${steps}${qs}
               .slice(0, 8)
               .map((e) => ({
                 ...e,
-                left: Math.round(
-                  (new Date(e.date) - new Date(today)) / 864e5,
-                ),
+                left: Math.round((new Date(e.date) - new Date(today)) / 864e5),
               }));
           return {
             days,
@@ -5870,6 +6145,34 @@ ${gal}${kp}${defs}${steps}${qs}
             exams,
           };
         }
+
+        const WR_CSS = `.wrdoc{font-family:Cairo,Tahoma,sans-serif;direction:rtl;text-align:right;color:#1e293b;line-height:1.8;font-size:14px}
+.wrdoc *{box-sizing:border-box}.wrdoc p{margin:0;flex:1}
+.wrdoc .hd{position:relative;overflow:hidden;background:linear-gradient(135deg,#14213d,#2a3f6b);color:#fff;border-radius:18px;padding:22px 28px;margin-bottom:16px;border-bottom:6px solid #c59a2e;display:flex;align-items:center;gap:18px}
+.wrdoc .hd .in{flex:1;position:relative}.wrdoc .br{font-size:11px;color:#e3c46f;font-weight:700;letter-spacing:.6px}
+.wrdoc .tt{font-size:28px;font-weight:800;margin:2px 0 10px;line-height:1.4}
+.wrdoc .ch{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 13px;font-size:11.5px;margin-left:6px;color:#f1e6c4}
+.wrdoc .logo{flex:none;width:70px;height:70px;border-radius:50%;border:2px solid #e3c46f66;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07)}
+.wrdoc .kp{display:flex;gap:10px;margin-bottom:6px}
+.wrdoc .kpi{flex:1;background:#fbf5e4;border-radius:14px;padding:10px 8px;text-align:center;display:flex;flex-direction:column}
+.wrdoc .kpi b{font-size:26px;font-weight:800;line-height:1.3}.wrdoc .kpi span{font-size:12px;font-weight:700;color:#14213d}.wrdoc .kpi small{font-size:10px;color:#94a3b8}
+.wrdoc .sec{margin-top:20px}
+.wrdoc .st{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;color:#14213d;border-bottom:2px solid #ead9a6;padding-bottom:6px;margin-bottom:11px}
+.wrdoc .st small{margin-right:auto;font-size:11px;font-weight:600;color:#94a3b8}
+.wrdoc .ct{display:flex;align-items:flex-end;gap:8px;height:150px;background:#fafaff;border:1px dashed #c7d2fe;border-radius:12px;padding:8px 10px 6px;margin-bottom:12px}
+.wrdoc .bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
+.wrdoc .bb{width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#e3c46f,#c59a2e)}
+.wrdoc .bv{font-size:11px;font-weight:800;color:#8a6518}.wrdoc .bl{font-size:10.5px;color:#64748b}
+.wrdoc .wr-row{margin-bottom:9px}.wrdoc .rw{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}.wrdoc .rw small{font-size:10.5px;color:#94a3b8;font-weight:600}
+.wrdoc .tr{height:9px;border-radius:9px;background:#eef2f7;overflow:hidden}.wrdoc .fl{height:9px;border-radius:9px}
+.wrdoc .wr-card{display:flex;gap:10px;align-items:center;padding:8px 14px;border-radius:12px;background:#f8fafc;margin-bottom:7px;border:1px solid #e2e8f0}
+.wrdoc .wr-card small{color:#94a3b8;font-size:11px}
+.wrdoc .bd{flex:none;width:26px;height:26px;border-radius:50%;background:#be185d;color:#fff;text-align:center;line-height:26px;font-weight:800;font-size:12px}
+.wrdoc .ex{flex:none;color:#fff;border-radius:999px;padding:1px 12px;font-size:11.5px;font-weight:800}
+.wrdoc .em{color:#94a3b8;font-size:12.5px;padding:6px 2px}
+.wrdoc .dts{display:flex;gap:8px;margin:8px 0 2px}.wrdoc .dt{flex:1;height:26px;border-radius:8px;background:#eef2f7;text-align:center;line-height:26px;font-size:13px;color:#fff;font-weight:800}.wrdoc .dt.on{background:#0f766e}
+.wrdoc .two{display:flex;gap:12px}.wrdoc .two>div{flex:1}
+.wrdoc .ft{border-top:1px solid #e2e8f0;margin-top:26px;padding-top:9px;font-size:10.5px;color:#94a3b8;display:flex;justify-content:space-between}`;
 
         function buildReport(d) {
           const kpi = (v, l, sub, c) =>
@@ -5924,39 +6227,18 @@ ${gal}${kp}${defs}${steps}${qs}
           const exams = d.exams.length
             ? d.exams
                 .map((e) => {
-                  const c = e.left <= 3 ? "#dc2626" : e.left <= 7 ? "#d97706" : "#0f766e";
+                  const c =
+                    e.left <= 3
+                      ? "#dc2626"
+                      : e.left <= 7
+                        ? "#d97706"
+                        : "#0f766e";
                   return `<div class="wr-card" style="border-right:5px solid ${c}"><p><b>${esc(e.subject)}</b> <small>${esc(fmtDate(e.date))} • ${["", "سهلة", "متوسطة", "صعبة"][e.lvl] || ""}</small></p><span class="ex" style="background:${c}">${e.left === 0 ? "النهارده" : "باقي " + e.left + " يوم"}</span></div>`;
                 })
                 .join("")
             : `<p class="em">مفيش امتحانات جاية متسجلة. ضيفها من تبويب «الامتحانات والتحليل».</p>`;
           return `<div class="wrdoc" dir="rtl"><style>
-.wrdoc{font-family:Cairo,Tahoma,sans-serif;direction:rtl;text-align:right;color:#1e293b;line-height:1.8;font-size:14px}
-.wrdoc *{box-sizing:border-box}.wrdoc p{margin:0;flex:1}
-.wrdoc .hd{position:relative;overflow:hidden;background:linear-gradient(135deg,#14213d,#2a3f6b);color:#fff;border-radius:18px;padding:22px 28px;margin-bottom:16px;border-bottom:6px solid #c59a2e;display:flex;align-items:center;gap:18px}
-.wrdoc .hd .in{flex:1;position:relative}.wrdoc .br{font-size:11px;color:#e3c46f;font-weight:700;letter-spacing:.6px}
-.wrdoc .tt{font-size:28px;font-weight:800;margin:2px 0 10px;line-height:1.4}
-.wrdoc .ch{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 13px;font-size:11.5px;margin-left:6px;color:#f1e6c4}
-.wrdoc .logo{flex:none;width:70px;height:70px;border-radius:50%;border:2px solid #e3c46f66;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07)}
-.wrdoc .kp{display:flex;gap:10px;margin-bottom:6px}
-.wrdoc .kpi{flex:1;background:#fbf5e4;border-radius:14px;padding:10px 8px;text-align:center;display:flex;flex-direction:column}
-.wrdoc .kpi b{font-size:26px;font-weight:800;line-height:1.3}.wrdoc .kpi span{font-size:12px;font-weight:700;color:#14213d}.wrdoc .kpi small{font-size:10px;color:#94a3b8}
-.wrdoc .sec{margin-top:20px}
-.wrdoc .st{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;color:#14213d;border-bottom:2px solid #ead9a6;padding-bottom:6px;margin-bottom:11px}
-.wrdoc .st small{margin-right:auto;font-size:11px;font-weight:600;color:#94a3b8}
-.wrdoc .ct{display:flex;align-items:flex-end;gap:8px;height:150px;background:#fafaff;border:1px dashed #c7d2fe;border-radius:12px;padding:8px 10px 6px;margin-bottom:12px}
-.wrdoc .bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
-.wrdoc .bb{width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#e3c46f,#c59a2e)}
-.wrdoc .bv{font-size:11px;font-weight:800;color:#8a6518}.wrdoc .bl{font-size:10.5px;color:#64748b}
-.wrdoc .wr-row{margin-bottom:9px}.wrdoc .rw{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}.wrdoc .rw small{font-size:10.5px;color:#94a3b8;font-weight:600}
-.wrdoc .tr{height:9px;border-radius:9px;background:#eef2f7;overflow:hidden}.wrdoc .fl{height:9px;border-radius:9px}
-.wrdoc .wr-card{display:flex;gap:10px;align-items:center;padding:8px 14px;border-radius:12px;background:#f8fafc;margin-bottom:7px;border:1px solid #e2e8f0}
-.wrdoc .wr-card small{color:#94a3b8;font-size:11px}
-.wrdoc .bd{flex:none;width:26px;height:26px;border-radius:50%;background:#be185d;color:#fff;text-align:center;line-height:26px;font-weight:800;font-size:12px}
-.wrdoc .ex{flex:none;color:#fff;border-radius:999px;padding:1px 12px;font-size:11.5px;font-weight:800}
-.wrdoc .em{color:#94a3b8;font-size:12.5px;padding:6px 2px}
-.wrdoc .dts{display:flex;gap:8px;margin:8px 0 2px}.wrdoc .dt{flex:1;height:26px;border-radius:8px;background:#eef2f7;text-align:center;line-height:26px;font-size:13px;color:#fff;font-weight:800}.wrdoc .dt.on{background:#0f766e}
-.wrdoc .two{display:flex;gap:12px}.wrdoc .two>div{flex:1}
-.wrdoc .ft{border-top:1px solid #e2e8f0;margin-top:26px;padding-top:9px;font-size:10.5px;color:#94a3b8;display:flex;justify-content:space-between}
+${WR_CSS}
 </style>
 <div class="hd"><svg style="position:absolute;left:-40px;top:-40px;opacity:.16" width="220" height="220" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#e3c46f" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="#e3c46f" stroke-width="2"/><circle cx="100" cy="100" r="36" fill="none" stroke="#e3c46f" stroke-width="2"/></svg>
 <div class="in"><div class="br">AURUM STUDY AI • تقرير أسبوعي</div><div class="tt">تقرير مذاكرتك الأسبوعي</div><span class="ch">من ${esc(fmtDate(d.days[0]))}</span><span class="ch">إلى ${esc(fmtDate(d.days[6]))}</span></div><div class="logo">${ic(IC.cap, "#e3c46f", 38)}</div></div>
@@ -5968,7 +6250,7 @@ ${gal}${kp}${defs}${steps}${qs}
 <div class="ft"><span>اتعمل بواسطة Aurum Study AI</span><span>${esc(fmtDate(DK(0)))}</span></div></div>`;
         }
 
-        async function renderReportPdf(html) {
+        async function renderReportPdf(html, title = "تقرير أسبوعي") {
           const root = document.createElement("div");
           root.setAttribute("dir", "rtl");
           root.style.cssText =
@@ -5980,7 +6262,7 @@ ${gal}${kp}${defs}${steps}${qs}
             await html2pdf()
               .set({
                 margin: [8, 8, 14, 8],
-                filename: `تقرير أسبوعي - Aurum - ${dateKey()}.pdf`,
+                filename: `${title} - Aurum - ${dateKey()}.pdf`,
                 image: { type: "jpeg", quality: 0.92 },
                 html2canvas: {
                   scale: 2,
@@ -5992,10 +6274,28 @@ ${gal}${kp}${defs}${steps}${qs}
                   x: 0,
                   y: 0,
                 },
-                jsPDF: { unit: "mm", format: "a4", orientation: "portrait", compress: true },
+                jsPDF: {
+                  unit: "mm",
+                  format: "a4",
+                  orientation: "portrait",
+                  compress: true,
+                },
                 pagebreak: {
                   mode: ["css", "legacy"],
-                  avoid: [".kp", ".wr-row", ".wr-card", ".st", ".hd", ".ft", ".ct", ".dts"],
+                  avoid: [
+                    ".kp",
+                    ".wr-row",
+                    ".wr-card",
+                    ".st",
+                    ".hd",
+                    ".ft",
+                    ".ct",
+                    ".dts",
+                    ".dts30",
+                    ".cm",
+                    ".dual",
+                    ".tip",
+                  ],
                 },
               })
               .from(root)
@@ -6017,7 +6317,7 @@ ${gal}${kp}${defs}${steps}${qs}
             root.remove();
           }
         }
-        function printReport(html) {
+        function printReport(html, title = "تقرير أسبوعي") {
           const frame = document.createElement("iframe");
           frame.style.cssText =
             "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
@@ -6025,7 +6325,7 @@ ${gal}${kp}${defs}${steps}${qs}
           const doc = frame.contentWindow.document;
           doc.open();
           doc.write(
-            `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير أسبوعي - Aurum</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>@page{size:A4;margin:14mm}body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>${html}</body></html>`,
+            `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${title} - Aurum</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>@page{size:A4;margin:14mm}body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>${html}</body></html>`,
           );
           doc.close();
           setTimeout(() => {
@@ -6039,23 +6339,296 @@ ${gal}${kp}${defs}${steps}${qs}
           }, 700);
         }
 
-        document.getElementById("weeklyPdfBtn").addEventListener("click", async (ev) => {
-          const b = ev.currentTarget,
-            old = b.textContent;
-          b.disabled = true;
-          b.textContent = "جارٍ إنشاء التقرير...";
-          const html = buildReport(weeklyData());
-          try {
-            if (typeof html2pdf === "undefined") throw 0;
-            await renderReportPdf(html);
-            toast("تم حفظ التقرير الأسبوعي 📄", "success");
-          } catch {
-            printReport(html);
-          } finally {
-            b.disabled = false;
-            b.textContent = old;
+        document
+          .getElementById("weeklyPdfBtn")
+          .addEventListener("click", async (ev) => {
+            const b = ev.currentTarget,
+              old = b.textContent;
+            b.disabled = true;
+            b.textContent = "جارٍ إنشاء التقرير...";
+            const html = buildReport(weeklyData());
+            try {
+              if (typeof html2pdf === "undefined") throw 0;
+              await renderReportPdf(html);
+              toast("تم حفظ التقرير الأسبوعي 📄", "success");
+            } catch {
+              printReport(html);
+            } finally {
+              b.disabled = false;
+              b.textContent = old;
+            }
+          });
+
+        /* ===== التقرير الشهري: آخر 30 يوم مقابل الـ 30 يوم اللي قبلها ===== */
+        const MR_CSS = `
+.wrdoc .ctm{gap:3px}.wrdoc .ctm .bv{display:none}.wrdoc .ctm .bl{font-size:9px;white-space:nowrap}
+.wrdoc .dl{display:inline-block;border-radius:999px;padding:0 8px;font-size:11px;font-weight:800;line-height:1.7;white-space:nowrap}
+.wrdoc .dl.up{background:#d1fae5;color:#047857}.wrdoc .dl.dn{background:#fee2e2;color:#b91c1c}.wrdoc .dl.nu{background:#eef2f7;color:#64748b}
+.wrdoc .cmp{border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
+.wrdoc .cm{display:flex;align-items:center;padding:7px 12px;border-bottom:1px solid #eef2f7;font-size:13px}
+.wrdoc .cm:last-child{border-bottom:0}
+.wrdoc .cm.h{background:#fbf5e4;font-weight:800;color:#14213d;font-size:12px}
+.wrdoc .cm>span{flex:1;text-align:center}.wrdoc .cm>span:first-child{flex:1.6;text-align:right;font-weight:700;color:#14213d}
+.wrdoc .dual{margin-bottom:12px}.wrdoc .dual .tr{height:8px;margin-top:3px}
+.wrdoc .tip{background:#fbf5e4;border-right:5px solid #c59a2e;border-radius:12px;padding:10px 16px;font-size:13px;margin-top:14px}
+.wrdoc .tip ul{margin:4px 0 0;padding:0 18px 0 0}.wrdoc .tip li{margin:2px 0}
+.wrdoc .dts30{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}.wrdoc .dts30 .dt{flex:none;width:calc((100% - 45px)/10)}
+.wrdoc .lg{font-size:11px;color:#94a3b8;margin:-4px 0 10px}`;
+
+        function monthlyData() {
+          const N = 30,
+            curDays = Array.from({ length: N }, (_, i) => DK(i - (N - 1))),
+            prvDays = Array.from({ length: N }, (_, i) => DK(i - (2 * N - 1))),
+            logs = state.logs || [],
+            rev = loadJSON("aurum_revlog_v1", {}),
+            qh = loadJSON("aurum_quizhist_v1", []),
+            cards = loadJSON("aurum_cards_v2", []);
+          const agg = (days) => {
+            const set = new Set(days),
+              ls = logs.filter((l) => set.has(l.date)),
+              perDay = days.map((d) =>
+                ls
+                  .filter((l) => l.date === d)
+                  .reduce((a, l) => a + (l.minutes || 0), 0),
+              ),
+              bySub = {};
+            ls.forEach((l) => {
+              const k = l.subject || "عام";
+              bySub[k] = (bySub[k] || 0) + (l.minutes || 0);
+            });
+            const rv = days.reduce(
+                (a, d) => ({
+                  n: a.n + (rev[d]?.n || 0),
+                  ok: a.ok + (rev[d]?.ok || 0),
+                }),
+                { n: 0, ok: 0 },
+              ),
+              qs = qh.filter((x) => set.has(x.d)),
+              quiz = {};
+            qs.forEach((x) => {
+              const e = (quiz[x.s] ||= { t: 0, w: 0 });
+              e.t += x.t;
+              e.w += x.w;
+            });
+            return {
+              days,
+              perDay,
+              bySub,
+              total: perDay.reduce((a, b) => a + b, 0),
+              sessions: ls.length,
+              active: perDay.filter((m) => m > 0).length,
+              rev: rv,
+              quiz,
+              qt: qs.reduce((a, x) => a + x.t, 0),
+              qw: qs.reduce((a, x) => a + x.w, 0),
+            };
+          };
+          const all = new Set(logs.map((l) => l.date));
+          let streak = 0;
+          const c = new Date();
+          while (all.has(dateKey(c))) {
+            streak++;
+            c.setDate(c.getDate() - 1);
           }
-        });
+          const today = DK(0);
+          return {
+            a: agg(curDays),
+            b: agg(prvDays),
+            streak,
+            due: cards.filter((x) => !x.susp && x.due <= today).length,
+            cardsTotal: cards.length,
+            topLapses: cards
+              .filter((x) => (x.lapses || 0) > 0)
+              .sort((x, y) => y.lapses - x.lapses)
+              .slice(0, 5),
+            exams: loadJSON("aurum_exams_v1", [])
+              .filter((e) => e.date >= today)
+              .sort((x, y) => x.date.localeCompare(y.date))
+              .slice(0, 8)
+              .map((e) => ({
+                ...e,
+                left: Math.round((new Date(e.date) - new Date(today)) / 864e5),
+              })),
+          };
+        }
+
+        function buildMonthly(d) {
+          const { a, b } = d,
+            hasPrev = b.total > 0 || b.rev.n > 0 || b.qt > 0,
+            NU = `<span class="dl nu">—</span>`;
+          const dl = (c, p) => {
+            if (!hasPrev || (!c && !p)) return NU;
+            if (!p) return `<span class="dl up">جديد ▲</span>`;
+            const v = Math.round(((c - p) / p) * 100);
+            return `<span class="dl ${v > 0 ? "up" : v < 0 ? "dn" : "nu"}">${v > 0 ? "▲" : v < 0 ? "▼" : "•"} ${Math.abs(v)}%</span>`;
+          };
+          const dp = (c, p) => {
+            if (c == null || p == null) return NU;
+            const v = c - p;
+            return `<span class="dl ${v > 0 ? "up" : v < 0 ? "dn" : "nu"}">${v > 0 ? "▲" : v < 0 ? "▼" : "•"} ${Math.abs(v)} نقطة</span>`;
+          };
+          const pc = (x, y) => (y ? Math.round((x / y) * 100) : null),
+            P_ = (v) => (v == null ? "—" : v + "%"),
+            accA = a.qt ? Math.round((1 - a.qw / a.qt) * 100) : null,
+            accB = b.qt ? Math.round((1 - b.qw / b.qt) * 100) : null,
+            okA = pc(a.rev.ok, a.rev.n),
+            okB = pc(b.rev.ok, b.rev.n);
+          const kpi = (v, l, sub, c) =>
+            `<div class="kpi" style="border-top:5px solid ${c}"><b style="color:${c}">${v}</b><span>${l}</span><small>${sub}</small></div>`;
+          const st = (t, i, extra = "") =>
+            `<div class="st">${ic(IC[i])}<span>${t}</span>${extra}</div>`;
+          const row = (l, x, y, z) =>
+            `<div class="cm"><span>${l}</span><span>${x}</span><span>${y}</span><span>${z}</span></div>`;
+          const avg = (x) => Math.round(x.total / 30);
+
+          const cmp = `<div class="cmp"><div class="cm h"><span>المؤشر</span><span>آخر 30 يوم</span><span>الـ 30 اللي قبلها</span><span>الفرق</span></div>${row("ساعات المذاكرة", fmtH(a.total), fmtH(b.total), dl(a.total, b.total))}${row("عدد الجلسات", a.sessions, b.sessions, dl(a.sessions, b.sessions))}${row("أيام ذاكرت فيها", a.active + "/30", b.active + "/30", dl(a.active, b.active))}${row("متوسط الدقايق يوميًا", avg(a), avg(b), dl(avg(a), avg(b)))}${row("كروت راجعتها", a.rev.n, b.rev.n, dl(a.rev.n, b.rev.n))}${row("نسبة معرفة الكروت", P_(okA), P_(okB), dp(okA, okB))}${row("أسئلة اختبارات حليتها", a.qt, b.qt, dl(a.qt, b.qt))}${row("نسبة الإجابات الصح", P_(accA), P_(accB), dp(accA, accB))}</div>`;
+
+          const maxM = Math.max(30, ...a.perDay),
+            chart = a.days
+              .map((k, i) => {
+                const m = a.perDay[i],
+                  h = Math.max(m ? 8 : 3, Math.round((m / maxM) * 110)),
+                  lb =
+                    i % 5 === 0 || i === 29
+                      ? new Date(k + "T12:00:00").getDate()
+                      : "";
+                return `<div class="bc"><span class="bv">${m}</span><div class="bb" style="height:${h}px;${m ? "" : "background:#e2e8f0"}"></div><span class="bl">${lb}</span></div>`;
+              })
+              .join("");
+
+          const PAL = ["#c59a2e", "#0f766e", "#4f46e5", "#be185d"],
+            subs = [
+              ...new Set([...Object.keys(a.bySub), ...Object.keys(b.bySub)]),
+            ]
+              .map((s) => [s, a.bySub[s] || 0, b.bySub[s] || 0])
+              .sort((x, y) => y[1] - x[1] || y[2] - x[2])
+              .slice(0, 6),
+            maxS = Math.max(1, ...subs.flatMap((x) => [x[1], x[2]]));
+          const subjHtml = subs.length
+            ? `<div class="lg">الملوّن = آخر 30 يوم • الرمادي = الـ 30 اللي قبلها</div>` +
+              subs
+                .map(
+                  ([s, m, p], i) =>
+                    `<div class="dual wr-row"><div class="rw"><span>${esc(s)}</span><b>${fmtH(m)} <small>(قبلها ${fmtH(p)})</small> ${dl(m, p)}</b></div><div class="tr"><div class="fl" style="width:${Math.round((m / maxS) * 100)}%;background:${PAL[i % 4]}"></div></div><div class="tr"><div class="fl" style="width:${Math.round((p / maxS) * 100)}%;background:#cbd5e1"></div></div></div>`,
+                )
+                .join("")
+            : `<p class="em">مفيش جلسات مذاكرة متسجلة في آخر 30 يوم.</p>`;
+
+          const weak = Object.entries(a.quiz)
+            .filter(([, e]) => e.t > 0)
+            .map(([s, e]) => ({
+              s,
+              t: e.t,
+              p: Math.round((1 - e.w / e.t) * 100),
+              q: b.quiz[s]?.t
+                ? Math.round((1 - b.quiz[s].w / b.quiz[s].t) * 100)
+                : null,
+            }))
+            .sort((x, y) => x.p - y.p)
+            .slice(0, 6);
+          const weakHtml = weak.length
+            ? weak
+                .map((x, i) => {
+                  const c =
+                    x.p < 60 ? "#dc2626" : x.p < 80 ? "#d97706" : "#059669";
+                  return `<div class="wr-row"><div class="rw"><span>${esc(x.s)}${i === 0 && weak.length > 1 ? " ⚠ الأضعف" : ""}</span><b style="color:${c}">${x.p}% <small>(${x.t} سؤال)</small> ${dp(x.p, x.q)}</b></div><div class="tr"><div class="fl" style="width:${x.p}%;background:${c}"></div></div></div>`;
+                })
+                .join("")
+            : `<p class="em">مفيش اختبارات في آخر 30 يوم. حل امتحان من تبويب «اختبر نفسك» وهتظهر هنا نسبة نجاحك في كل مادة.</p>`;
+
+          const dots = a.days
+            .map(
+              (k, i) =>
+                `<span class="dt ${a.perDay[i] ? "on" : ""}">${a.perDay[i] ? "✓" : ""}</span>`,
+            )
+            .join("");
+          const lapses = d.topLapses.length
+            ? d.topLapses
+                .map(
+                  (c) =>
+                    `<div class="wr-card"><span class="bd">${c.lapses}</span><p>${esc(String(c.front).slice(0, 110))}<small> — ${esc(c.subject || "")}</small></p></div>`,
+                )
+                .join("")
+            : `<p class="em">مفيش كروت اتنسيت لسه، كمّل كده 👏</p>`;
+          const exams = d.exams.length
+            ? d.exams
+                .map((e) => {
+                  const c =
+                    e.left <= 3
+                      ? "#dc2626"
+                      : e.left <= 7
+                        ? "#d97706"
+                        : "#0f766e";
+                  return `<div class="wr-card" style="border-right:5px solid ${c}"><p><b>${esc(e.subject)}</b> <small>${esc(fmtDate(e.date))} • ${["", "سهلة", "متوسطة", "صعبة"][e.lvl] || ""}</small></p><span class="ex" style="background:${c}">${e.left === 0 ? "النهارده" : "باقي " + e.left + " يوم"}</span></div>`;
+                })
+                .join("")
+            : `<p class="em">مفيش امتحانات جاية متسجلة. ضيفها من تبويب «الامتحانات والتحليل».</p>`;
+
+          const tips = [];
+          if (hasPrev && b.total > 0) {
+            const v = Math.round(((a.total - b.total) / b.total) * 100);
+            tips.push(
+              v > 0
+                ? `ذاكرت أكتر بنسبة ${v}% من الشهر اللي فات 👏`
+                : v < 0
+                  ? `وقت مذاكرتك قلّ ${Math.abs(v)}% عن الشهر اللي فات.`
+                  : "وقت مذاكرتك ثابت زي الشهر اللي فات.",
+            );
+          } else if (a.total)
+            tips.push(`ذاكرت ${fmtH(a.total)} في آخر 30 يوم.`);
+          if (accA != null && accB != null)
+            tips.push(
+              accA > accB
+                ? `نسبة إجاباتك الصح اتحسنت ${accA - accB} نقطة.`
+                : accA < accB
+                  ? `نسبة إجاباتك الصح نزلت ${accB - accA} نقطة، جرّب «حلّل أخطائي» بعد كل امتحان.`
+                  : "نسبة إجاباتك الصح ثابتة.",
+            );
+          if (weak.length > 1)
+            tips.push(`أضعف مادة: ${esc(weak[0].s)} (${weak[0].p}%).`);
+          const tipHtml = tips.length
+            ? `<div class="tip"><b>الخلاصة</b><ul>${tips.map((t) => `<li>${t}</li>`).join("")}</ul></div>`
+            : "";
+          const note = hasPrev
+            ? ""
+            : `<p class="em" style="margin-top:8px">مفيش بيانات للـ 30 يوم اللي قبلها، فالمقارنة هتظهر من التقرير الجاي.</p>`;
+
+          return `<div class="wrdoc" dir="rtl"><style>${WR_CSS}${MR_CSS}</style>
+<div class="hd"><svg style="position:absolute;left:-40px;top:-40px;opacity:.16" width="220" height="220" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#e3c46f" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="#e3c46f" stroke-width="2"/><circle cx="100" cy="100" r="36" fill="none" stroke="#e3c46f" stroke-width="2"/></svg>
+<div class="in"><div class="br">AURUM STUDY AI • تقرير شهري</div><div class="tt">تقرير مذاكرتك الشهري</div><span class="ch">من ${esc(fmtDate(a.days[0]))}</span><span class="ch">إلى ${esc(fmtDate(a.days[29]))}</span><span class="ch">مقارنة بـ ${esc(fmtDate(b.days[0]))} – ${esc(fmtDate(b.days[29]))}</span></div><div class="logo">${ic(IC.cap, "#e3c46f", 38)}</div></div>
+<div class="kp">${kpi(fmtH(a.total), "ساعات المذاكرة", `${dl(a.total, b.total)} • ${a.sessions} جلسة`, "#c59a2e")}${kpi(a.rev.n, "كروت راجعتها", `${dl(a.rev.n, b.rev.n)} • ${a.rev.n ? okA + "% عرفتها" : "—"}`, "#4f46e5")}${kpi(P_(accA), "نسبة الإجابات الصح", dp(accA, accB), "#0f766e")}${kpi(a.active + "/30", "أيام ذاكرت فيها", dl(a.active, b.active), "#be185d")}</div>${note}${tipHtml}
+<div class="sec">${st("مقارنة بالشهر اللي فات", "bars")}${cmp}</div>
+<div class="sec">${st("ساعات المذاكرة في الشهر", "clock", "<small>بالدقائق في اليوم</small>")}<div class="ct ctm">${chart}</div>${subjHtml}</div>
+<div class="sec">${st("المواد من الاختبارات", "target", "<small>مقارنة بالشهر اللي فات</small>")}${weakHtml}</div>
+<div class="sec">${st("الكروت والاستمرارية", "cards", `<small>${d.due} مستحق دلوقتي من ${d.cardsTotal} • استمرارية ${d.streak} 🔥</small>`)}<div class="dts30">${dots}</div><div style="font-size:11px;color:#94a3b8;margin-bottom:10px">الأخضر = يوم ذاكرت فيه (من اليمين لليسار: أقدم يوم ← النهارده)</div>${d.topLapses.length ? `<div style="font-weight:800;font-size:13px;margin:8px 0 6px;color:#14213d">الكروت الأكتر نسيانًا (الرقم = مرات النسيان)</div>` : ""}${lapses}</div>
+<div class="sec">${st("امتحاناتي القادمة", "cal")}${exams}</div>
+<div class="ft"><span>اتعمل بواسطة Aurum Study AI</span><span>${esc(fmtDate(DK(0)))}</span></div></div>`;
+        }
+
+        document
+          .getElementById("monthlyPdfBtn")
+          .addEventListener("click", async (ev) => {
+            const bt = ev.currentTarget,
+              old = bt.textContent;
+            bt.disabled = true;
+            bt.textContent = "جارٍ إنشاء التقرير...";
+            try {
+              const html = buildMonthly(monthlyData());
+              try {
+                if (typeof html2pdf === "undefined") throw 0;
+                await renderReportPdf(html, "تقرير شهري");
+                toast("تم حفظ التقرير الشهري 📅", "success");
+              } catch {
+                printReport(html, "تقرير شهري");
+              }
+            } catch (e) {
+              toast("تعذّر إنشاء التقرير الشهري", "error");
+              console.error(e);
+            } finally {
+              bt.disabled = false;
+              bt.textContent = old;
+            }
+          });
       })();
     </script>
   </body>
