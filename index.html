@@ -37,7 +37,7 @@
     <!-- html2pdf.js: حفظ PDF مباشر بدون نوافذ منبثقة -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
@@ -503,23 +503,6 @@
                 </div>
               </div>
 
-              <!-- Focus Mode -->
-              <div>
-                <label
-                  for="planFocusMode"
-                  class="block text-xs font-bold text-zinc-300 mb-1"
-                  >نظام التركيز</label
-                >
-                <select
-                  id="planFocusMode"
-                  class="w-full px-3 py-2.5 rounded-xl bg-obsidian-900 border border-zinc-700 text-xs font-bold text-zinc-100 focus:outline-none focus:border-aurum-400"
-                >
-                  <option value="Pomodoro 25/5">Pomodoro 25/5</option>
-                  <option value="Deep Block 50/10">Deep Block 50/10</option>
-                  <option value="Exam Sprint">Exam Sprint (مكثف)</option>
-                </select>
-              </div>
-
               <!-- Energy Level -->
               <div>
                 <label
@@ -720,32 +703,43 @@
               </div>
             </div>
 
-            <!-- Focus system controls the timer cycle -->
+            <!-- مدة المذاكرة والراحة (الراحة تايمر كمان) -->
             <div
-              class="rounded-2xl bg-obsidian-900/80 border border-aurum-500/25 p-3 space-y-2"
+              class="rounded-2xl bg-obsidian-900/80 border border-aurum-500/25 p-3 space-y-3"
             >
-              <label
-                for="timerFocusMode"
-                class="block text-xs font-bold text-zinc-200"
-                >اختار نظام المذاكرة</label
-              >
-              <select
-                id="timerFocusMode"
-                class="w-full px-3 py-2.5 rounded-xl bg-obsidian-800 border border-zinc-700 text-sm font-bold text-aurum-300 focus:outline-none focus:border-aurum-400"
-              >
-                <option value="pomodoro">
-                  🍅 بومودورو — 25 دقيقة مذاكرة / 5 راحة
-                </option>
-                <option value="deep">
-                  🧠 تركيز عميق — 50 دقيقة مذاكرة / 10 راحة
-                </option>
-                <option value="intensive">
-                  🔥 مكثف — 45 دقيقة مذاكرة / 5 راحة
-                </option>
+              <select id="timerFocusMode" class="hidden">
+                <option value="custom">custom</option>
               </select>
-              <p id="timerModeDescription" class="text-[11px] text-zinc-400">
-                دورات قصيرة للحفاظ على التركيز والاستمرارية.
-              </p>
+              <p id="timerModeDescription" class="hidden"></p>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="block text-xs font-bold text-zinc-200"
+                  >📚 مدة المذاكرة (دقيقة)
+                  <input
+                    id="timerFocusMin"
+                    type="number"
+                    min="1"
+                    max="180"
+                    class="mt-1 w-full rounded-xl bg-obsidian-800 border border-zinc-700 px-3 py-2.5 text-center text-sm font-bold text-aurum-300"
+                  />
+                </label>
+                <label class="block text-xs font-bold text-zinc-200"
+                  >☕ مدة الراحة (دقيقة)
+                  <input
+                    id="timerRestMin"
+                    type="number"
+                    min="1"
+                    max="60"
+                    class="mt-1 w-full rounded-xl bg-obsidian-800 border border-zinc-700 px-3 py-2.5 text-center text-sm font-bold text-emerald-300"
+                  />
+                </label>
+              </div>
+              <button
+                id="timerRestNowBtn"
+                type="button"
+                class="w-full rounded-xl border border-emerald-500/40 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/10"
+              >
+                ☕ ابدأ تايمر الراحة الآن
+              </button>
             </div>
 
             <!-- Auto-break Toggle -->
@@ -1787,7 +1781,7 @@
           running: false,
           isBreak: false,
           id: null,
-          mode: "pomodoro",
+          mode: "custom",
         },
       };
 
@@ -2126,7 +2120,6 @@
             return;
           }
           const hours = getSelectedHours();
-          const focusMode = document.getElementById("planFocusMode").value;
           const energy = document.getElementById("planEnergyLevel").value;
 
           document.getElementById("planErrorBox").classList.add("hidden");
@@ -2138,7 +2131,6 @@
 
           const prompt = `قسّم المهام التالية إلى خطة مذاكرة عملية باللغة العربية لمدة ${hours} ساعات.
 المهام: ${tasksText}
-نظام التركيز: ${focusMode}
 مستوى الطاقة: ${energy}
 أعد مصفوفة JSON من الجلسات، كل جلسة تحتوي على: subject, topic, duration (دقائق), priority (high | medium | normal).`;
 
@@ -2429,6 +2421,13 @@
           description: "نظام مكثف للمراجعة وحل الأسئلة مع فواصل قصيرة.",
         },
       };
+      const TCFG_KEY = "aurum_timercfg_v1",
+        tcfg = Object.assign({ focus: 25, rest: 5 }, loadJSON(TCFG_KEY, {}));
+      TIMER_MODES.custom = {
+        focus: tcfg.focus,
+        rest: tcfg.rest,
+        description: "مدة المذاكرة والراحة من اختيارك.",
+      };
       function applyTimerMode() {
         const mode = TIMER_MODES[state.timer.mode] || TIMER_MODES.pomodoro;
         state.timer.isBreak = false;
@@ -2439,15 +2438,41 @@
         document.getElementById("timerBlockSub").textContent =
           `نظام ${mode.focus} دقيقة مذاكرة / ${mode.rest} دقائق راحة`;
       }
-      document
-        .getElementById("timerFocusMode")
-        .addEventListener("change", (e) => {
-          stopTimer();
-          state.timer.mode = e.target.value;
-          applyTimerMode();
-          updateTimerUI();
-          toast("تم تغيير نظام المؤقّت وإعادة ضبط الدورة", "success");
-        });
+      {
+        const fi = document.getElementById("timerFocusMin"),
+          ri = document.getElementById("timerRestMin");
+        fi.value = tcfg.focus;
+        ri.value = tcfg.rest;
+        const onCfg = () => {
+          tcfg.focus = Math.min(180, Math.max(1, Math.round(+fi.value) || 25));
+          tcfg.rest = Math.min(60, Math.max(1, Math.round(+ri.value) || 5));
+          Object.assign(TIMER_MODES.custom, tcfg);
+          saveJSON(TCFG_KEY, tcfg);
+          if (!state.timer.running) {
+            applyTimerMode();
+            updateTimerUI();
+          } else toast("هيتطبق من الدورة الجاية", "info");
+        };
+        fi.addEventListener("change", onCfg);
+        ri.addEventListener("change", onCfg);
+        document
+          .getElementById("timerRestNowBtn")
+          .addEventListener("click", () => {
+            if (state.timer.running)
+              return toast(
+                state.timer.isBreak
+                  ? "تايمر الراحة شغال بالفعل"
+                  : "المذاكرة شغالة، خلّصها أو أوقفها الأول",
+                "info",
+              );
+            const t = state.timer;
+            t.isBreak = true;
+            t.total = tcfg.rest * 60;
+            t.left = t.total;
+            updateTimerUI();
+            document.getElementById("timerStartPauseBtn").click();
+          });
+      }
       function updateTimerUI() {
         const m = String(Math.floor(state.timer.left / 60)).padStart(2, "0");
         const sec = String(state.timer.left % 60).padStart(2, "0");
@@ -3652,8 +3677,7 @@ ${gal}${kp}${defs}${steps}${qs}
         t.left = Math.max(0, sv.left);
         t.isBreak = !!sv.isBreak;
         if (TIMER_MODES[sv.mode]) {
-          t.mode = sv.mode;
-          document.getElementById("timerFocusMode").value = sv.mode;
+          t.mode = "custom";
         }
         state.activeBlockId = state.blocks.some(
           (b) => b.id === sv.activeBlockId,
@@ -4476,7 +4500,7 @@ ${gal}${kp}${defs}${steps}${qs}
           "🃏 كروت (SM-2)",
           `<div class="${P}"><div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-sm font-black text-aurum-300">كروت المذاكرة</h2><p id="cdInfo" class="text-[11px] text-zinc-400"></p></div><div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-300"><select id="cdFlt" class="${I} w-auto"></select><label>حد يومي <input id="cdLim" type="number" min="5" max="300" class="${I} w-16 text-center"></label></div></div><div class="h-1.5 rounded bg-zinc-800"><div id="cdBarIn" class="h-1.5 rounded bg-amber-400" style="width:0"></div></div><div id="cdBox"></div></div>
 <div class="${P}"><h3 class="text-sm font-black text-aurum-300">إنشاء كروت من ملخص</h3><select id="cdSrc" class="${I}"></select><div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-300"><button id="cdLocal" class="${G}">⚡ كروت فورية (مجانية)</button><label class="flex items-center gap-1">عدد الكروت <input id="cardCount" type="number" min="3" max="40" value="12" class="${I} w-16 text-center"></label><button id="cdGen" class="${O}">✨ بالذكاء الاصطناعي</button></div><details class="text-xs text-zinc-300"><summary class="cursor-pointer">+ إضافة كارت يدوي</summary><div class="grid gap-2 pt-2"><input id="cdF" class="${I}" placeholder="السؤال"><input id="cdB" class="${I}" placeholder="الإجابة"><button id="cdAdd" class="${O}">أضف</button></div></details></div>
-<div class="${P}"><details><summary class="cursor-pointer text-sm font-black text-aurum-300">إدارة الكروت <span id="cdN" class="text-[11px] text-zinc-400"></span></summary><input id="cdSearch" class="${I} mt-3" placeholder="ابحث في الكروت..."><div id="cdList" class="mt-3 space-y-2"></div></details></div>`,
+<div class="${P}"><details><summary class="cursor-pointer text-sm font-black text-aurum-300">إدارة الكروت <span id="cdN" class="text-[11px] text-zinc-400"></span></summary><input id="cdSearch" class="${I} mt-3" placeholder="ابحث في الكروت..."><div id="cdWipe" class="mt-3"></div><div id="cdList" class="mt-3 space-y-2"></div></details></div>`,
           renderCards,
         );
 
@@ -4689,6 +4713,7 @@ ${gal}${kp}${defs}${steps}${qs}
             renderCards();
           });
           renderList();
+          renderWipe();
         }
         function renderList() {
           const t = norm(tc.querySelector("#cdSearch").value).trim(),
@@ -4753,6 +4778,30 @@ ${gal}${kp}${defs}${steps}${qs}
           });
         }
         tc.querySelector("#cdSearch").oninput = renderList;
+        let wipeT;
+        function renderWipe() {
+          const w = tc.querySelector("#cdWipe");
+          clearTimeout(wipeT);
+          if (!cards.length) {
+            w.innerHTML = "";
+            return;
+          }
+          w.innerHTML = `<button id="wp1" class="rounded-xl border border-red-500/40 px-3 py-2 text-xs font-bold text-red-300 hover:bg-red-500/10">🗑 حذف كل الكروت (${cards.length})</button>`;
+          w.querySelector("#wp1").onclick = () => {
+            w.innerHTML = `<div class="space-y-2 rounded-xl border border-red-500/50 bg-red-500/10 p-3 text-xs text-red-100"><p>متأكد؟ هيتحذف ${cards.length} كارت نهائيًا وبكل تقدمك فيهم، ومينفعش ترجّعهم.</p><div class="flex gap-2"><button id="wp2" class="rounded-xl bg-red-500 px-3 py-2 font-black text-white">أيوه، احذف الكل</button><button id="wp3" class="${O}">إلغاء</button></div></div>`;
+            w.querySelector("#wp3").onclick = renderWipe;
+            w.querySelector("#wp2").onclick = () => {
+              cards = [];
+              save();
+              sess = { done: 0, ok: 0 };
+              stage = "q";
+              editId = null;
+              toast("اتحذفت كل الكروت", "success");
+              renderCards();
+            };
+            wipeT = setTimeout(renderWipe, 15000);
+          };
+        }
         tc.querySelector("#cdFlt").onchange = (e) => {
           flt = e.target.value;
           stage = "q";
